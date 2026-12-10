@@ -10,8 +10,14 @@ What it does, step by step:
      to show which CQs depend on reasoning.
   3. Fills the {{ARTICLES}} placeholder in the federated query (CQ16) from the
      local graph, then sends it; this part needs internet access.
-  4. Writes the queries, result tables and comparison between the
+  4. Checks each answer against an expected answer worked out independently in
+     expected_results.py (from the source CSVs, the ontology design or an external
+     source), and reports PASS, FAIL, PARTIAL or UNAVAILABLE.
+  5. Writes the queries, result tables and comparison between the
      CQ-RESULTS markers in stage-3-evaluation.md.
+
+CQ16 is only PASS when Wikidata actually returned headquarters data: local manufacturer
+rows on their own never count as success (SERVICE SILENT hides a failed remote call).
 
 With --endpoint, the federated query (CQ16) is sent to a running Fuseki
 dataset through SPARQLWrapper (Topic 8), which calls Wikidata for it; all
@@ -25,7 +31,11 @@ import argparse
 import re
 from pathlib import Path
 
+from collections import Counter
+
 from rdflib import Graph, Literal, URIRef
+
+from expected_results import expected
 
 HERE = Path(__file__).parent
 ROOT = HERE.parent
@@ -37,12 +47,12 @@ MAX_ROWS = 8
 TITLES = {
     1: "Types of sensor", 2: "Sensors on Reactor 1", 3: "Property and unit of a sensor",
     4: "Equipment in the reaction area", 5: "Latest value of a tag",
-    6: "High priority alarms in a time window", 7: "Critical assets",
-    8: "Can a sensor also be an actuator?", 9: "Sensors per process area",
+    6: "High priority alarms in a time window", 7: "Equipment with a high priority alarm",
+    8: "Are sensors and actuators mutually exclusive?", 9: "Sensors per process area",
     10: "Incomplete control loops", 11: "Equipment with no sensor",
     12: "Readings above their high limit", 13: "Is every sensor an instrument?",
-    14: "Maintenance after high priority alarms", 15: "Fault behind each alarm",
-    16: "Manufacturer country (federated with Wikidata)",
+    14: "Maintenance after a high priority alarm", 15: "Fault behind each alarm",
+    16: "Manufacturer headquarters (federated with Wikidata)",
 }
 
 
@@ -115,6 +125,53 @@ def count(kind, value, rows):
     return str(value).lower() if kind == "ASK" else str(len(rows))
 
 
+def t16(value):
+    """First 16 characters of a date-time (to the minute), whatever its timezone format."""
+    return str(value).replace(" ", "T")[:16]
+
+
+def verdict(n, kind, value, rows):
+    """Compare a CQ answer with its independently derived expected answer."""
+    source, *exp = expected()[n]
+    want = exp[0]
+    if kind == "ASK":
+        got = value
+    elif n in (1, 2):
+        got = {r[1] for r in rows}
+    elif n in (4, 7, 11):
+        got = {r[0] for r in rows}
+    elif n == 3:
+        got, want = ({r[0] for r in rows}, {r[1] for r in rows}), (exp[0], exp[1])
+    elif n == 5:
+        got = ({t16(r[0]) for r in rows}, {float(r[1]) for r in rows})
+        want = ({t16(x) for x in exp[0]}, exp[1])
+    elif n == 6:
+        got, want = {t16(r[1]) for r in rows}, {t16(t) for _, t in exp[0]}
+    elif n == 9:
+        got = {r[0]: int(r[1]) for r in rows}
+    elif n == 10:
+        got = {(r[0], r[1]) for r in rows}
+    elif n == 12:
+        got, want = {(r[0], t16(r[1])) for r in rows}, {(a, t16(b)) for a, b in exp[0]}
+    elif n == 14:
+        got = {r[2] for r in rows}
+    elif n == 15:
+        got = Counter(r[1] for r in rows)
+    elif n == 16:
+        enriched = {r[0]: r[2] for r in rows if r[2]}
+        if not enriched:
+            return "UNAVAILABLE", source, "Wikidata returned no headquarters data (only local rows)"
+        wrong = {m: c for m, c in enriched.items() if want.get(m) != c}
+        if wrong:
+            return "FAIL", source, f"unexpected countries: {wrong}"
+        if len(enriched) < len(want):
+            return "PARTIAL", source, f"{len(enriched)} of {len(want)} manufacturers enriched"
+        return "PASS", source, f"{len(enriched)} of {len(want)} manufacturers enriched"
+    else:
+        got = None
+    return ("PASS" if got == want else "FAIL"), source, "" if got == want else f"expected {want}, got {got}"
+
+
 def strip_prefixes(query):
     return "\n".join(l for l in query.splitlines() if not l.startswith("PREFIX")).strip()
 
@@ -126,7 +183,7 @@ def main():
 
     asserted, reasoned = load_graphs()
 
-    sections, comparison = [], []
+    sections, comparison, results = [], [], []
     for n in range(1, 17):
         query = (HERE / "queries" / f"cq{n:02d}.rq").read_text(encoding="utf-8")
         query = fill_articles(query, asserted)
@@ -141,18 +198,23 @@ def main():
                 before = count(kind_a, value_a, rows_a)
             after = count(kind, value, rows)
             body = f"| ASK result |\n|---|\n| {str(value).lower()} |" if kind == "ASK" else table(value, rows)
+            status, source, note = verdict(n, kind, value if kind == "ASK" else None, rows)
         except Exception as error:  # network or endpoint problems
             before = after = "error"
-            body = f"| Not run |\n|---|\n| {type(error).__name__}: needs internet access to Wikidata |"
-        comparison.append(f"| CQ{n} | {TITLES[n]} | {before} | {after} |")
+            status, source, note = ("UNAVAILABLE" if n == 16 else "FAIL"), "", f"{type(error).__name__}"
+            body = f"| Not run |\n|---|\n| {type(error).__name__} |"
+        results.append(status)
+        comparison.append(f"| CQ{n} | {TITLES[n]} | {before} | {after} | {source} | {status} |")
+        if note:
+            body += f"\n\n{status}: {note}"
         sections.append(f"```sparql\n{strip_prefixes(query)}\n```\n\n{body}\n")
-        print(f"CQ{n:>2}: asserted {before:>5}  reasoned {after:>5}")
+        print(f"CQ{n:>2}: asserted {before:>5}  reasoned {after:>5}  {status}{'  ' + note if note else ''}")
 
     prefixes = "\n".join(l for l in (HERE / "queries" / "cq01.rq").read_text().splitlines() if l.startswith("PREFIX"))
     block = "\n".join([
         START,
-        "| CQ | Question | Answers without reasoning | Answers with reasoning |",
-        "|---|---|---|---|",
+        "| CQ | Question | Answers without reasoning | Answers with reasoning | Expected answer from | Check |",
+        "|---|---|---|---|---|---|",
         *comparison,
         "",
         f"```sparql\n# Prefixes shared by all queries (CQ16 adds schema: and wdt:)\n{prefixes}\n```",
@@ -167,7 +229,9 @@ def main():
         text = text.rstrip() + "\n\n" + block + "\n"
     REPORT.write_text(text, encoding="utf-8")
     print(f"Results written to {REPORT}")
+    print("Summary:", dict(Counter(results)))
+    return 1 if "FAIL" in results else 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

@@ -6,10 +6,10 @@ PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX owl:  <http://www.w3.org/2002/07/owl#>
 PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
 
-# CQ7 Which equipment items are critical assets?
-# No individual is ever asserted as a CriticalAsset: answers come only from reasoning.
+# CQ7 Which equipment items have raised a high priority alarm?
+# No individual is ever asserted as an EquipmentWithHighPriorityAlarm: answers come only from reasoning.
 SELECT ?asset
 WHERE {
-  ?a a pmo:CriticalAsset ;
+  ?a a pmo:EquipmentWithHighPriorityAlarm ;
      rdfs:label ?asset .
 }

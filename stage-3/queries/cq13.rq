@@ -7,10 +7,7 @@ PREFIX owl:  <http://www.w3.org/2002/07/owl#>
 PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
 
 # CQ13 Is every sensor necessarily an instrument?
-# True when no sensor exists that is not also typed as an instrument.
-ASK {
-  FILTER NOT EXISTS {
-    ?s a pmo:Sensor .
-    FILTER NOT EXISTS { ?s a pmo:Instrument }
-  }
-}
+# Schema-level test: true when the ontology states Sensor is a subclass of Instrument,
+# directly or through intermediate classes. This holds for every possible sensor, not
+# only the sensors in the data; HermiT confirms "Sensor and not Instrument" is unsatisfiable.
+ASK { pmo:Sensor rdfs:subClassOf+ pmo:Instrument }

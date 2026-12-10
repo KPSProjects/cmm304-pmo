@@ -6,8 +6,9 @@ PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX owl:  <http://www.w3.org/2002/07/owl#>
 PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
 
-# CQ12 rule: build an alarm for every reading above its high limit.
-# Used by the web application to raise alarms from new readings.
+# CQ12 rule as a CONSTRUCT query: builds an alarm for every reading above its High or
+# HighHigh limit (38 alarms on the base data). The web application applies the same rule
+# as a SPARQL Update (INSERT ... WHERE) when a new reading is recorded.
 CONSTRUCT {
   ?alarm a pmo:Alarm ;
          pmo:raisedOn ?equipment ;

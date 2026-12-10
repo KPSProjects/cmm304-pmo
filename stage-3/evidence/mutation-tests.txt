@@ -1,0 +1,11 @@
+| CQ | Deliberate fault | Before | After | Outcome |
+|---|---|---|---|---|
+| CQ8 | Remove the Sensor/Actuator/Controller disjointness axiom | PASS | FAIL | detected |
+| CQ13 | Remove 'Sensor subclass of Instrument' | PASS | FAIL | detected |
+| CQ14 | Move a calibration to before the high priority alarm | PASS | FAIL | detected |
+| CQ6 | Downgrade the high priority alarm to medium | PASS | FAIL | detected |
+| CQ12 | Delete one pressure reading above its high limit | PASS | FAIL | detected |
+| CQ10 | Give the incomplete loop an actuator | PASS | FAIL | detected |
+| CQ16 | Wikidata unreachable (SERVICE SILENT returns only local rows) | - | UNAVAILABLE | detected |
+| CQ16 | Wrong headquarters country returned | - | FAIL | detected |
+| CQ16 | Only one manufacturer enriched | - | PARTIAL | detected |

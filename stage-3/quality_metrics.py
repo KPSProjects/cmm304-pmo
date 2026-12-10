@@ -14,7 +14,7 @@ import csv
 from pathlib import Path
 
 from rdflib import Graph, OWL, RDF, RDFS, URIRef, BNode
-from rdflib.namespace import SKOS
+from rdflib.namespace import DCTERMS, SKOS
 
 HERE = Path(__file__).parent
 ROOT = HERE.parent
@@ -22,7 +22,20 @@ PMO = "https://kpsprojects.github.io/cmm304-pmo/pmo#"
 
 
 def ours(graph, kind):
-    return {s for s in graph.subjects(RDF.type, kind) if isinstance(s, URIRef) and str(s).startswith(PMO)}
+    """PMO's own terms of one kind, leaving out deprecated ones so they do not inflate the metrics."""
+    return {s for s in graph.subjects(RDF.type, kind) if isinstance(s, URIRef) and str(s).startswith(PMO)
+            and (s, OWL.deprecated, None) not in graph}
+
+
+def deprecated(graph):
+    """Deprecated PMO terms, each with the term that replaces it (dcterms:isReplacedBy)."""
+    found = []
+    for s in sorted(graph.subjects(OWL.deprecated, None)):
+        if str(s).startswith(PMO):
+            replacement = graph.value(s, DCTERMS.isReplacedBy)
+            new = str(replacement).split("#")[1] if replacement else "no replacement recorded"
+            found.append(f"{str(s).split('#')[1]} (replaced by {new})")
+    return found
 
 
 def main():
@@ -62,7 +75,9 @@ def main():
 
     lines = [
         "Structural metrics (OntoMetrics definitions)",
-        f"  classes: {len(classes)} ({len(defined)} defined, {len(classes) - len(defined)} primitive)",
+        f"  active classes: {len(classes)} ({len(defined)} defined, {len(classes) - len(defined)} primitive)",
+        f"  deprecated classes: {len(deprecated(onto))}: {', '.join(deprecated(onto)) or 'none'}",
+        "  (deprecated terms are excluded from every metric and check below)",
         f"  object properties: {len(object_props)}; datatype properties: {len(data_props)}",
         f"  logical axioms (approx.): {logical_axioms}",
         f"  attribute richness: {len(data_props) / len(classes):.2f}",
@@ -76,7 +91,7 @@ def main():
         "Quality checks",
         f"  coverage: {len(harvested) - len(excluded)} of {len(harvested)} harvested terms modelled "
         f"({len(excluded)} excluded by scope)",
-        f"  understandability: {len(labelled)}/{len(terms)} terms labelled, "
+        f"  understandability: {len(labelled)}/{len(terms)} active terms labelled, "
         f"{len(defined_text)}/{len(terms)} with a written definition",
         f"  succinctness: classes never instantiated or inferred: {', '.join(unused_classes) or 'none'}",
         f"  succinctness: properties never used in the data: {', '.join(unused_props) or 'none'}",

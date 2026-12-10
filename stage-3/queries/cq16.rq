@@ -6,13 +6,15 @@ PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX owl:  <http://www.w3.org/2002/07/owl#>
 PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
 
-# CQ16 In which country is the manufacturer of each instrument type headquartered?
+# CQ16 In which city and country is the manufacturer of each instrument type headquartered?
 # Federated: local manufacturers are joined with Wikidata through their English Wikipedia article.
-# VALUES limits the remote call to the articles found locally (W3C Federated Query guidance);
+# Wikidata P159 (headquarters location) gives the headquarters city or town; P17 of that place
+# gives its country. P17 on the company itself is not used: it means the country the
+# organisation is associated with, which need not be where its headquarters is.
 # run_cqs.py fills in the VALUES list below from the local graph before sending the query.
 PREFIX schema: <http://schema.org/>
 PREFIX wdt:    <http://www.wikidata.org/prop/direct/>
-SELECT ?manufacturer ?country (COUNT(DISTINCT ?instrument) AS ?instruments)
+SELECT ?manufacturer ?headquarters ?country (COUNT(DISTINCT ?instrument) AS ?instruments)
 WHERE {
   {
     ?instrument pmo:manufacturedBy ?m .
@@ -23,16 +25,17 @@ WHERE {
   # The remote call sits in its own sub-query so the engine sends it once, as written,
   # instead of pushing each local ?article into it (which clashes with VALUES).
   OPTIONAL {
-    { SELECT ?article ?country WHERE {
+    { SELECT ?article ?headquarters ?country WHERE {
         SERVICE SILENT <https://query.wikidata.org/sparql> {
           VALUES ?article { {{ARTICLES}} }
           ?article schema:about ?item .
-          ?item wdt:P17 ?c .
-          ?c rdfs:label ?country .
-          FILTER (LANG(?country) = "en")
+          ?item wdt:P159 ?hq .
+          ?hq rdfs:label ?headquarters .
+          FILTER (LANG(?headquarters) = "en")
+          OPTIONAL { ?hq wdt:P17 ?c . ?c rdfs:label ?country . FILTER (LANG(?country) = "en") }
         }
     } }
   }
 }
-GROUP BY ?manufacturer ?country
+GROUP BY ?manufacturer ?headquarters ?country
 ORDER BY ?manufacturer

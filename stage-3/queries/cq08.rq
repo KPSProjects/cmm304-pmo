@@ -6,8 +6,8 @@ PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX owl:  <http://www.w3.org/2002/07/owl#>
 PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
 
-# CQ8 Can an instrument be both a sensor and an actuator?
-# True means the ontology declares them disjoint, so the answer to the CQ is "no".
+# CQ8 Are sensors and actuators mutually exclusive (can no instrument be both)?
+# True means the ontology declares Sensor and Actuator disjoint, so no instrument can be both.
 ASK {
   ?axiom a owl:AllDisjointClasses ;
          owl:members/rdf:rest*/rdf:first pmo:Sensor , pmo:Actuator .

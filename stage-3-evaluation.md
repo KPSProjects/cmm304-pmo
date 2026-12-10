@@ -1,35 +1,28 @@
 # Stage 3: Evaluation
 
-| Artefact (in `stage-3/`) | Purpose |
-|---|---|
-| `queries/cq01.rq` to `cq16.rq`, `cq12-construct.rq` | One SPARQL query per competency question, plus the alarm rule |
-| `materialise_inferences.py` → `inferred.ttl` | Everything HermiT infers, kept as a separate graph |
-| `run_cqs.py` | Runs every query with and without `inferred.ttl` and writes the results below |
-| `quality_metrics.py` | Structural and quality metrics ([output](stage-3/evidence/quality-metrics.txt)) |
+## 1. Competency Questions
 
-## 1. Competency Question Verification
-
-All 16 CQs return correct answers. Running each query with and without the inferred graph isolates what reasoning contributes: CQ1, CQ4, CQ7 and CQ13 return nothing (or false) on asserted data alone. CQ16 joins local manufacturers with Wikidata through a federated query.
+`run_cqs.py` runs each [query](stage-3/queries/) with and without HermiT's inferences, checking it against an independently derived answer (`expected_results.py`) from source data, design or Wikidata. CQ1, CQ4 and CQ7 need reasoning. CQ16 passes only if Wikidata returns every expected country; local rows alone are UNAVAILABLE.
 
 <!-- CQ-RESULTS-START -->
-| CQ | Question | Answers without reasoning | Answers with reasoning |
-|---|---|---|---|
-| CQ1 | Types of sensor | 0 | 5 |
-| CQ2 | Sensors on Reactor 1 | 9 | 9 |
-| CQ3 | Property and unit of a sensor | 1 | 1 |
-| CQ4 | Equipment in the reaction area | 0 | 2 |
-| CQ5 | Latest value of a tag | 1 | 1 |
-| CQ6 | High priority alarms in a time window | 1 | 1 |
-| CQ7 | Critical assets | 0 | 1 |
-| CQ8 | Can a sensor also be an actuator? | true | true |
-| CQ9 | Sensors per process area | 4 | 4 |
-| CQ10 | Incomplete control loops | 1 | 1 |
-| CQ11 | Equipment with no sensor | 1 | 1 |
-| CQ12 | Readings above their high limit | 29 | 29 |
-| CQ13 | Is every sensor an instrument? | false | true |
-| CQ14 | Maintenance after high priority alarms | 2 | 2 |
-| CQ15 | Fault behind each alarm | 4 | 4 |
-| CQ16 | Manufacturer country (federated with Wikidata) | 4 | 4 |
+| CQ | Question | Answers without reasoning | Answers with reasoning | Expected answer from | Check |
+|---|---|---|---|---|---|
+| CQ1 | Types of sensor | 0 | 5 | design | PASS |
+| CQ2 | Sensors on Reactor 1 | 9 | 9 | data | PASS |
+| CQ3 | Property and unit of a sensor | 1 | 1 | data | PASS |
+| CQ4 | Equipment in the reaction area | 0 | 2 | data | PASS |
+| CQ5 | Latest value of a tag | 1 | 1 | data | PASS |
+| CQ6 | High priority alarms in a time window | 1 | 1 | data | PASS |
+| CQ7 | Equipment with a high priority alarm | 0 | 1 | data | PASS |
+| CQ8 | Are sensors and actuators mutually exclusive? | true | true | design | PASS |
+| CQ9 | Sensors per process area | 4 | 4 | data | PASS |
+| CQ10 | Incomplete control loops | 1 | 1 | data | PASS |
+| CQ11 | Equipment with no sensor | 1 | 1 | data | PASS |
+| CQ12 | Readings above their high limit | 29 | 29 | data | PASS |
+| CQ13 | Is every sensor an instrument? | true | true | design | PASS |
+| CQ14 | Maintenance after a high priority alarm | 2 | 2 | data | PASS |
+| CQ15 | Fault behind each alarm | 4 | 4 | data | PASS |
+| CQ16 | Manufacturer headquarters (federated with Wikidata) | 4 | 4 | external | PASS |
 
 ```sparql
 # Prefixes shared by all queries (CQ16 adds schema: and wdt:)
@@ -155,11 +148,11 @@ ORDER BY ?raisedAt
 | Reactor 1 temperature high high limit alarm at 08:39 | 2026-11-20T08:39:00+00:00 | Reactor 1 |
 
 ```sparql
-# CQ7 Which equipment items are critical assets?
-# No individual is ever asserted as a CriticalAsset: answers come only from reasoning.
+# CQ7 Which equipment items have raised a high priority alarm?
+# No individual is ever asserted as an EquipmentWithHighPriorityAlarm: answers come only from reasoning.
 SELECT ?asset
 WHERE {
-  ?a a pmo:CriticalAsset ;
+  ?a a pmo:EquipmentWithHighPriorityAlarm ;
      rdfs:label ?asset .
 }
 ```
@@ -169,8 +162,8 @@ WHERE {
 | Reactor 1 |
 
 ```sparql
-# CQ8 Can an instrument be both a sensor and an actuator?
-# True means the ontology declares them disjoint, so the answer to the CQ is "no".
+# CQ8 Are sensors and actuators mutually exclusive (can no instrument be both)?
+# True means the ontology declares Sensor and Actuator disjoint, so no instrument can be both.
 ASK {
   ?axiom a owl:AllDisjointClasses ;
          owl:members/rdf:rest*/rdf:first pmo:Sensor , pmo:Actuator .
@@ -273,13 +266,10 @@ ORDER BY ?tagName ?time
 
 ```sparql
 # CQ13 Is every sensor necessarily an instrument?
-# True when no sensor exists that is not also typed as an instrument.
-ASK {
-  FILTER NOT EXISTS {
-    ?s a pmo:Sensor .
-    FILTER NOT EXISTS { ?s a pmo:Instrument }
-  }
-}
+# Schema-level test: true when the ontology states Sensor is a subclass of Instrument,
+# directly or through intermediate classes. This holds for every possible sensor, not
+# only the sensors in the data; HermiT confirms "Sensor and not Instrument" is unsatisfiable.
+ASK { pmo:Sensor rdfs:subClassOf+ pmo:Instrument }
 ```
 
 | ASK result |
@@ -287,28 +277,30 @@ ASK {
 | true |
 
 ```sparql
-# CQ14 What maintenance was performed on equipment that raised a high priority alarm,
-# including work on its instruments and on the valves that act on it?
-SELECT DISTINCT ?equipment ?maintenance ?performedAt
+# CQ14 What maintenance was performed, after a high priority alarm, on the equipment
+# that raised it, including work on its instruments and on the valves that act on it?
+SELECT DISTINCT ?equipment ?alarmRaisedAt ?maintenance ?performedAt
 WHERE {
   ?alarm pmo:hasPriority pmo:HighPriority ;
-         pmo:raisedOn ?e .
+         pmo:raisedOn ?e ;
+         pmo:raisedAt ?alarmRaisedAt .
   ?e rdfs:label ?equipment .
   { ?m pmo:performedOn ?e }
   UNION
   { ?e pmo:hasInstrument ?i . ?m pmo:performedOn ?i }
   UNION
   { ?i pmo:actsOn ?e . ?m pmo:performedOn ?i }
-  ?m rdfs:label ?maintenance .
-  OPTIONAL { ?m pmo:performedAt ?performedAt }
+  ?m rdfs:label ?maintenance ;
+     pmo:performedAt ?performedAt .
+  FILTER (?performedAt > ?alarmRaisedAt)
 }
 ORDER BY ?performedAt
 ```
 
-| equipment | maintenance | performedAt |
-|---|---|---|
-| Reactor 1 | Reactor 1 cooling water valve inspection | 2026-11-20T10:30:00+00:00 |
-| Reactor 1 | Reactor 1 temperature sensor calibration | 2026-11-20T11:00:00+00:00 |
+| equipment | alarmRaisedAt | maintenance | performedAt |
+|---|---|---|---|
+| Reactor 1 | 2026-11-20T08:39:00+00:00 | Reactor 1 cooling water valve inspection | 2026-11-20T10:30:00+00:00 |
+| Reactor 1 | 2026-11-20T08:39:00+00:00 | Reactor 1 temperature sensor calibration | 2026-11-20T11:00:00+00:00 |
 
 ```sparql
 # CQ15 Which fault scenario is associated with each alarm?
@@ -330,11 +322,13 @@ ORDER BY ?alarm
 | Reactor 1 temperature high limit alarm at 08:33 | Reactor cooling water inlet temperature step, IDV(4) |
 
 ```sparql
-# CQ16 In which country is the manufacturer of each instrument type headquartered?
+# CQ16 In which city and country is the manufacturer of each instrument type headquartered?
 # Federated: local manufacturers are joined with Wikidata through their English Wikipedia article.
-# VALUES limits the remote call to the articles found locally (W3C Federated Query guidance);
+# Wikidata P159 (headquarters location) gives the headquarters city or town; P17 of that place
+# gives its country. P17 on the company itself is not used: it means the country the
+# organisation is associated with, which need not be where its headquarters is.
 # run_cqs.py fills in the VALUES list below from the local graph before sending the query.
-SELECT ?manufacturer ?country (COUNT(DISTINCT ?instrument) AS ?instruments)
+SELECT ?manufacturer ?headquarters ?country (COUNT(DISTINCT ?instrument) AS ?instruments)
 WHERE {
   {
     ?instrument pmo:manufacturedBy ?m .
@@ -345,65 +339,76 @@ WHERE {
   # The remote call sits in its own sub-query so the engine sends it once, as written,
   # instead of pushing each local ?article into it (which clashes with VALUES).
   OPTIONAL {
-    { SELECT ?article ?country WHERE {
+    { SELECT ?article ?headquarters ?country WHERE {
         SERVICE SILENT <https://query.wikidata.org/sparql> {
           VALUES ?article { <https://en.wikipedia.org/wiki/Emerson_Electric> <https://en.wikipedia.org/wiki/Honeywell> <https://en.wikipedia.org/wiki/Siemens> <https://en.wikipedia.org/wiki/Yokogawa_Electric> }
           ?article schema:about ?item .
-          ?item wdt:P17 ?c .
-          ?c rdfs:label ?country .
-          FILTER (LANG(?country) = "en")
+          ?item wdt:P159 ?hq .
+          ?hq rdfs:label ?headquarters .
+          FILTER (LANG(?headquarters) = "en")
+          OPTIONAL { ?hq wdt:P17 ?c . ?c rdfs:label ?country . FILTER (LANG(?country) = "en") }
         }
     } }
   }
 }
-GROUP BY ?manufacturer ?country
+GROUP BY ?manufacturer ?headquarters ?country
 ORDER BY ?manufacturer
 ```
 
-| manufacturer | country | instruments |
-|---|---|---|
-| Emerson Electric | United States | 16 |
-| Honeywell | United States | 8 |
-| Siemens | Germany | 6 |
-| Yokogawa Electric | Japan | 8 |
+| manufacturer | headquarters | country | instruments |
+|---|---|---|---|
+| Emerson Electric | St. Louis | United States | 16 |
+| Honeywell | Charlotte | United States | 8 |
+| Siemens | Munich | Germany | 6 |
+| Yokogawa Electric | Tokyo | Japan | 8 |
+
+PASS: 4 of 4 manufacturers enriched
 
 <!-- CQ-RESULTS-END -->
+
+A check that cannot fail proves nothing, so `mutation_tests.py` injects nine faults, such as deleting the disjointness axiom or simulating a Wikidata outage; all are detected ([output](stage-3/evidence/mutation-tests.txt)). Limitations: expected answers and queries share an author, so a shared misreading would pass; simulated readings show the queries work, not real plant behaviour.
 
 ## 2. Quality Dimensions
 
 | Dimension | Method | Result |
 |---|---|---|
-| Accuracy | Definitions checked against ISA-5.1, ISA-95, SOSA and the TEP paper | 31 tags map one to one to TEP variables |
-| Coverage | Harvested terms modelled; CQs answered | 43 of 48 terms (5 excluded by scope); 16 of 16 CQs |
-| Coherency | HermiT consistency and satisfiability | Consistent, no unsatisfiable classes; deliberate clash detected ([Stage 2](stage-2-implementation.md)) |
-| Validity | SHACL closed-world rules | Knowledge graph: 0 violations, 1 intended warning. Broken file: 9 of 9 errors caught, while HermiT finds it consistent ([output](stage-2/evidence/shacl-broken-demo.txt)) |
-| Succinctness | Unused classes and properties | None unused |
-| Understandability | Labels and definitions | 79 of 79 terms labelled and defined |
+| Accuracy | Against standards, TEP | 31 tags match TEP variables |
+| Coverage | Terms modelled | 41 of 48 (7 out of scope) |
+| Coherency | HermiT | Consistent, all classes satisfiable |
+| Validity | SHACL (W3C, 2017) | 0 violations, 1 intended warning; broken file: [9 of 9 errors](stage-2/evidence/shacl-broken-demo.txt) caught, HermiT none |
+| Succinctness | Unused terms | None |
+| Understandability | Labels, definitions | 79 of 79 terms |
 
 | OntoMetrics schema metric | Value | Meaning for PMO |
 |---|---|---|
-| Attribute richness | 0.15 | Low by design: values sit on observations (SOSA pattern), not on classes |
+| Attribute richness | 0.15 | Low by design: values sit on observations, not classes |
 | Inheritance richness | 0.57 | Shallow, focused hierarchy |
-| Relationship richness | 0.48 | Half of all relations are non-hierarchical, suiting a connected plant graph |
+| Relationship richness | 0.48 | Half the relations are non-hierarchical |
 
-The OntoMetrics service was offline, so these use its definitions in `quality_metrics.py`.
+OntoMetrics (Lantow, 2016) was offline, so `quality_metrics.py` computes these from its definitions; they are not tool output.
 
-The validity results show why both formalisms are needed: OWL's open-world assumption treats missing data as unknown, so only SHACL catches incomplete records.
-
-## 3. Pitfall Detection and Refactoring
+## 3. Pitfalls and Refactoring
 
 <!-- OOPS-START -->
-OOPS! scanned PMO with SOSA imported and reported 74 cases ([first scan](images/stage3-oops-before.png), [second scan](images/stage3-oops-second-scan.png), [final scan](images/stage3-oops-after.png)). Only 28 concern PMO's own terms; the rest are inside SOSA and outside this project's control.
+OOPS! (Poveda-Villalón, Gómez-Pérez and Suárez-Figueroa, 2014) reported 74 cases, 28 in PMO's own terms ([first](images/stage3-oops-before.png), [second](images/stage3-oops-second-scan.png), [final](images/stage3-oops-after.png) scans).
 
-| Pitfall | PMO cases | Decision | Refactoring (version 0.2.0) |
+| Pitfall | Cases | Decision | Refactoring |
 |---|---|---|---|
-| P11 Missing domain or range (Important) | 5 | Fixed | Domains and ranges added to `isAttachedTo`, `isTagOf`, `hasAlarm`; union classes for `isPartOf` and `hasPart` |
-| P29 Wrong transitive relationship (Critical) | 1 | Fixed | Introduced by the first P11 fix: `isPartOf` had different domain and range unions; both now use the same union |
-| P04 Unconnected elements (Minor) | 2 | Fixed | `Plant` and `ProcessArea` now connected through the `isPartOf` range |
-| P08 Missing annotations (Minor) | 1 | Fixed | Definition added to `qudt:Unit` |
-| P13 Inverses not declared (Minor) | 16 | Justified | No CQ needs them; SPARQL inverse paths (`^`) cover navigation, keeping PMO succinct |
-| P32 Same label (Minor) | 4 | Justified | PMO Sensor, Actuator, Observation and ObservableProperty deliberately specialise their SOSA namesakes |
-| P30 Equivalent classes (Important) | 0 | Not applicable | Reported for SOSA's Sample and Sampling |
+| P11 Missing domain or range (Important) | 5 | Fixed | Added; unions for `isPartOf`, `hasPart` |
+| P29 Wrong transitive relationship (Critical) | 1 | Fixed | Caused by the P11 fix; now one shared union |
+| P04 Unconnected elements (Minor) | 2 | Fixed | Linked via `isPartOf` |
+| P08 Missing annotations (Minor) | 1 | Fixed | Definition added |
+| P13 Inverses not declared (Minor) | 16 | Justified | No CQ needs them; SPARQL `^` paths suffice |
+| P32 Same label (Minor) | 4 | Justified | Deliberate SOSA specialisations |
+| P30 Equivalent classes (Important) | 0 | External | Inside SOSA |
 
-The second scan showed that the first P11 fix created a critical pitfall, so evaluation was repeated until only justified or external cases remained. Reasoning results were unchanged after both refactorings.
+Scanning repeated until only justified or external cases remained. Critical review also renamed CriticalAsset to EquipmentWithHighPriorityAlarm (0.3.0), as one alarm does not make equipment critical; the old name is deprecated, without axioms.
 <!-- OOPS-END -->
+
+## References
+
+Lantow, B. (2016) 'OntoMetrics: putting metrics into use for ontology evaluation', in *Proceedings of the 8th International Joint Conference on Knowledge Discovery, Knowledge Engineering and Knowledge Management (KEOD)*. SciTePress, pp. 186-191. doi:10.5220/0006084601860191.
+
+Poveda-Villalón, M., Gómez-Pérez, A. and Suárez-Figueroa, M.C. (2014) 'OOPS! (OntOlogy Pitfall Scanner!): an on-line tool for ontology evaluation', *International Journal on Semantic Web and Information Systems*, 10(2), pp. 7-34. doi:10.4018/ijswis.2014040102.
+
+W3C (2017) *Shapes Constraint Language (SHACL)*. W3C Recommendation, 20 July. Edited by H. Knublauch and D. Kontokostas. Available at: https://www.w3.org/TR/shacl/

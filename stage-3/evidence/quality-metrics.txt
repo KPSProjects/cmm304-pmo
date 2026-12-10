@@ -1,5 +1,7 @@
 Structural metrics (OntoMetrics definitions)
-  classes: 47 (13 defined, 34 primitive)
+  active classes: 47 (13 defined, 34 primitive)
+  deprecated classes: 1: CriticalAsset (replaced by EquipmentWithHighPriorityAlarm)
+  (deprecated terms are excluded from every metric and check below)
   object properties: 25; datatype properties: 7
   logical axioms (approx.): 139
   attribute richness: 0.15
@@ -11,7 +13,7 @@ Knowledge graph
   individuals: 1133
 
 Quality checks
-  coverage: 43 of 48 harvested terms modelled (5 excluded by scope)
-  understandability: 79/79 terms labelled, 79/79 with a written definition
+  coverage: 41 of 48 harvested terms modelled (7 excluded by scope)
+  understandability: 79/79 active terms labelled, 79/79 with a written definition
   succinctness: classes never instantiated or inferred: none
   succinctness: properties never used in the data: none
