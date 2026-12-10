@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if edit else 'Add' }} equipment{% endblock %}
+{% block content %}
+<h1>{{ 'Edit' if edit else 'Add' }} equipment</h1>
+{% if problems %}<ul class="problems">{% for p in problems %}<li>{{ p }}</li>{% endfor %}</ul>{% endif %}
+<form method="post" class="card">
+  <label for="label">Name</label><input id="label" name="label" value="{{ form.label or '' }}">
+  {% if not edit %}
+  <label for="cls">Type</label>
+  <select id="cls" name="cls">{% for c in equipment_classes %}<option value="{{ c }}" {{ 'selected' if form.cls == c }}>{{ words(c) }}</option>{% endfor %}</select>
+  {% endif %}
+  <label for="part_of">Process area</label>
+  <select id="part_of" name="part_of"><option value="">None</option>
+    {% for a in areas %}<option value="{{ a.x }}" {{ 'selected' if form.part_of == a.x }}>{{ a.label }}</option>{% endfor %}</select>
+  <div class="actions"><button>Save</button></div>
+</form>
+<p class="legend">Leaving the area empty is allowed by OWL but rejected by the SHACL rules.</p>
+{% endblock %}

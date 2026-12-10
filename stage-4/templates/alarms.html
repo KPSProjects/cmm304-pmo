@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Alarms{% endblock %}
+{% block content %}
+<h1>Alarms</h1>
+<form method="get" class="actions">
+  <select name="priority" style="width:auto">
+    <option value="">All priorities</option>
+    {% for p in ['HighPriority', 'MediumPriority', 'LowPriority'] %}<option value="{{ p }}" {{ 'selected' if p == priority }}>{{ words(p) }}</option>{% endfor %}
+  </select>
+  <select name="status" style="width:auto">
+    <option value="">All</option><option value="open" {{ 'selected' if status == 'open' }}>Unacknowledged</option>
+  </select>
+  <button class="secondary">Filter</button>
+</form>
+<table>
+  <tr><th>Alarm</th><th>Equipment</th><th>Priority</th><th>Fault</th><th>Acknowledged</th><th></th></tr>
+  {% for a in alarms %}
+  <tr><td>{{ a.label }}</td><td><a href="{{ url_for('equipment', local=name(a.e)) }}">{{ a.eLabel }}</a></td>
+      <td class="pill-{{ a.priority.split()[0]|capitalize }}">{{ a.priority }}</td><td>{{ a.fault or '' }}</td>
+      <td>{{ 'yes' if a.ack == 'true' else 'no' }}</td>
+      <td><div class="row-actions">{% if a.ack != 'true' %}<form method="post" action="{{ url_for('acknowledge', local=name(a.a)) }}"><button class="confirm">Acknowledge</button></form>{% endif %}
+          <form method="post" action="{{ url_for('delete_alarm', local=name(a.a)) }}" onsubmit="return confirm('Delete this alarm?')"><button class="danger">Delete</button></form></div></td></tr>
+  {% else %}<tr><td colspan="6">No alarms match.</td></tr>{% endfor %}
+</table>
+{% endblock %}

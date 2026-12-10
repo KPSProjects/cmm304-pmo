@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if edit else 'Add' }} sensor{% endblock %}
+{% block content %}
+<h1>{{ 'Edit' if edit else 'Add' }} sensor</h1>
+{% if problems %}<ul class="problems">{% for p in problems %}<li>{{ p }}</li>{% endfor %}</ul>{% endif %}
+<form method="post" class="card">
+  <label for="label">Sensor name</label><input id="label" name="label" value="{{ form.label or '' }}" placeholder="Reactor 1 vibration sensor">
+  {% if not edit %}
+  <label for="equipment">Installed on</label>
+  <select id="equipment" name="equipment">{% for e in equipment %}<option value="{{ e.x }}" {{ 'selected' if form.equipment == e.x }}>{{ e.label }}</option>{% endfor %}</select>
+  <label for="property">Measured property</label><input id="property" name="property" value="{{ form.property or '' }}" placeholder="Reactor 1 vibration">
+  <label for="property_cls">Property type</label>
+  <select id="property_cls" name="property_cls">{% for c in property_classes %}<option value="{{ c }}" {{ 'selected' if form.property_cls == c }}>{{ words(c) }}</option>{% endfor %}</select>
+  {% endif %}
+  <label for="tag_name">Tag name</label><input id="tag_name" name="tag_name" value="{{ form.tag_name or '' }}" placeholder="Reactor1/Vibration">
+  <label for="unit">Unit</label>
+  <select id="unit" name="unit">{% for u in units %}<option value="{{ u.x }}" {{ 'selected' if form.unit == u.x }}>{{ u.label }}</option>{% endfor %}</select>
+  <label for="manufacturer">Manufacturer</label>
+  <select id="manufacturer" name="manufacturer"><option value="">Unknown</option>
+    {% for m in manufacturers %}<option value="{{ m.x }}" {{ 'selected' if form.manufacturer == m.x }}>{{ m.label }}</option>{% endfor %}</select>
+  <div class="actions"><button>Save</button></div>
+</form>
+<p class="legend">The reasoner classifies the sensor by its property type (for example a temperature sensor) after saving.</p>
+{% endblock %}

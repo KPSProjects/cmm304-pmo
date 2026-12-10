@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}{{ info[0].label }}{% endblock %}
+{% block content %}
+<h1>{{ info[0].label }}</h1>
+<p class="sub">{% for t in info %}{{ t.typeLabel|capitalize }}{% if not loop.last %}, {% endif %}{% endfor %} (stored)
+  {% for b in badges %}<span class="badge">{{ words(b) }}</span>{% endfor %}</p>
+<div class="actions">
+  <a class="button" href="{{ url_for('edit_equipment', local=local) }}">Edit</a>
+  <a class="button" href="{{ url_for('new_sensor') }}">Add sensor</a>
+  <a class="button" href="{{ url_for('new_maintenance', asset=iri) }}">Record maintenance</a>
+  <form class="inline" method="post" action="{{ url_for('delete_equipment', local=local) }}" onsubmit="return confirm('Delete this equipment?')"><button class="danger">Delete</button></form>
+</div>
+<p class="legend">Rows with a yellow background were inferred by the reasoner.</p>
+
+<h2>Location</h2>
+<table>{% for p in part_of %}<tr class="{{ '' if p.asserted == 'true' else 'inferred' }}"><td>Part of {{ p.label }}</td></tr>{% endfor %}</table>
+
+<h2>Sensors</h2>
+{% if sensors %}
+<table>
+  <tr><th>Sensor</th><th>Measures</th><th>Tag</th><th>Latest</th></tr>
+  {% for s in sensors %}
+  <tr><td><a href="{{ url_for('instrument', local=name(s.s)) }}">{{ s.label }}</a></td><td>{{ s.property }}</td>
+      <td><code>{{ s.tagName }}</code></td><td>{{ s.value }} {{ s.unit }}</td></tr>
+  {% endfor %}
+</table>
+{% else %}<p class="sub">No sensors recorded, so the reasoner cannot classify this as monitored equipment.</p>{% endif %}
+
+{% if actuators %}<h2>Valves acting on it</h2>
+<table>{% for a in actuators %}<tr><td><a href="{{ url_for('instrument', local=name(a.a)) }}">{{ a.label }}</a></td></tr>{% endfor %}</table>{% endif %}
+
+{% if connected %}<h2>Connected equipment</h2>
+<table>{% for c in connected %}<tr class="{{ '' if c.asserted == 'true' else 'inferred' }}"><td><a href="{{ url_for('equipment', local=name(c.c)) }}">{{ c.label }}</a></td></tr>{% endfor %}</table>{% endif %}
+
+<h2>Alarms</h2>
+{% if alarms %}
+<table>
+  <tr><th>Alarm</th><th>Priority</th><th>Acknowledged</th></tr>
+  {% for a in alarms %}<tr class="inferred"><td>{{ a.label }}</td><td class="pill-{{ a.priority.split()[0]|capitalize }}">{{ a.priority }}</td><td>{{ 'yes' if a.ack == 'true' else 'no' }}</td></tr>{% endfor %}
+</table>
+<p class="legend">Listed through the inferred inverse property "has alarm".</p>
+{% else %}<p class="sub">None.</p>{% endif %}
+
+<h2>Maintenance</h2>
+{% if maintenance %}
+<table>{% for m in maintenance %}<tr><td>{{ m.label }}</td><td>{{ m.at[:16]|replace('T', ' ') }}</td>
+  <td><div class="row-actions"><form method="post" action="{{ url_for('delete_maintenance', local=name(m.m)) }}" onsubmit="return confirm('Delete this maintenance record?')"><button class="danger">Delete</button></form></div></td></tr>{% endfor %}</table>
+{% else %}<p class="sub">None.</p>{% endif %}
+
+<h2>All stored and inferred facts (SPARQL DESCRIBE)</h2>
+<details><summary>Show Turtle</summary><pre>{{ turtle }}</pre></details>
+{% endblock %}

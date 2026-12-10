@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}{{ info.label }}{% endblock %}
+{% block content %}
+<h1>{{ info.label }}</h1>
+<p class="sub">{{ info.typeLabel|capitalize }} (stored){% if info.equipmentLabel %} on <a href="{{ url_for('equipment', local=name(info.equipment)) }}">{{ info.equipmentLabel }}</a>{% endif %}
+  {% for b in badges %}<span class="badge">{{ words(b) }}</span>{% endfor %}</p>
+{% if is_sensor %}
+<div class="actions">
+  <a class="button" href="{{ url_for('new_reading', sensor=iri) }}">Record reading</a>
+  <a class="button" href="{{ url_for('edit_sensor', local=local) }}">Edit</a>
+  <form class="inline" method="post" action="{{ url_for('delete_sensor', local=local) }}" onsubmit="return confirm('Delete this sensor with its tag, readings and alarms?')"><button class="danger">Delete</button></form>
+</div>
+{% endif %}
+<div class="grid">
+  {% if info.property %}<div class="card"><small class="legend">Observes</small><div>{{ info.property }}</div></div>{% endif %}
+  {% if info.tagName %}<div class="card"><small class="legend">Tag</small><div><code>{{ info.tagName }}</code> ({{ info.unit }})</div></div>{% endif %}
+  {% for l in limits %}<div class="card"><small class="legend">{{ l.type|capitalize }}</small><div>{{ l.value }}</div></div>{% endfor %}
+</div>
+
+{% if spark %}
+<h2>Recent readings</h2>
+<svg class="spark" viewBox="0 0 600 80" preserveAspectRatio="none"><polyline fill="none" stroke="#1f5f8b" stroke-width="2" points="{{ spark }}"/></svg>
+<table>
+  <tr><th>Time</th><th>Value</th></tr>
+  {% for r in readings|reverse %}{% if loop.index <= 8 %}
+  <tr class="{{ 'inferred' if r.high == 'true' else '' }}"><td>{{ r.t[:16]|replace('T', ' ') }}</td><td>{{ r.v }} {{ info.unit }}{% if r.high == 'true' %} <span class="badge">High temperature reading</span>{% endif %}</td></tr>
+  {% endif %}{% endfor %}
+</table>
+{% endif %}
+
+{% if loops %}<h2>Control loops</h2>
+<table>{% for l in loops %}<tr><td>{{ l.label }}</td><td>{% if l.complete == 'true' %}<span class="badge">Complete control loop</span>{% else %}<span class="badge plain">Incomplete</span>{% endif %}</td></tr>{% endfor %}</table>{% endif %}
+
+{% if info.manufacturer %}
+<h2>Manufacturer</h2>
+<div class="card">
+  <strong>{{ info.manufacturer }}</strong>
+  {% if wiki and wiki.item %}
+    <p>Country: {{ wiki.country or 'not recorded' }} &middot; Founded: {{ wiki.founded or 'not recorded' }}
+    {% if wiki.website %}&middot; <a href="{{ wiki.website }}">website</a>{% endif %}
+    &middot; <a href="{{ wiki.item }}">Wikidata</a></p>
+    <p class="legend">Fetched live from Wikidata with a federated SPARQL query (SERVICE).</p>
+  {% else %}
+    <p class="legend">Wikidata could not be reached, so only local data is shown.</p>
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}

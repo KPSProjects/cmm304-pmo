@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Control loops{% endblock %}
+{% block content %}
+<h1>Control loops</h1>
+<p class="sub">"Complete" is inferred by HermiT from the cardinality rule: exactly one controller, at least one sensor and one actuator.</p>
+<table>
+  <tr><th>Loop</th><th>Setpoint</th><th>Sensor</th><th>Controller</th><th>Actuator</th><th>Inferred</th></tr>
+  {% for l in loops %}
+  <tr><td>{{ l.label }}</td><td>{{ l.setpoint or '' }}</td><td>{{ l.sensor or 'missing' }}</td>
+      <td>{{ l.controller or 'missing' }}</td><td>{{ l.actuator or 'missing' }}</td>
+      <td>{% if l.complete == 'true' %}<span class="badge">Complete control loop</span>{% else %}<span class="badge plain">Not provably complete</span>{% endif %}</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

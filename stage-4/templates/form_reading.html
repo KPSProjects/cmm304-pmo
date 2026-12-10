@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Record reading{% endblock %}
+{% block content %}
+<h1>Record a reading</h1>
+{% if problems %}<ul class="problems">{% for p in problems %}<li>{{ p }}</li>{% endfor %}</ul>{% endif %}
+<form method="post" class="card">
+  <label for="sensor">Sensor</label>
+  <select id="sensor" name="sensor">{% for s in sensors %}<option value="{{ s.x }}" {{ 'selected' if form.sensor == s.x }}>{{ s.label }} ({{ s.tag }})</option>{% endfor %}</select>
+  <label for="value">Value</label><input id="value" name="value" value="{{ form.value or '' }}" placeholder="135.2">
+  <label for="time">Time (UTC)</label><input id="time" name="time" type="datetime-local" value="{{ form.time or '' }}">
+  <div class="actions"><button>Save</button></div>
+</form>
+<p class="legend">Readings that cross an alarm limit raise an alarm automatically (SPARQL rule), and the reasoner then updates critical assets.</p>
+{% endblock %}

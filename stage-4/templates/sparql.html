@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}SPARQL{% endblock %}
+{% block content %}
+<h1>SPARQL console</h1>
+<p class="sub">Read-only. Queries see the ontology, data and inferred graphs together.</p>
+<form method="post">
+  <label for="example">Load a competency question</label>
+  <select id="example" onchange="document.getElementById('query').value = this.value">
+    <option value="">Choose...</option>
+    {% for e in examples %}<option value="{{ e.query }}">{{ e.title }}</option>{% endfor %}
+  </select>
+  <label for="query">Query</label>
+  <textarea id="query" name="query" rows="14">{{ query }}</textarea>
+  <div class="actions">
+    <button>Run</button>
+    {% for f in ['csv', 'json', 'xml'] %}<button class="secondary" formaction="{{ url_for('sparql_download', fmt=f) }}">Download {{ f|upper }}</button>{% endfor %}
+  </div>
+</form>
+{% if error %}<div class="flash error">{{ error }}</div>{% endif %}
+{% if result %}
+  {% if result.ask is defined %}<div class="card">Answer: <strong>{{ 'true' if result.ask else 'false' }}</strong></div>
+  {% else %}
+  <p class="legend">{{ result.rows|length }} rows</p>
+  <table><tr>{% for v in result.vars %}<th>{{ v }}</th>{% endfor %}</tr>
+    {% for row in result.rows %}<tr>{% for c in row %}<td>{{ c.split('#')[-1] if c.startswith('http') and '#' in c else c }}</td>{% endfor %}</tr>{% endfor %}
+  </table>
+  {% endif %}
+{% endif %}
+{% endblock %}

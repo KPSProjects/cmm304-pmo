@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Plant{% endblock %}
+{% block content %}
+<h1>Tennessee Eastman plant</h1>
+<p class="sub">Highlighted badges come from the reasoner (inferred graph), not from stored data.</p>
+<div class="stats">
+  <div class="card"><div class="stat">{{ counts.equipment }}<small>equipment</small></div></div>
+  <div class="card"><div class="stat">{{ counts.sensors }}<small>sensors</small></div></div>
+  <div class="card"><div class="stat">{{ counts.readings }}<small>readings</small></div></div>
+  <div class="card"><div class="stat">{{ alarms|length }}<small>unacknowledged alarms</small></div></div>
+</div>
+<div class="button-bar">
+  <a class="button" href="{{ url_for('new_equipment') }}">Add equipment</a>
+  <a class="button" href="{{ url_for('new_sensor') }}">Add sensor</a>
+  <a class="button" href="{{ url_for('new_reading') }}">Record reading</a>
+  <a class="button" href="{{ url_for('new_maintenance') }}">Record maintenance</a>
+  <form method="post" action="{{ url_for('reasoning_rebuild') }}"><button class="secondary">Re-run reasoner</button></form>
+</div>
+{% for area, items in areas.items() %}
+<h2>{{ area|capitalize }}</h2>
+<table class="area-table">
+  <tr><th>Equipment</th><th>Inferred</th></tr>
+  {% for e in items %}
+  <tr><td>{% if e.parent != e.area %}&nbsp;&nbsp;&#8627; {% endif %}<a href="{{ url_for('equipment', local=name(e.e)) }}">{{ e.eLabel }}</a></td>
+      <td>{% if e.critical == 'true' %}<span class="badge">Critical asset</span>{% endif %}
+          {% if e.monitored == 'true' %}<span class="badge">Monitored</span>{% else %}<span class="badge plain">No sensor</span>{% endif %}</td></tr>
+  {% endfor %}
+</table>
+{% endfor %}
+<h2>Unacknowledged alarms</h2>
+{% if alarms %}
+<table class="alarm-table">
+  <tr><th>Alarm</th><th>Equipment</th><th>Priority</th><th></th></tr>
+  {% for a in alarms %}
+  <tr><td>{{ a.label }}</td><td><a href="{{ url_for('equipment', local=name(a.e)) }}">{{ a.eLabel }}</a></td>
+      <td class="pill-{{ a.priority.split()[0]|capitalize }}">{{ a.priority }}</td>
+      <td><div class="row-actions"><form method="post" action="{{ url_for('acknowledge', local=name(a.a)) }}"><button class="confirm">Acknowledge</button></form></div></td></tr>
+  {% endfor %}
+</table>
+{% else %}<p class="sub">None.</p>{% endif %}
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Record maintenance{% endblock %}
+{% block content %}
+<h1>Record maintenance</h1>
+{% if problems %}<ul class="problems">{% for p in problems %}<li>{{ p }}</li>{% endfor %}</ul>{% endif %}
+<form method="post" class="card">
+  <label for="cls">Type</label>
+  <select id="cls" name="cls">{% for c in maintenance_classes %}<option value="{{ c }}" {{ 'selected' if form.cls == c }}>{{ c }}</option>{% endfor %}</select>
+  <label for="asset">Asset</label>
+  <select id="asset" name="asset">{% for a in assets %}<option value="{{ a.x }}" {{ 'selected' if form.asset == a.x }}>{{ a.label }}</option>{% endfor %}</select>
+  <label for="time">Date and time (UTC)</label><input id="time" name="time" type="datetime-local" value="{{ form.time or '' }}">
+  <div class="actions"><button>Save</button></div>
+</form>
+{% endblock %}
