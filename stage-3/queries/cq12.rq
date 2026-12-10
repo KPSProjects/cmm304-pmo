@@ -1,0 +1,21 @@
+PREFIX pmo:  <https://kpsprojects.github.io/cmm304-pmo/pmo#>
+PREFIX tep:  <https://kpsprojects.github.io/cmm304-pmo/tep#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+# CQ12 Which observations exceeded the high limit configured for their tag?
+SELECT ?tagName ?time ?value ?limit
+WHERE {
+  ?obs pmo:ofTag ?tag ;
+       sosa:hasSimpleResult ?value ;
+       sosa:resultTime ?time .
+  ?tag pmo:hasTagName ?tagName ;
+       pmo:hasAlarmLimit ?l .
+  ?l pmo:hasLimitType pmo:HighLimit ;
+     pmo:limitValue ?limit .
+  FILTER (?value > ?limit)
+}
+ORDER BY ?tagName ?time

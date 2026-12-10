@@ -1,0 +1,30 @@
+PREFIX pmo:  <https://kpsprojects.github.io/cmm304-pmo/pmo#>
+PREFIX tep:  <https://kpsprojects.github.io/cmm304-pmo/tep#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+# CQ12 rule: build an alarm for every reading above its high limit.
+# Used by the web application to raise alarms from new readings.
+CONSTRUCT {
+  ?alarm a pmo:Alarm ;
+         pmo:raisedOn ?equipment ;
+         pmo:triggeredBy ?obs ;
+         pmo:hasPriority ?priority ;
+         pmo:raisedAt ?time .
+}
+WHERE {
+  ?obs pmo:ofTag ?tag ;
+       sosa:hasSimpleResult ?value ;
+       sosa:resultTime ?time ;
+       sosa:madeBySensor ?sensor .
+  ?equipment pmo:hasInstrument ?sensor .
+  ?tag pmo:hasAlarmLimit ?l .
+  ?l pmo:hasLimitType ?type ;
+     pmo:limitValue ?limit .
+  FILTER (?type IN (pmo:HighLimit, pmo:HighHighLimit) && ?value > ?limit)
+  BIND (IF(?type = pmo:HighHighLimit, pmo:HighPriority, pmo:MediumPriority) AS ?priority)
+  BIND (IRI(CONCAT(STR(?obs), "Alarm", STRAFTER(STR(?type), "#"))) AS ?alarm)
+}
