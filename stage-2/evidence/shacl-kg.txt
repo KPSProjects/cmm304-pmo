@@ -1,0 +1,4 @@
+Data: /home/claude/cmm304-pmo/stage-2/kg.ttl
+Conforms (no violations): True
+Results: 1 Warning: 1
+  [Warning] Recycle compressor 1 flow loop: This control loop has no actuator recorded, so it cannot act on the process.

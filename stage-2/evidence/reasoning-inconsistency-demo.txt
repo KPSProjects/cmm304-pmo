@@ -1,0 +1,1 @@
+INCONSISTENT: the reasoner found a contradiction. Open the file in Protege and use 'Explain inconsistent ontology' to see which statements clash.

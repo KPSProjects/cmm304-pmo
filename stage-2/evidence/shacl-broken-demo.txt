@@ -1,0 +1,12 @@
+Data: shacl-broken-demo.ttl
+Conforms (no violations): False
+Results: 9 Violation: 9
+  [Violation] Tank 9 level sensor: A sensor must be installed on exactly one piece of equipment.
+  [Violation] Tank 9 level sensor: A sensor must publish its value through at least one tag.
+  [Violation] Tank9LevelTag: A tag needs exactly one name in the form Equipment/Measurement, for example Reactor1/Temperature.
+  [Violation] Tank9LevelTag: A tag must belong to exactly one instrument.
+  [Violation] Tank 9: Equipment must be part of a process area or of other equipment.
+  [Violation] Tank9Reading001: An observation must have exactly one date and time.
+  [Violation] Tank9Reading001: Level readings must be between 0 and 100 percent: 150.0 is impossible.
+  [Violation] Tank9LevelHighHighLimit: Limits are in the wrong order: a high high limit must be above the high limit, and a low low limit below the low limit, on the same tag.
+  [Violation] Tank9Alarm001: An alarm needs exactly one priority: high, medium or low.
