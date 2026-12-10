@@ -8,36 +8,53 @@
    xmlns:vann="http://purl.org/vocab/vann/"
    xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
 >
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#triggeredBy">
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#Inspection">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#MaintenanceEvent"/>
+    <rdfs:label xml:lang="en">inspection</rdfs:label>
+    <skos:definition xml:lang="en">A maintenance event that checks condition without changing the asset.</skos:definition>
+    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#loopSensor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#ControlLoop"/>
+    <rdfs:range rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Sensor"/>
+    <rdfs:label xml:lang="en">loop sensor</rdfs:label>
+    <skos:definition xml:lang="en">Links a control loop to the sensor that measures the controlled property.</skos:definition>
+    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#loopController">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-    <rdfs:domain rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Alarm"/>
-    <rdfs:range rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Observation"/>
-    <rdfs:label xml:lang="en">triggered by</rdfs:label>
-    <skos:definition xml:lang="en">Links an alarm to the observation that crossed the limit.</skos:definition>
+    <rdfs:domain rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#ControlLoop"/>
+    <rdfs:range rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Controller"/>
+    <rdfs:label xml:lang="en">loop controller</rdfs:label>
+    <skos:definition xml:lang="en">Links a control loop to its controller. Functional: a loop has one controller.</skos:definition>
     <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#PhysicalAsset">
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#Instrument">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label xml:lang="en">physical asset</rdfs:label>
-    <skos:definition xml:lang="en">A tangible object installed and operated within a plant.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#PhysicalAsset"/>
+    <rdfs:label xml:lang="en">instrument</rdfs:label>
+    <skos:definition xml:lang="en">A device that measures, controls or acts on a process variable.</skos:definition>
+    <dcterms:source xml:lang="en">ANSI/ISA-5.1</dcterms:source>
     <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#TemperatureLoop">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:equivalentClass rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db60"/>
-    <rdfs:subClassOf rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db64"/>
-    <rdfs:label xml:lang="en">temperature loop</rdfs:label>
-    <skos:definition xml:lang="en">A control loop that controls some temperature. Every sensor in such a loop must be a temperature sensor.</skos:definition>
-    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb63">
+    <rdf:first rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb61"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#hasAlarmLimit">
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#performedOn">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdfs:domain rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Tag"/>
-    <rdfs:range rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#AlarmLimit"/>
-    <rdfs:label xml:lang="en">has alarm limit</rdfs:label>
-    <skos:definition xml:lang="en">Links a tag to a threshold configured on it.</skos:definition>
+    <rdfs:domain rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#MaintenanceEvent"/>
+    <rdfs:range rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#PhysicalAsset"/>
+    <rdfs:label xml:lang="en">performed on</rdfs:label>
+    <skos:definition xml:lang="en">Links a maintenance event to the asset that was worked on.</skos:definition>
     <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb72">
+    <rdf:first rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb66"/>
+    <rdf:rest rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb73"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#ObservableProperty">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
@@ -46,99 +63,28 @@
     <skos:definition xml:lang="en">A measurable quality of equipment or process material, such as the temperature of Reactor 1.</skos:definition>
     <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db5">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:unionOf rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db6"/>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb55">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#loopActuator"/>
+    <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:minQualifiedCardinality>
+    <owl:onClass rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Actuator"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db127">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Calibration"/>
-    <rdf:rest rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db128"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#associatedWithFault">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdfs:domain rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Alarm"/>
-    <rdfs:range rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#FaultScenario"/>
-    <rdfs:label xml:lang="en">associated with fault</rdfs:label>
-    <skos:definition xml:lang="en">Links an alarm to the abnormal plant condition that explains it.</skos:definition>
-    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#isAttachedTo">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdfs:domain rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Instrument"/>
-    <rdfs:range rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Equipment"/>
-    <rdfs:label xml:lang="en">is attached to</rdfs:label>
-    <skos:definition xml:lang="en">Inverse of has instrument: links an instrument to the equipment it is installed on.</skos:definition>
-    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#Actuator">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Instrument"/>
-    <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/Actuator"/>
-    <rdfs:label xml:lang="en">actuator</rdfs:label>
-    <skos:altLabel xml:lang="en">final control element</skos:altLabel>
-    <skos:definition xml:lang="en">An instrument that changes the process, such as a control valve.</skos:definition>
-    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db52">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db56"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db11">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#ProcessArea"/>
-    <rdf:rest rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db12"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#FaultScenario">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label xml:lang="en">fault scenario</rdfs:label>
-    <skos:definition xml:lang="en">A defined abnormal plant condition, such as a Tennessee Eastman Process disturbance.</skos:definition>
-    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db32">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db34"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db24">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db26"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#hasInstrument">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AsymmetricProperty"/>
-    <owl:inverseOf rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#isAttachedTo"/>
-    <rdfs:domain rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Equipment"/>
-    <rdfs:range rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Instrument"/>
-    <rdfs:label xml:lang="en">has instrument</rdfs:label>
-    <skos:definition xml:lang="en">Links equipment to an instrument installed on it. Asymmetric: an instrument can never have the equipment as its own instrument.</skos:definition>
-    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db12">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Plant"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/vocab/vann/preferredNamespacePrefix">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#example">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#Reactor">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#ProcessVessel"/>
-    <rdfs:label xml:lang="en">reactor</rdfs:label>
-    <skos:definition xml:lang="en">A vessel in which the main chemical reaction takes place.</skos:definition>
-    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb66">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.w3.org/ns/sosa/observedProperty"/>
+    <owl:someValuesFrom rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Temperature"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
     <owl:imports rdf:resource="http://www.w3.org/ns/sosa/"/>
-    <owl:versionIRI rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo/0.2.0"/>
-    <owl:versionInfo>0.2.0</owl:versionInfo>
-    <owl:priorVersion rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo/0.1.0"/>
+    <owl:versionIRI rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo/0.3.0"/>
+    <owl:versionInfo>0.3.0</owl:versionInfo>
+    <owl:priorVersion rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo/0.2.0"/>
     <dcterms:title xml:lang="en">Process Monitoring Ontology</dcterms:title>
     <dcterms:description xml:lang="en">An ontology for live monitoring of industrial process plants: equipment, instruments, SCADA tags, observations, alarms, control loops, maintenance events and fault scenarios. Populated with the public Tennessee Eastman Process benchmark plant.</dcterms:description>
     <dcterms:creator rdf:resource="https://github.com/KPSProjects"/>
     <dcterms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-11-18</dcterms:created>
-    <dcterms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-03</dcterms:modified>
+    <dcterms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-10</dcterms:modified>
     <dcterms:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
     <dcterms:source xml:lang="en">Downs, J.J. and Vogel, E.F. (1993) A plant-wide industrial process control problem. Computers and Chemical Engineering, 17(3), pp. 245-255.</dcterms:source>
     <dcterms:source xml:lang="en">ANSI/ISA-5.1 Instrumentation Symbols and Identification</dcterms:source>
@@ -146,7 +92,102 @@
     <vann:preferredNamespacePrefix>pmo</vann:preferredNamespacePrefix>
     <vann:preferredNamespaceUri>https://kpsprojects.github.io/cmm304-pmo/pmo#</vann:preferredNamespaceUri>
     <rdfs:seeAlso rdf:resource="https://github.com/KPSProjects/cmm304-pmo"/>
+    <skos:changeNote xml:lang="en">0.3.0 (2026-12-10): CriticalAsset deprecated and replaced by EquipmentWithHighPriorityAlarm, a semantic refinement after critical evaluation (same logical definition, clearer meaning). Sensor definition narrowed: transmitter recorded as a scope note; gauge and measurement point removed as synonyms.</skos:changeNote>
+    <skos:changeNote xml:lang="en">0.2.0: version published on GitHub before the final review; earlier versions are not described here.</skos:changeNote>
     <rdfs:comment xml:lang="en">Developed for the CMM304 Knowledge Modelling and Reasoning coursework at Robert Gordon University.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#LowPriority">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#AlarmPriority"/>
+    <rdfs:label xml:lang="en">low priority</rdfs:label>
+    <skos:definition xml:lang="en">For awareness; no urgent action needed.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb109">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#HeatExchanger"/>
+    <rdf:rest rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb110"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb118">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Controller"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#TemperatureSensor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:equivalentClass rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb20"/>
+    <rdfs:label xml:lang="en">temperature sensor</rdfs:label>
+    <skos:definition xml:lang="en">A sensor that observes some temperature. ISA-5.1 first letter T.</skos:definition>
+    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb119">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+    <owl:members rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb120"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#Flow">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#ObservableProperty"/>
+    <rdfs:label xml:lang="en">flow</rdfs:label>
+    <skos:definition xml:lang="en">The rate at which material moves through a line.</skos:definition>
+    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb104">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Manufacturer"/>
+    <rdf:rest rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb105"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#Controller">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Instrument"/>
+    <rdfs:label xml:lang="en">controller</rdfs:label>
+    <skos:altLabel xml:lang="en">indicating controller</skos:altLabel>
+    <skos:definition xml:lang="en">An instrument that compares a measurement to a setpoint and drives an actuator.</skos:definition>
+    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb96">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#ObservableProperty"/>
+    <rdf:rest rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb97"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#Manufacturer">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">manufacturer</rdfs:label>
+    <skos:definition xml:lang="en">An organisation that makes instruments or equipment.</skos:definition>
+    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#Analyser">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:equivalentClass rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb36"/>
+    <rdfs:label xml:lang="en">analyser</rdfs:label>
+    <skos:altLabel xml:lang="en">analyzer</skos:altLabel>
+    <skos:definition xml:lang="en">A sensor that observes some composition. ISA-5.1 first letter A.</skos:definition>
+    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#HighLimit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#LimitType"/>
+    <rdfs:label xml:lang="en">high limit</rdfs:label>
+    <skos:definition xml:lang="en">The upper warning threshold.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#raisedAt">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Alarm"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    <rdfs:label xml:lang="en">raised at</rdfs:label>
+    <skos:definition xml:lang="en">The date and time an alarm was raised.</skos:definition>
+    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb58">
+    <rdf:first rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb54"/>
+    <rdf:rest rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb59"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#loopActuator">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#ControlLoop"/>
+    <rdfs:range rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Actuator"/>
+    <rdfs:label xml:lang="en">loop actuator</rdfs:label>
+    <skos:definition xml:lang="en">Links a control loop to the actuator that changes the process.</skos:definition>
+    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb40">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb42"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#Plant">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
@@ -154,6 +195,70 @@
     <skos:altLabel xml:lang="en">site</skos:altLabel>
     <skos:definition xml:lang="en">An industrial site made up of process areas.</skos:definition>
     <dcterms:source xml:lang="en">IEC 62264 (ISA-95) Site</dcterms:source>
+    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#Calibration">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#MaintenanceEvent"/>
+    <rdfs:label xml:lang="en">calibration</rdfs:label>
+    <skos:definition xml:lang="en">A maintenance event that adjusts an instrument so its readings are accurate.</skos:definition>
+    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb27">
+    <rdf:first rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb25"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb44">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb46"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb52">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb56"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb80">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#MediumPriority"/>
+    <rdf:rest rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb81"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#monitorsProperty">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <owl:propertyChainAxiom rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb17"/>
+    <rdfs:domain rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Equipment"/>
+    <rdfs:range rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#ObservableProperty"/>
+    <rdfs:label xml:lang="en">monitors property</rdfs:label>
+    <skos:definition xml:lang="en">Links equipment to a property that one of its sensors observes. Never asserted by hand: the reasoner works it out from the chain has instrument followed by observes.</skos:definition>
+    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb113">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Separator"/>
+    <rdf:rest rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb114"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb64">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#loopSensor"/>
+    <owl:allValuesFrom rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#TemperatureSensor"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#LevelSensor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:equivalentClass rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb32"/>
+    <rdfs:label xml:lang="en">level sensor</rdfs:label>
+    <skos:definition xml:lang="en">A sensor that observes some level. ISA-5.1 first letter L.</skos:definition>
+    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#Sensor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Instrument"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/Sensor"/>
+    <rdfs:label xml:lang="en">sensor</rdfs:label>
+    <skos:definition xml:lang="en">An instrument that observes a property and publishes its value to the control or SCADA system.</skos:definition>
+    <skos:scopeNote xml:lang="en">Models the measuring instrument as the monitoring system sees it. In a plant this is usually a transmitter (a sensing element plus electronics that send the signal), but the terms are not synonyms: a gauge only indicates locally and publishes nothing, and a measurement point is a location on the process, not a device. Gauges and measurement points are out of scope.</skos:scopeNote>
+    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#Condenser">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#HeatExchanger"/>
+    <rdfs:label xml:lang="en">condenser</rdfs:label>
+    <skos:definition xml:lang="en">A heat exchanger that turns vapour into liquid.</skos:definition>
     <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#hasTag">
@@ -166,18 +271,80 @@
     <skos:definition xml:lang="en">Links an instrument to a SCADA tag that publishes its value. Inverse functional: a tag belongs to only one instrument, so two instruments sharing a tag would be inferred to be the same instrument.</skos:definition>
     <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#Calibration">
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#Compressor">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#MaintenanceEvent"/>
-    <rdfs:label xml:lang="en">calibration</rdfs:label>
-    <skos:definition xml:lang="en">A maintenance event that adjusts an instrument so its readings are accurate.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#RotatingEquipment"/>
+    <rdfs:label xml:lang="en">compressor</rdfs:label>
+    <skos:altLabel xml:lang="en">recycle compressor</skos:altLabel>
+    <skos:definition xml:lang="en">Rotating equipment that raises gas pressure.</skos:definition>
     <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#Alarm">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label xml:lang="en">alarm</rdfs:label>
-    <skos:definition xml:lang="en">An event raised on equipment when an observation crosses an alarm limit.</skos:definition>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#triggeredBy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Alarm"/>
+    <rdfs:range rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Observation"/>
+    <rdfs:label xml:lang="en">triggered by</rdfs:label>
+    <skos:definition xml:lang="en">Links an alarm to the observation that crossed the limit.</skos:definition>
     <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb5">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:unionOf rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb6"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb73">
+    <rdf:first rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb67"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb41">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#hasInstrument"/>
+    <owl:someValuesFrom rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Sensor"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb116">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Sensor"/>
+    <rdf:rest rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb117"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#hasInstrument">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AsymmetricProperty"/>
+    <owl:inverseOf rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#isAttachedTo"/>
+    <rdfs:domain rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Equipment"/>
+    <rdfs:range rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Instrument"/>
+    <rdfs:label xml:lang="en">has instrument</rdfs:label>
+    <skos:definition xml:lang="en">Links equipment to an instrument installed on it. Asymmetric: an instrument can never have the equipment as its own instrument.</skos:definition>
+    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb28">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb30"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#Separator">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#ProcessVessel"/>
+    <rdfs:label xml:lang="en">separator</rdfs:label>
+    <skos:altLabel xml:lang="en">vapour liquid separator</skos:altLabel>
+    <skos:definition xml:lang="en">A vessel that splits a vapour and liquid mixture.</skos:definition>
+    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb45">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#hasAlarm"/>
+    <owl:someValuesFrom rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#HighPriorityAlarm"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb31">
+    <rdf:first rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb29"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#FaultScenario">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">fault scenario</rdfs:label>
+    <skos:definition xml:lang="en">A defined abnormal plant condition, such as a Tennessee Eastman Process disturbance.</skos:definition>
+    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb70">
+    <rdf:first rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb69"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#observes">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
@@ -188,128 +355,203 @@
     <skos:definition xml:lang="en">Links a sensor to the property it measures. A specialised version of the SOSA observes property.</skos:definition>
     <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#Flow">
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#Stripper">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#ObservableProperty"/>
-    <rdfs:label xml:lang="en">flow</rdfs:label>
-    <skos:definition xml:lang="en">The rate at which material moves through a line.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#ProcessVessel"/>
+    <rdfs:label xml:lang="en">stripper</rdfs:label>
+    <skos:altLabel xml:lang="en">product stripper</skos:altLabel>
+    <skos:definition xml:lang="en">A column that removes light components from the product stream.</skos:definition>
     <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#HighLimit">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#LimitType"/>
-    <rdfs:label xml:lang="en">high limit</rdfs:label>
-    <skos:definition xml:lang="en">The upper warning threshold.</skos:definition>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#hasTagName">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-    <rdfs:domain rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Tag"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-    <rdfs:label xml:lang="en">has tag name</rdfs:label>
-    <skos:definition xml:lang="en">The tag path used in the SCADA system.</skos:definition>
-    <skos:example>Reactor1/Temperature</skos:example>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#isPartOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+    <owl:inverseOf rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#hasPart"/>
+    <rdfs:domain rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb1"/>
+    <rdfs:range rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb5"/>
+    <rdfs:label xml:lang="en">is part of</rdfs:label>
+    <skos:definition xml:lang="en">Links a component to the larger whole it belongs to, for example equipment to a process area, or a process area to a plant. Transitive: a part of a part is also a part of the whole.</skos:definition>
+    <rdfs:comment xml:lang="en">Domain and range are the same union so the same property links components, equipment, areas and plants; a transitive property needs matching domain and range for chains to stay meaningful. Because it is transitive, OWL 2 DL does not allow it to be asymmetric, functional or used in cardinality rules.</rdfs:comment>
     <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db110">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#RotatingEquipment"/>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb59">
+    <rdf:first rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb55"/>
     <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#LowLimit">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#LimitType"/>
-    <rdfs:label xml:lang="en">low limit</rdfs:label>
-    <skos:definition xml:lang="en">The lower warning threshold.</skos:definition>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#Instrument">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#PhysicalAsset"/>
-    <rdfs:label xml:lang="en">instrument</rdfs:label>
-    <skos:definition xml:lang="en">A device that measures, controls or acts on a process variable.</skos:definition>
-    <dcterms:source xml:lang="en">ANSI/ISA-5.1</dcterms:source>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#hasAlarm">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Equipment"/>
+    <rdfs:range rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Alarm"/>
+    <rdfs:label xml:lang="en">has alarm</rdfs:label>
+    <skos:definition xml:lang="en">Inverse of raised on: links equipment to an alarm raised on it.</skos:definition>
     <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db28">
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb43">
+    <rdf:first rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb41"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#manufacturedBy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Instrument"/>
+    <rdfs:range rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Manufacturer"/>
+    <rdfs:label xml:lang="en">manufactured by</rdfs:label>
+    <skos:definition xml:lang="en">Links an instrument to the organisation that made it.</skos:definition>
+    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#MediumPriority">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#AlarmPriority"/>
+    <rdfs:label xml:lang="en">medium priority</rdfs:label>
+    <skos:definition xml:lang="en">Needs operator action soon.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#ControlLoop">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db30"/>
+    <rdfs:label xml:lang="en">control loop</rdfs:label>
+    <skos:definition xml:lang="en">A sensor, controller and actuator working together to hold a property at a setpoint.</skos:definition>
+    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db105">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#AlarmPriority"/>
-    <rdf:rest rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db106"/>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb84">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#HighLimit"/>
+    <rdf:rest rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb85"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#limitValue">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb23">
+    <rdf:first rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb21"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#AlarmPriority">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:equivalentClass rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb74"/>
+    <rdfs:label xml:lang="en">alarm priority</rdfs:label>
+    <skos:definition xml:lang="en">The urgency of an alarm. Closed list: high, medium or low.</skos:definition>
+    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#FlowSensor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:equivalentClass rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb28"/>
+    <rdfs:label xml:lang="en">flow sensor</rdfs:label>
+    <skos:definition xml:lang="en">A sensor that observes some flow. ISA-5.1 first letter F.</skos:definition>
+    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb92">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+    <owl:members rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb93"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:unionOf rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#Observation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/Observation"/>
+    <rdfs:label xml:lang="en">observation</rdfs:label>
+    <skos:altLabel xml:lang="en">reading</skos:altLabel>
+    <skos:definition xml:lang="en">One reading of a tag: its value, its time and the sensor that made it.</skos:definition>
+    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb19">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#hasTagName"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/vocab/vann/preferredNamespaceUri">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#Alarm">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">alarm</rdfs:label>
+    <skos:definition xml:lang="en">An event raised on equipment when an observation crosses an alarm limit.</skos:definition>
+    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb12">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Plant"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb82">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:oneOf rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb83"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb53">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#loopController"/>
+    <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    <owl:onClass rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Controller"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb112">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Reactor"/>
+    <rdf:rest rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb113"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb22">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Sensor"/>
+    <rdf:rest rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb23"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#CriticalAsset">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    <dcterms:isReplacedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#EquipmentWithHighPriorityAlarm"/>
+    <rdfs:label xml:lang="en">critical asset (deprecated)</rdfs:label>
+    <skos:definition xml:lang="en">Deprecated. Use equipment with high priority alarm.</skos:definition>
+    <skos:historyNote xml:lang="en">Up to version 0.2.0 this class was defined as equipment that has raised at least one high priority alarm. Critical evaluation showed the name was misleading: in asset management, criticality means how much a failure would matter, and one high priority alarm does not make equipment critical. Version 0.3.0 moved the unchanged definition to pmo:EquipmentWithHighPriorityAlarm and removed the definition from this class.</skos:historyNote>
+    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#HighPriorityAlarm">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:equivalentClass rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb48"/>
+    <rdfs:label xml:lang="en">high priority alarm</rdfs:label>
+    <skos:definition xml:lang="en">An alarm whose priority is high.</skos:definition>
+    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#HighTemperatureReading">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:equivalentClass rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb65"/>
+    <rdfs:label xml:lang="en">high temperature reading</rdfs:label>
+    <skos:definition xml:lang="en">A temperature observation with a value above 130 degrees Celsius, the high alarm threshold used for the reference reactor.</skos:definition>
+    <rdfs:comment xml:lang="en">Demonstrates a datatype restriction. The fixed threshold suits the reference plant; per-tag limits are compared in SPARQL (competency question 12).</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#hasLimitType">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
     <rdfs:domain rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#AlarmLimit"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
-    <rdfs:label xml:lang="en">limit value</rdfs:label>
-    <skos:definition xml:lang="en">The threshold value of an alarm limit, in the unit of its tag.</skos:definition>
+    <rdfs:range rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#LimitType"/>
+    <rdfs:label xml:lang="en">has limit type</rdfs:label>
+    <skos:definition xml:lang="en">States whether an alarm limit is a high high, high, low or low low limit.</skos:definition>
     <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#ProcessVessel">
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#Actuator">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Equipment"/>
-    <rdfs:label xml:lang="en">process vessel</rdfs:label>
-    <skos:definition xml:lang="en">Equipment that contains material during processing.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Instrument"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/Actuator"/>
+    <rdfs:label xml:lang="en">actuator</rdfs:label>
+    <skos:altLabel xml:lang="en">final control element</skos:altLabel>
+    <skos:definition xml:lang="en">An instrument that changes the process, such as a control valve.</skos:definition>
     <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db18">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#observes"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db123">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Level"/>
-    <rdf:rest rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db124"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#RotatingEquipment">
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#LimitType">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Equipment"/>
-    <rdfs:label xml:lang="en">rotating equipment</rdfs:label>
-    <skos:definition xml:lang="en">Equipment with a driven rotating element.</skos:definition>
+    <owl:equivalentClass rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb82"/>
+    <rdfs:label xml:lang="en">limit type</rdfs:label>
+    <skos:definition xml:lang="en">The kind of alarm threshold. Closed list: high high, high, low or low low.</skos:definition>
     <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db115">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
-    <owl:members rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db116"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db116">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Sensor"/>
-    <rdf:rest rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db117"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#raisedAt">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-    <rdfs:domain rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Alarm"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
-    <rdfs:label xml:lang="en">raised at</rdfs:label>
-    <skos:definition xml:lang="en">The date and time an alarm was raised.</skos:definition>
-    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#LevelSensor">
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#TemperatureLoop">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:equivalentClass rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db32"/>
-    <rdfs:label xml:lang="en">level sensor</rdfs:label>
-    <skos:definition xml:lang="en">A sensor that observes some level. ISA-5.1 first letter L.</skos:definition>
+    <owl:equivalentClass rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb60"/>
+    <rdfs:subClassOf rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb64"/>
+    <rdfs:label xml:lang="en">temperature loop</rdfs:label>
+    <skos:definition xml:lang="en">A control loop that controls some temperature. Every sensor in such a loop must be a temperature sensor.</skos:definition>
     <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#Temperature">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#ObservableProperty"/>
-    <rdfs:label xml:lang="en">temperature</rdfs:label>
-    <skos:definition xml:lang="en">How hot or cold equipment or material is.</skos:definition>
-    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db37">
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb49">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#observes"/>
-    <owl:someValuesFrom rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Composition"/>
+    <owl:onProperty rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#hasPriority"/>
+    <owl:hasValue rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#HighPriority"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#PressureSensor">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:equivalentClass rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db24"/>
-    <rdfs:label xml:lang="en">pressure sensor</rdfs:label>
-    <skos:definition xml:lang="en">A sensor that observes some pressure. ISA-5.1 first letter P.</skos:definition>
-    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb85">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#LowLimit"/>
+    <rdf:rest rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb86"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb14">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#PhysicalAsset"/>
+    <rdf:rest rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb15"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#HighHighLimit">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
@@ -317,142 +559,36 @@
     <rdfs:label xml:lang="en">high high limit</rdfs:label>
     <skos:definition xml:lang="en">The upper emergency threshold, above the high limit.</skos:definition>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db69">
-    <xsd:minExclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">130.0</xsd:minExclusive>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb93">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Plant"/>
+    <rdf:rest rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb94"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#Controller">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Instrument"/>
-    <rdfs:label xml:lang="en">controller</rdfs:label>
-    <skos:altLabel xml:lang="en">indicating controller</skos:altLabel>
-    <skos:definition xml:lang="en">An instrument that compares a measurement to a setpoint and drives an actuator.</skos:definition>
-    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb94">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#ProcessArea"/>
+    <rdf:rest rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb95"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db17">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#hasInstrument"/>
-    <rdf:rest rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db18"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#AlarmPriority">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:equivalentClass rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db74"/>
-    <rdfs:label xml:lang="en">alarm priority</rdfs:label>
-    <skos:definition xml:lang="en">The urgency of an alarm. Closed list: high, medium or low.</skos:definition>
-    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db90">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#LowLimit"/>
-    <rdf:rest rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db91"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db66">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="http://www.w3.org/ns/sosa/observedProperty"/>
-    <owl:someValuesFrom rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Temperature"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#loopActuator">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#hasSetpoint">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
     <rdfs:domain rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#ControlLoop"/>
-    <rdfs:range rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Actuator"/>
-    <rdfs:label xml:lang="en">loop actuator</rdfs:label>
-    <skos:definition xml:lang="en">Links a control loop to the actuator that changes the process.</skos:definition>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdfs:label xml:lang="en">has setpoint</rdfs:label>
+    <skos:definition xml:lang="en">The target value a control loop holds its property at.</skos:definition>
     <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db59">
-    <rdf:first rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db55"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#MaintenanceEvent">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label xml:lang="en">maintenance event</rdfs:label>
-    <skos:definition xml:lang="en">Work carried out on a physical asset.</skos:definition>
-    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#monitorsProperty">
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#isTagOf">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <owl:propertyChainAxiom rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db17"/>
-    <rdfs:domain rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Equipment"/>
-    <rdfs:range rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#ObservableProperty"/>
-    <rdfs:label xml:lang="en">monitors property</rdfs:label>
-    <skos:definition xml:lang="en">Links equipment to a property that one of its sensors observes. Never asserted by hand: the reasoner works it out from the chain has instrument followed by observes.</skos:definition>
-    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#raisedOn">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-    <owl:inverseOf rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#hasAlarm"/>
-    <rdfs:domain rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Alarm"/>
-    <rdfs:range rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Equipment"/>
-    <rdfs:label xml:lang="en">raised on</rdfs:label>
-    <skos:definition xml:lang="en">Links an alarm to the equipment it concerns. Functional: an alarm is raised on one piece of equipment.</skos:definition>
-    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db81">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#LowPriority"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db107">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
-    <owl:members rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db108"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db109">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#HeatExchanger"/>
-    <rdf:rest rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db110"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db6">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#PhysicalAsset"/>
-    <rdf:rest rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db7"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#TemperatureSensor">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:equivalentClass rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db20"/>
-    <rdfs:label xml:lang="en">temperature sensor</rdfs:label>
-    <skos:definition xml:lang="en">A sensor that observes some temperature. ISA-5.1 first letter T.</skos:definition>
-    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#HighPriority">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#AlarmPriority"/>
-    <rdfs:label xml:lang="en">high priority</rdfs:label>
-    <skos:definition xml:lang="en">Needs immediate operator action.</skos:definition>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db91">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#LowLowLimit"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db35">
-    <rdf:first rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db33"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db122">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Flow"/>
-    <rdf:rest rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db123"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db76">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#MediumPriority"/>
-    <rdf:rest rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db77"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/dc/terms/license">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#HighTemperatureReading">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:equivalentClass rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db65"/>
-    <rdfs:label xml:lang="en">high temperature reading</rdfs:label>
-    <skos:definition xml:lang="en">A temperature observation with a value above 130 degrees Celsius, the high alarm threshold used for the reference reactor.</skos:definition>
-    <rdfs:comment xml:lang="en">Demonstrates a datatype restriction. The fixed threshold suits the reference plant; per-tag limits are compared in SPARQL (competency question 12).</rdfs:comment>
-    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#hasUnit">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
     <rdfs:domain rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Tag"/>
-    <rdfs:range rdf:resource="http://qudt.org/schema/qudt/Unit"/>
-    <rdfs:label xml:lang="en">has unit</rdfs:label>
-    <skos:definition xml:lang="en">Links a tag to the QUDT unit its values are recorded in, for example degrees Celsius. Functional: a tag has one unit.</skos:definition>
+    <rdfs:range rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Instrument"/>
+    <rdfs:label xml:lang="en">is tag of</rdfs:label>
+    <skos:definition xml:lang="en">Inverse of has tag: links a tag to its instrument.</skos:definition>
     <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db48">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db50"/>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#LowLimit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#LimitType"/>
+    <rdfs:label xml:lang="en">low limit</rdfs:label>
+    <skos:definition xml:lang="en">The lower warning threshold.</skos:definition>
   </rdf:Description>
   <rdf:Description rdf:about="http://qudt.org/schema/qudt/Unit">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
@@ -460,104 +596,34 @@
     <skos:definition xml:lang="en">A standard unit in which a quantity is expressed, such as degree Celsius.</skos:definition>
     <rdfs:isDefinedBy rdf:resource="http://qudt.org/schema/qudt/"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db71">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Observation"/>
-    <rdf:rest rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db72"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#Condenser">
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb32">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#HeatExchanger"/>
-    <rdfs:label xml:lang="en">condenser</rdfs:label>
-    <skos:definition xml:lang="en">A heat exchanger that turns vapour into liquid.</skos:definition>
-    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
+    <owl:intersectionOf rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb34"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#hasPart">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdfs:domain rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db9"/>
-    <rdfs:range rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db13"/>
-    <rdfs:label xml:lang="en">has part</rdfs:label>
-    <skos:definition xml:lang="en">Inverse of is part of: links a whole to one of its components.</skos:definition>
-    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#isPartOf">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
-    <owl:inverseOf rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#hasPart"/>
-    <rdfs:domain rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db1"/>
-    <rdfs:range rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db5"/>
-    <rdfs:label xml:lang="en">is part of</rdfs:label>
-    <skos:definition xml:lang="en">Links a component to the larger whole it belongs to, for example equipment to a process area, or a process area to a plant. Transitive: a part of a part is also a part of the whole.</skos:definition>
-    <rdfs:comment xml:lang="en">Domain and range are the same union so the same property links components, equipment, areas and plants; a transitive property needs matching domain and range for chains to stay meaningful. Because it is transitive, OWL 2 DL does not allow it to be asymmetric, functional or used in cardinality rules.</rdfs:comment>
-    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db101">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#ControlLoop"/>
-    <rdf:rest rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db102"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db125">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
-    <owl:members rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db126"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db70">
-    <rdf:first rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db69"/>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb8">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Plant"/>
     <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#loopController">
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb16">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Plant"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#controlsProperty">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
     <rdfs:domain rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#ControlLoop"/>
-    <rdfs:range rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Controller"/>
-    <rdfs:label xml:lang="en">loop controller</rdfs:label>
-    <skos:definition xml:lang="en">Links a control loop to its controller. Functional: a loop has one controller.</skos:definition>
+    <rdfs:range rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#ObservableProperty"/>
+    <rdfs:label xml:lang="en">controls property</rdfs:label>
+    <skos:definition xml:lang="en">Links a control loop to the property it holds at a setpoint.</skos:definition>
     <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db15">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#ProcessArea"/>
-    <rdf:rest rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db16"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db43">
-    <rdf:first rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db41"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db73">
-    <rdf:first rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db67"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#hasPriority">
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#ofTag">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-    <rdfs:domain rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Alarm"/>
-    <rdfs:range rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#AlarmPriority"/>
-    <rdfs:label xml:lang="en">has priority</rdfs:label>
-    <skos:definition xml:lang="en">Links an alarm to its priority. Functional: an alarm has one priority.</skos:definition>
+    <rdfs:domain rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Observation"/>
+    <rdfs:range rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Tag"/>
+    <rdfs:label xml:lang="en">of tag</rdfs:label>
+    <skos:definition xml:lang="en">Links an observation to the tag it was read from. Functional: each observation comes from exactly one tag.</skos:definition>
     <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db86">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#LowLowLimit"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db75">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#HighPriority"/>
-    <rdf:rest rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db76"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#HighPriorityAlarm">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:equivalentClass rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db48"/>
-    <rdfs:label xml:lang="en">high priority alarm</rdfs:label>
-    <skos:definition xml:lang="en">An alarm whose priority is high.</skos:definition>
-    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#CriticalAsset">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:equivalentClass rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db44"/>
-    <rdfs:label xml:lang="en">critical asset</rdfs:label>
-    <skos:definition xml:lang="en">Equipment that has raised at least one high priority alarm.</skos:definition>
-    <rdfs:comment xml:lang="en">Answers competency question 7. No individual is ever asserted as a critical asset; membership comes only from reasoning.</rdfs:comment>
-    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db117">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Actuator"/>
-    <rdf:rest rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db118"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#performedAt">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
@@ -569,65 +635,59 @@
     <rdfs:comment xml:lang="en">Uses xsd:dateTime rather than xsd:date because xsd:date is not in the OWL 2 datatype map, so OWL 2 DL reasoners such as HermiT reject it.</rdfs:comment>
     <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db10">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#PhysicalAsset"/>
-    <rdf:rest rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db11"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db20">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db22"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db112">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Reactor"/>
-    <rdf:rest rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db113"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db114">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Stripper"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db30">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Sensor"/>
-    <rdf:rest rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db31"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#hasLimitType">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#limitValue">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
     <rdfs:domain rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#AlarmLimit"/>
-    <rdfs:range rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#LimitType"/>
-    <rdfs:label xml:lang="en">has limit type</rdfs:label>
-    <skos:definition xml:lang="en">States whether an alarm limit is a high high, high, low or low low limit.</skos:definition>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdfs:label xml:lang="en">limit value</rdfs:label>
+    <skos:definition xml:lang="en">The threshold value of an alarm limit, in the unit of its tag.</skos:definition>
     <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#ProcessArea">
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb11">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#ProcessArea"/>
+    <rdf:rest rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb12"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#isAcknowledged">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Alarm"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+    <rdfs:label xml:lang="en">is acknowledged</rdfs:label>
+    <skos:definition xml:lang="en">Whether an operator has acknowledged the alarm.</skos:definition>
+    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#HeatExchanger">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label xml:lang="en">process area</rdfs:label>
-    <skos:altLabel xml:lang="en">area</skos:altLabel>
-    <skos:definition xml:lang="en">A functionally grouped section of a plant, such as the reaction area.</skos:definition>
-    <dcterms:source xml:lang="en">IEC 62264 (ISA-95) Area</dcterms:source>
+    <rdfs:subClassOf rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Equipment"/>
+    <rdfs:label xml:lang="en">heat exchanger</rdfs:label>
+    <skos:definition xml:lang="en">Equipment that transfers heat between two fluids.</skos:definition>
     <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#manufacturedBy">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdfs:domain rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Instrument"/>
-    <rdfs:range rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Manufacturer"/>
-    <rdfs:label xml:lang="en">manufactured by</rdfs:label>
-    <skos:definition xml:lang="en">Links an instrument to the organisation that made it.</skos:definition>
-    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb7">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#ProcessArea"/>
+    <rdf:rest rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb8"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#Level">
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#Equipment">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#ObservableProperty"/>
-    <rdfs:label xml:lang="en">level</rdfs:label>
-    <skos:definition xml:lang="en">How full a vessel is.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#PhysicalAsset"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/FeatureOfInterest"/>
+    <rdfs:label xml:lang="en">equipment</rdfs:label>
+    <skos:altLabel xml:lang="en">unit operation</skos:altLabel>
+    <skos:definition xml:lang="en">A physical asset that holds, transforms or moves process material.</skos:definition>
     <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
+    <owl:disjointWith rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Instrument"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db79">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#HighPriority"/>
-    <rdf:rest rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db80"/>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb107">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+    <owl:members rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb108"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db9">
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#RotatingEquipment">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:unionOf rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db10"/>
+    <rdfs:subClassOf rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Equipment"/>
+    <rdfs:label xml:lang="en">rotating equipment</rdfs:label>
+    <skos:definition xml:lang="en">Equipment with a driven rotating element.</skos:definition>
+    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#Composition">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
@@ -635,6 +695,111 @@
     <rdfs:label xml:lang="en">composition</rdfs:label>
     <skos:definition xml:lang="en">The proportion of a component within a stream.</skos:definition>
     <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb38">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Sensor"/>
+    <rdf:rest rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb39"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb88">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#HighHighLimit"/>
+    <rdf:rest rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb89"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb89">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#HighLimit"/>
+    <rdf:rest rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb90"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb95">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#PhysicalAsset"/>
+    <rdf:rest rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb96"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb128">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Repair"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb97">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Tag"/>
+    <rdf:rest rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb98"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb86">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#LowLowLimit"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb56">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#ControlLoop"/>
+    <rdf:rest rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb57"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#isConnectedTo">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+    <rdfs:domain rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Equipment"/>
+    <rdfs:range rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Equipment"/>
+    <rdfs:label xml:lang="en">is connected to</rdfs:label>
+    <skos:definition xml:lang="en">Two pieces of equipment are joined by process pipework. Symmetric: if A is connected to B, then B is connected to A.</skos:definition>
+    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#definition">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#Tag">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:hasKey rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb19"/>
+    <rdfs:label xml:lang="en">tag</rdfs:label>
+    <skos:altLabel xml:lang="en">point</skos:altLabel>
+    <skos:altLabel xml:lang="en">data point</skos:altLabel>
+    <skos:definition xml:lang="en">A named data point in a SCADA or control system that publishes one instrument value.</skos:definition>
+    <rdfs:comment xml:lang="en">The key on tag name means two tags with the same name are treated as the same tag.</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#ControlValve">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Actuator"/>
+    <rdfs:label xml:lang="en">control valve</rdfs:label>
+    <skos:definition xml:lang="en">An actuator that adjusts flow by changing its opening.</skos:definition>
+    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#LowLowLimit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#LimitType"/>
+    <rdfs:label xml:lang="en">low low limit</rdfs:label>
+    <skos:definition xml:lang="en">The lower emergency threshold, below the low limit.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#hasTagName">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Tag"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">has tag name</rdfs:label>
+    <skos:definition xml:lang="en">The tag path used in the SCADA system.</skos:definition>
+    <skos:example>Reactor1/Temperature</skos:example>
+    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb62">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#ControlLoop"/>
+    <rdf:rest rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb63"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb81">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#LowPriority"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb83">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#HighHighLimit"/>
+    <rdf:rest rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb84"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb34">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Sensor"/>
+    <rdf:rest rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb35"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb47">
+    <rdf:first rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb45"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb87">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+    <owl:distinctMembers rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb88"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb9">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:unionOf rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb10"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#actsOn">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
@@ -644,72 +809,249 @@
     <skos:definition xml:lang="en">Links an actuator to the equipment whose process it changes.</skos:definition>
     <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#FlowSensor">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:equivalentClass rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db28"/>
-    <rdfs:label xml:lang="en">flow sensor</rdfs:label>
-    <skos:definition xml:lang="en">A sensor that observes some flow. ISA-5.1 first letter F.</skos:definition>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb78">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+    <owl:distinctMembers rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb79"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#hasAlarmLimit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Tag"/>
+    <rdfs:range rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#AlarmLimit"/>
+    <rdfs:label xml:lang="en">has alarm limit</rdfs:label>
+    <skos:definition xml:lang="en">Links a tag to a threshold configured on it.</skos:definition>
     <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db36">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db38"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#ControlValve">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Actuator"/>
-    <rdfs:label xml:lang="en">control valve</rdfs:label>
-    <skos:definition xml:lang="en">An actuator that adjusts flow by changing its opening.</skos:definition>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#hasUnit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Tag"/>
+    <rdfs:range rdf:resource="http://qudt.org/schema/qudt/Unit"/>
+    <rdfs:label xml:lang="en">has unit</rdfs:label>
+    <skos:definition xml:lang="en">Links a tag to the QUDT unit its values are recorded in, for example degrees Celsius. Functional: a tag has one unit.</skos:definition>
     <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#Sensor">
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#Repair">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Instrument"/>
-    <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/Sensor"/>
-    <rdfs:label xml:lang="en">sensor</rdfs:label>
-    <skos:altLabel xml:lang="en">transmitter</skos:altLabel>
-    <skos:altLabel xml:lang="en">gauge</skos:altLabel>
-    <skos:altLabel xml:lang="en">measurement point</skos:altLabel>
-    <skos:definition xml:lang="en">An instrument that observes a property and publishes its value.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#MaintenanceEvent"/>
+    <rdfs:label xml:lang="en">repair</rdfs:label>
+    <skos:definition xml:lang="en">A maintenance event that restores a faulty asset to working order.</skos:definition>
+    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#MaintenanceEvent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">maintenance event</rdfs:label>
+    <skos:definition xml:lang="en">Work carried out on a physical asset.</skos:definition>
+    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb30">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Sensor"/>
+    <rdf:rest rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb31"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#EquipmentWithHighPriorityAlarm">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:equivalentClass rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb44"/>
+    <rdfs:label xml:lang="en">equipment with high priority alarm</rdfs:label>
+    <skos:definition xml:lang="en">Equipment that has raised at least one high priority alarm.</skos:definition>
+    <rdfs:comment xml:lang="en">Answers competency question 7. No individual is ever asserted as a member; membership comes only from reasoning. This says nothing about how important the equipment is to the plant: asset criticality is out of scope.</rdfs:comment>
+    <skos:historyNote xml:lang="en">Added in version 0.3.0 to replace pmo:CriticalAsset, with the same logical definition.</skos:historyNote>
+    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb10">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#PhysicalAsset"/>
+    <rdf:rest rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb11"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#raisedOn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <owl:inverseOf rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#hasAlarm"/>
+    <rdfs:domain rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Alarm"/>
+    <rdfs:range rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Equipment"/>
+    <rdfs:label xml:lang="en">raised on</rdfs:label>
+    <skos:definition xml:lang="en">Links an alarm to the equipment it concerns. Functional: an alarm is raised on one piece of equipment.</skos:definition>
+    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#Temperature">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#ObservableProperty"/>
+    <rdfs:label xml:lang="en">temperature</rdfs:label>
+    <skos:definition xml:lang="en">How hot or cold equipment or material is.</skos:definition>
+    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb2">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#PhysicalAsset"/>
+    <rdf:rest rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb3"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb67">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.w3.org/ns/sosa/hasSimpleResult"/>
+    <owl:someValuesFrom rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb68"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb13">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:unionOf rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb14"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb127">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Calibration"/>
+    <rdf:rest rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb128"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/terms/source">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#hasPart">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb9"/>
+    <rdfs:range rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb13"/>
+    <rdfs:label xml:lang="en">has part</rdfs:label>
+    <skos:definition xml:lang="en">Inverse of is part of: links a whole to one of its components.</skos:definition>
+    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb75">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#HighPriority"/>
+    <rdf:rest rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb76"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/terms/isReplacedBy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb20">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb22"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/terms/modified">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb90">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#LowLimit"/>
+    <rdf:rest rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb91"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb74">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:oneOf rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb75"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb29">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#observes"/>
+    <owl:someValuesFrom rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Flow"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb114">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Stripper"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb123">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Level"/>
+    <rdf:rest rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb124"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#hasPriority">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Alarm"/>
+    <rdfs:range rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#AlarmPriority"/>
+    <rdfs:label xml:lang="en">has priority</rdfs:label>
+    <skos:definition xml:lang="en">Links an alarm to its priority. Functional: an alarm has one priority.</skos:definition>
+    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb25">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#observes"/>
+    <owl:someValuesFrom rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Pressure"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#associatedWithFault">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Alarm"/>
+    <rdfs:range rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#FaultScenario"/>
+    <rdfs:label xml:lang="en">associated with fault</rdfs:label>
+    <skos:definition xml:lang="en">Links an alarm to the abnormal plant condition that explains it.</skos:definition>
     <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#CompleteControlLoop">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:equivalentClass rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db52"/>
+    <owl:equivalentClass rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb52"/>
     <rdfs:label xml:lang="en">complete control loop</rdfs:label>
     <skos:definition xml:lang="en">A control loop with exactly one controller and at least one sensor and one actuator.</skos:definition>
     <rdfs:comment xml:lang="en">Exactly one controller can be proven because loop controller is a functional property.</rdfs:comment>
     <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db55">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#loopActuator"/>
-    <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:minQualifiedCardinality>
-    <owl:onClass rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Actuator"/>
+  <rdf:Description rdf:about="http://purl.org/dc/terms/description">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#AlarmLimit">
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb101">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#ControlLoop"/>
+    <rdf:rest rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb102"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb77">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#LowPriority"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb122">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Flow"/>
+    <rdf:rest rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb123"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#ProcessArea">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label xml:lang="en">alarm limit</rdfs:label>
-    <skos:definition xml:lang="en">A configured threshold on a tag that raises an alarm when crossed.</skos:definition>
+    <rdfs:label xml:lang="en">process area</rdfs:label>
+    <skos:altLabel xml:lang="en">area</skos:altLabel>
+    <skos:definition xml:lang="en">A functionally grouped section of a plant, such as the reaction area.</skos:definition>
+    <dcterms:source xml:lang="en">IEC 62264 (ISA-95) Area</dcterms:source>
     <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db78">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
-    <owl:distinctMembers rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db79"/>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#PhysicalAsset">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">physical asset</rdfs:label>
+    <skos:definition xml:lang="en">A tangible object installed and operated within a plant.</skos:definition>
+    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#isTagOf">
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb91">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#LowLowLimit"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#MonitoredEquipment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:equivalentClass rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb40"/>
+    <rdfs:label xml:lang="en">monitored equipment</rdfs:label>
+    <skos:definition xml:lang="en">Equipment with at least one attached sensor.</skos:definition>
+    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#isAttachedTo">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdfs:domain rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Tag"/>
-    <rdfs:range rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Instrument"/>
-    <rdfs:label xml:lang="en">is tag of</rdfs:label>
-    <skos:definition xml:lang="en">Inverse of has tag: links a tag to its instrument.</skos:definition>
+    <rdfs:domain rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Instrument"/>
+    <rdfs:range rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Equipment"/>
+    <rdfs:label xml:lang="en">is attached to</rdfs:label>
+    <skos:definition xml:lang="en">Inverse of has instrument: links an instrument to the equipment it is installed on.</skos:definition>
     <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#Inspection">
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb39">
+    <rdf:first rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb37"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb61">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#controlsProperty"/>
+    <owl:someValuesFrom rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Temperature"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/terms/license">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#Level">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#MaintenanceEvent"/>
-    <rdfs:label xml:lang="en">inspection</rdfs:label>
-    <skos:definition xml:lang="en">A maintenance event that checks condition without changing the asset.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#ObservableProperty"/>
+    <rdfs:label xml:lang="en">level</rdfs:label>
+    <skos:definition xml:lang="en">How full a vessel is.</skos:definition>
+    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb108">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#ProcessVessel"/>
+    <rdf:rest rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb109"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#HighPriority">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#AlarmPriority"/>
+    <rdfs:label xml:lang="en">high priority</rdfs:label>
+    <skos:definition xml:lang="en">Needs immediate operator action.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#PressureSensor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:equivalentClass rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb24"/>
+    <rdfs:label xml:lang="en">pressure sensor</rdfs:label>
+    <skos:definition xml:lang="en">A sensor that observes some pressure. ISA-5.1 first letter P.</skos:definition>
     <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#sourceVariableId">
@@ -722,307 +1064,108 @@
     <skos:example>XMEAS(9)</skos:example>
     <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#Repair">
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb17">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#hasInstrument"/>
+    <rdf:rest rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb18"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb120">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Temperature"/>
+    <rdf:rest rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb121"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#AlarmLimit">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#MaintenanceEvent"/>
-    <rdfs:label xml:lang="en">repair</rdfs:label>
-    <skos:definition xml:lang="en">A maintenance event that restores a faulty asset to working order.</skos:definition>
+    <rdfs:label xml:lang="en">alarm limit</rdfs:label>
+    <skos:definition xml:lang="en">A configured threshold on a tag that raises an alarm when crossed.</skos:definition>
     <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db22">
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb26">
     <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Sensor"/>
-    <rdf:rest rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db23"/>
+    <rdf:rest rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb27"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db72">
-    <rdf:first rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db66"/>
-    <rdf:rest rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db73"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db119">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
-    <owl:members rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db120"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#performedOn">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdfs:domain rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#MaintenanceEvent"/>
-    <rdfs:range rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#PhysicalAsset"/>
-    <rdfs:label xml:lang="en">performed on</rdfs:label>
-    <skos:definition xml:lang="en">Links a maintenance event to the asset that was worked on.</skos:definition>
-    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#isConnectedTo">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
-    <rdfs:domain rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Equipment"/>
-    <rdfs:range rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Equipment"/>
-    <rdfs:label xml:lang="en">is connected to</rdfs:label>
-    <skos:definition xml:lang="en">Two pieces of equipment are joined by process pipework. Symmetric: if A is connected to B, then B is connected to A.</skos:definition>
-    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db80">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#MediumPriority"/>
-    <rdf:rest rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db81"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#Separator">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#ProcessVessel"/>
-    <rdfs:label xml:lang="en">separator</rdfs:label>
-    <skos:altLabel xml:lang="en">vapour liquid separator</skos:altLabel>
-    <skos:definition xml:lang="en">A vessel that splits a vapour and liquid mixture.</skos:definition>
-    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db57">
-    <rdf:first rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db53"/>
-    <rdf:rest rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db58"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#loopSensor">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdfs:domain rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#ControlLoop"/>
-    <rdfs:range rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Sensor"/>
-    <rdfs:label xml:lang="en">loop sensor</rdfs:label>
-    <skos:definition xml:lang="en">Links a control loop to the sensor that measures the controlled property.</skos:definition>
-    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db96">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#ObservableProperty"/>
-    <rdf:rest rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db97"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db38">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Sensor"/>
-    <rdf:rest rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db39"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#ControlLoop">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label xml:lang="en">control loop</rdfs:label>
-    <skos:definition xml:lang="en">A sensor, controller and actuator working together to hold a property at a setpoint.</skos:definition>
-    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#Equipment">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#PhysicalAsset"/>
-    <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/FeatureOfInterest"/>
-    <rdfs:label xml:lang="en">equipment</rdfs:label>
-    <skos:altLabel xml:lang="en">unit operation</skos:altLabel>
-    <skos:definition xml:lang="en">A physical asset that holds, transforms or moves process material.</skos:definition>
-    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
-    <owl:disjointWith rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Instrument"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#isAcknowledged">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-    <rdfs:domain rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Alarm"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
-    <rdfs:label xml:lang="en">is acknowledged</rdfs:label>
-    <skos:definition xml:lang="en">Whether an operator has acknowledged the alarm.</skos:definition>
-    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db42">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Equipment"/>
-    <rdf:rest rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db43"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db64">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#loopSensor"/>
-    <owl:allValuesFrom rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#TemperatureSensor"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#ofTag">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-    <rdfs:domain rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Observation"/>
-    <rdfs:range rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Tag"/>
-    <rdfs:label xml:lang="en">of tag</rdfs:label>
-    <skos:definition xml:lang="en">Links an observation to the tag it was read from. Functional: each observation comes from exactly one tag.</skos:definition>
-    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#hasSetpoint">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-    <rdfs:domain rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#ControlLoop"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
-    <rdfs:label xml:lang="en">has setpoint</rdfs:label>
-    <skos:definition xml:lang="en">The target value a control loop holds its property at.</skos:definition>
-    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db19">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#hasTagName"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db1">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:unionOf rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db2"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db126">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Inspection"/>
-    <rdf:rest rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db127"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db99">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#AlarmLimit"/>
-    <rdf:rest rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db100"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db82">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:oneOf rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db83"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db45">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#hasAlarm"/>
-    <owl:someValuesFrom rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#HighPriorityAlarm"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db13">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:unionOf rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db14"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db34">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Sensor"/>
-    <rdf:rest rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db35"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#Analyser">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:equivalentClass rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db36"/>
-    <rdfs:label xml:lang="en">analyser</rdfs:label>
-    <skos:altLabel xml:lang="en">analyzer</skos:altLabel>
-    <skos:definition xml:lang="en">A sensor that observes some composition. ISA-5.1 first letter A.</skos:definition>
-    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#Stripper">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#ProcessVessel"/>
-    <rdfs:label xml:lang="en">stripper</rdfs:label>
-    <skos:altLabel xml:lang="en">product stripper</skos:altLabel>
-    <skos:definition xml:lang="en">A column that removes light components from the product stream.</skos:definition>
-    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#LowLowLimit">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#LimitType"/>
-    <rdfs:label xml:lang="en">low low limit</rdfs:label>
-    <skos:definition xml:lang="en">The lower emergency threshold, below the low limit.</skos:definition>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#LimitType">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:equivalentClass rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db82"/>
-    <rdfs:label xml:lang="en">limit type</rdfs:label>
-    <skos:definition xml:lang="en">The kind of alarm threshold. Closed list: high high, high, low or low low.</skos:definition>
-    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#Tag">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:hasKey rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db19"/>
-    <rdfs:label xml:lang="en">tag</rdfs:label>
-    <skos:altLabel xml:lang="en">point</skos:altLabel>
-    <skos:altLabel xml:lang="en">data point</skos:altLabel>
-    <skos:definition xml:lang="en">A named data point in a SCADA or control system that publishes one instrument value.</skos:definition>
-    <rdfs:comment xml:lang="en">The key on tag name means two tags with the same name are treated as the same tag.</rdfs:comment>
-    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#LowPriority">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#AlarmPriority"/>
-    <rdfs:label xml:lang="en">low priority</rdfs:label>
-    <skos:definition xml:lang="en">For awareness; no urgent action needed.</skos:definition>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db63">
-    <rdf:first rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db61"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db121">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Pressure"/>
-    <rdf:rest rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db122"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db4">
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb4">
     <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Plant"/>
     <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db98">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Observation"/>
-    <rdf:rest rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db99"/>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb99">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#AlarmLimit"/>
+    <rdf:rest rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb100"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#Compressor">
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb48">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#RotatingEquipment"/>
-    <rdfs:label xml:lang="en">compressor</rdfs:label>
-    <skos:altLabel xml:lang="en">recycle compressor</skos:altLabel>
-    <skos:definition xml:lang="en">Rotating equipment that raises gas pressure.</skos:definition>
-    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
+    <owl:intersectionOf rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb50"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db106">
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb115">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+    <owl:members rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb116"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb111">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+    <owl:members rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb112"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb36">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb38"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb33">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#observes"/>
+    <owl:someValuesFrom rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Level"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb15">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#ProcessArea"/>
+    <rdf:rest rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb16"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb106">
     <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#LimitType"/>
     <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db60">
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#Reactor">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db62"/>
+    <rdfs:subClassOf rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#ProcessVessel"/>
+    <rdfs:label xml:lang="en">reactor</rdfs:label>
+    <skos:definition xml:lang="en">A vessel in which the main chemical reaction takes place.</skos:definition>
+    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db100">
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb35">
+    <rdf:first rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb33"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb100">
     <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Alarm"/>
-    <rdf:rest rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db101"/>
+    <rdf:rest rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb101"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db53">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#loopController"/>
-    <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
-    <owl:onClass rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Controller"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db83">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#HighHighLimit"/>
-    <rdf:rest rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db84"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#HeatExchanger">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Equipment"/>
-    <rdfs:label xml:lang="en">heat exchanger</rdfs:label>
-    <skos:definition xml:lang="en">Equipment that transfers heat between two fluids.</skos:definition>
-    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#MonitoredEquipment">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:equivalentClass rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db40"/>
-    <rdfs:label xml:lang="en">monitored equipment</rdfs:label>
-    <skos:definition xml:lang="en">Equipment with at least one attached sensor.</skos:definition>
-    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db44">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db46"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db77">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#LowPriority"/>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb110">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#RotatingEquipment"/>
     <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db93">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Plant"/>
-    <rdf:rest rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db94"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db16">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Plant"/>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb18">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#observes"/>
     <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db39">
-    <rdf:first rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db37"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb42">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Equipment"/>
+    <rdf:rest rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb43"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db118">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Controller"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb76">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#MediumPriority"/>
+    <rdf:rest rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb77"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#altLabel">
+  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#example">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db7">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#ProcessArea"/>
-    <rdf:rest rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db8"/>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb68">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
+    <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <owl:withRestrictions rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb70"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db21">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#observes"/>
-    <owl:someValuesFrom rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Temperature"/>
+  <rdf:Description rdf:about="http://purl.org/dc/terms/created">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db88">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#HighHighLimit"/>
-    <rdf:rest rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db89"/>
+  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#changeNote">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db62">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#ControlLoop"/>
-    <rdf:rest rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db63"/>
+  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#scopeNote">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#Pressure">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
@@ -1031,246 +1174,125 @@
     <skos:definition xml:lang="en">Force per unit area exerted by process material.</skos:definition>
     <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db58">
-    <rdf:first rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db54"/>
-    <rdf:rest rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db59"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db33">
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb21">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
     <owl:onProperty rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#observes"/>
-    <owl:someValuesFrom rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Level"/>
+    <owl:someValuesFrom rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Temperature"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db108">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#ProcessVessel"/>
-    <rdf:rest rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db109"/>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb37">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#observes"/>
+    <owl:someValuesFrom rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Composition"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db56">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#ControlLoop"/>
-    <rdf:rest rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db57"/>
+  <rdf:Description rdf:about="http://purl.org/dc/terms/title">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db54">
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb6">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#PhysicalAsset"/>
+    <rdf:rest rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb7"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb54">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
     <owl:onProperty rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#loopSensor"/>
     <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:minQualifiedCardinality>
     <owl:onClass rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Sensor"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db97">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Tag"/>
-    <rdf:rest rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db98"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db94">
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb3">
     <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#ProcessArea"/>
-    <rdf:rest rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db95"/>
+    <rdf:rest rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb4"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db8">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Plant"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb46">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Equipment"/>
+    <rdf:rest rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb47"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db27">
-    <rdf:first rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db25"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/dc/terms/modified">
+  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#historyNote">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db89">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#HighLimit"/>
-    <rdf:rest rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db90"/>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb102">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#MaintenanceEvent"/>
+    <rdf:rest rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb103"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db23">
-    <rdf:first rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db21"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb103">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#FaultScenario"/>
+    <rdf:rest rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb104"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db68">
-    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
-    <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
-    <owl:withRestrictions rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db70"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db40">
+  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#ProcessVessel">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db42"/>
+    <rdfs:subClassOf rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Equipment"/>
+    <rdfs:label xml:lang="en">process vessel</rdfs:label>
+    <skos:definition xml:lang="en">Equipment that contains material during processing.</skos:definition>
+    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/dc/terms/title">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db61">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#controlsProperty"/>
-    <owl:someValuesFrom rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Temperature"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#definition">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/dc/terms/description">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#Observation">
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb65">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/Observation"/>
-    <rdfs:label xml:lang="en">observation</rdfs:label>
-    <skos:altLabel xml:lang="en">reading</skos:altLabel>
-    <skos:definition xml:lang="en">One reading of a tag: its value, its time and the sensor that made it.</skos:definition>
-    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
+    <owl:intersectionOf rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb71"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#controlsProperty">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdfs:domain rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#ControlLoop"/>
-    <rdfs:range rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#ObservableProperty"/>
-    <rdfs:label xml:lang="en">controls property</rdfs:label>
-    <skos:definition xml:lang="en">Links a control loop to the property it holds at a setpoint.</skos:definition>
-    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb121">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Pressure"/>
+    <rdf:rest rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb122"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db128">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Repair"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb60">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb62"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#hasAlarm">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdfs:domain rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Equipment"/>
-    <rdfs:range rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Alarm"/>
-    <rdfs:label xml:lang="en">has alarm</rdfs:label>
-    <skos:definition xml:lang="en">Inverse of raised on: links equipment to an alarm raised on it.</skos:definition>
-    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb57">
+    <rdf:first rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb53"/>
+    <rdf:rest rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb58"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db95">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#PhysicalAsset"/>
-    <rdf:rest rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db96"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db50">
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb50">
     <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Alarm"/>
-    <rdf:rest rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db51"/>
+    <rdf:rest rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb51"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db92">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
-    <owl:members rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db93"/>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb98">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Observation"/>
+    <rdf:rest rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb99"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db111">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
-    <owl:members rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db112"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db124">
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb124">
     <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Composition"/>
     <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#MediumPriority">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#AlarmPriority"/>
-    <rdfs:label xml:lang="en">medium priority</rdfs:label>
-    <skos:definition xml:lang="en">Needs operator action soon.</skos:definition>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb117">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Actuator"/>
+    <rdf:rest rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb118"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db3">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#ProcessArea"/>
-    <rdf:rest rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db4"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://kpsprojects.github.io/cmm304-pmo/pmo#Manufacturer">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label xml:lang="en">manufacturer</rdfs:label>
-    <skos:definition xml:lang="en">An organisation that makes instruments or equipment.</skos:definition>
-    <rdfs:isDefinedBy rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db25">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#observes"/>
-    <owl:someValuesFrom rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Pressure"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db87">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
-    <owl:distinctMembers rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db88"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db26">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Sensor"/>
-    <rdf:rest rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db27"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/vocab/vann/preferredNamespaceUri">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db29">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#observes"/>
-    <owl:someValuesFrom rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Flow"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db67">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="http://www.w3.org/ns/sosa/hasSimpleResult"/>
-    <owl:someValuesFrom rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db68"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db85">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#LowLimit"/>
-    <rdf:rest rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db86"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db49">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#hasPriority"/>
-    <owl:hasValue rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#HighPriority"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db102">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#MaintenanceEvent"/>
-    <rdf:rest rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db103"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db46">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Equipment"/>
-    <rdf:rest rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db47"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db113">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Separator"/>
-    <rdf:rest rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db114"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db84">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#HighLimit"/>
-    <rdf:rest rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db85"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db120">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Temperature"/>
-    <rdf:rest rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db121"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db14">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#PhysicalAsset"/>
-    <rdf:rest rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db15"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db51">
-    <rdf:first rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db49"/>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb51">
+    <rdf:first rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb49"/>
     <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db47">
-    <rdf:first rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db45"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb105">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#AlarmPriority"/>
+    <rdf:rest rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb106"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db2">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#PhysicalAsset"/>
-    <rdf:rest rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db3"/>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb71">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Observation"/>
+    <rdf:rest rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb72"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db41">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#hasInstrument"/>
-    <owl:someValuesFrom rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Sensor"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db103">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#FaultScenario"/>
-    <rdf:rest rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db104"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/dc/terms/source">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db65">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db71"/>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb126">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Inspection"/>
+    <rdf:rest rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb127"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/dc/terms/creator">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db74">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:oneOf rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db75"/>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb69">
+    <xsd:minExclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">130.0</xsd:minExclusive>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db31">
-    <rdf:first rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db29"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db104">
-    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#Manufacturer"/>
-    <rdf:rest rdf:nodeID="n763f220854f244b2b41f4e29cfdebf6db105"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/dc/terms/created">
+  <rdf:Description rdf:about="http://purl.org/vocab/vann/preferredNamespacePrefix">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb79">
+    <rdf:first rdf:resource="https://kpsprojects.github.io/cmm304-pmo/pmo#HighPriority"/>
+    <rdf:rest rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb80"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb125">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+    <owl:members rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb126"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#altLabel">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb24">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n3b8627b8485244cfb56bf915d5d723dfb26"/>
   </rdf:Description>
 </rdf:RDF>

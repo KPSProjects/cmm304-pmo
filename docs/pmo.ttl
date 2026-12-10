@@ -41,14 +41,14 @@
 <https://kpsprojects.github.io/cmm304-pmo/pmo>
     a owl:Ontology ;
     owl:imports <http://www.w3.org/ns/sosa/> ;
-    owl:versionIRI <https://kpsprojects.github.io/cmm304-pmo/pmo/0.2.0> ;
-    owl:versionInfo "0.2.0" ;
-    owl:priorVersion <https://kpsprojects.github.io/cmm304-pmo/pmo/0.1.0> ;
+    owl:versionIRI <https://kpsprojects.github.io/cmm304-pmo/pmo/0.3.0> ;
+    owl:versionInfo "0.3.0" ;
+    owl:priorVersion <https://kpsprojects.github.io/cmm304-pmo/pmo/0.2.0> ;
     dcterms:title "Process Monitoring Ontology"@en ;
     dcterms:description "An ontology for live monitoring of industrial process plants: equipment, instruments, SCADA tags, observations, alarms, control loops, maintenance events and fault scenarios. Populated with the public Tennessee Eastman Process benchmark plant."@en ;
     dcterms:creator <https://github.com/KPSProjects> ;
     dcterms:created "2026-11-18"^^xsd:date ;
-    dcterms:modified "2026-12-03"^^xsd:date ;
+    dcterms:modified "2026-12-10"^^xsd:date ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     dcterms:source "Downs, J.J. and Vogel, E.F. (1993) A plant-wide industrial process control problem. Computers and Chemical Engineering, 17(3), pp. 245-255."@en ;
     dcterms:source "ANSI/ISA-5.1 Instrumentation Symbols and Identification"@en ;
@@ -56,6 +56,8 @@
     vann:preferredNamespacePrefix "pmo" ;
     vann:preferredNamespaceUri "https://kpsprojects.github.io/cmm304-pmo/pmo#" ;
     rdfs:seeAlso <https://github.com/KPSProjects/cmm304-pmo> ;
+    skos:changeNote "0.3.0 (2026-12-10): CriticalAsset deprecated and replaced by EquipmentWithHighPriorityAlarm, a semantic refinement after critical evaluation (same logical definition, clearer meaning). Sensor definition narrowed: transmitter recorded as a scope note; gauge and measurement point removed as synonyms."@en ;
+    skos:changeNote "0.2.0: version published on GitHub before the final review; earlier versions are not described here."@en ;
     rdfs:comment "Developed for the CMM304 Knowledge Modelling and Reasoning coursework at Robert Gordon University."@en .
 
 
@@ -81,11 +83,15 @@ dcterms:created     a owl:AnnotationProperty .
 dcterms:modified    a owl:AnnotationProperty .
 dcterms:license     a owl:AnnotationProperty .
 dcterms:source      a owl:AnnotationProperty .
+dcterms:isReplacedBy a owl:AnnotationProperty .
 vann:preferredNamespacePrefix a owl:AnnotationProperty .
 vann:preferredNamespaceUri    a owl:AnnotationProperty .
 skos:definition a owl:AnnotationProperty .
 skos:altLabel   a owl:AnnotationProperty .
 skos:example    a owl:AnnotationProperty .
+skos:scopeNote  a owl:AnnotationProperty .
+skos:historyNote a owl:AnnotationProperty .
+skos:changeNote a owl:AnnotationProperty .
 
 
 #####################################################################
@@ -445,8 +451,8 @@ pmo:Instrument a owl:Class ;
 pmo:Sensor a owl:Class ;
     rdfs:subClassOf pmo:Instrument , sosa:Sensor ;
     rdfs:label "sensor"@en ;
-    skos:altLabel "transmitter"@en , "gauge"@en , "measurement point"@en ;
-    skos:definition "An instrument that observes a property and publishes its value."@en ;
+    skos:definition "An instrument that observes a property and publishes its value to the control or SCADA system."@en ;
+    skos:scopeNote "Models the measuring instrument as the monitoring system sees it. In a plant this is usually a transmitter (a sensing element plus electronics that send the signal), but the terms are not synonyms: a gauge only indicates locally and publishes nothing, and a measurement point is a location on the process, not a device. Gauges and measurement points are out of scope."@en ;
     rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
 
 pmo:Actuator a owl:Class ;
@@ -647,15 +653,26 @@ pmo:MonitoredEquipment a owl:Class ;
     skos:definition "Equipment with at least one attached sensor."@en ;
     rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
 
-pmo:CriticalAsset a owl:Class ;
+pmo:EquipmentWithHighPriorityAlarm a owl:Class ;
     owl:equivalentClass [
         a owl:Class ;
         owl:intersectionOf ( pmo:Equipment
                              [ a owl:Restriction ; owl:onProperty pmo:hasAlarm ; owl:someValuesFrom pmo:HighPriorityAlarm ] )
     ] ;
-    rdfs:label "critical asset"@en ;
+    rdfs:label "equipment with high priority alarm"@en ;
     skos:definition "Equipment that has raised at least one high priority alarm."@en ;
-    rdfs:comment "Answers competency question 7. No individual is ever asserted as a critical asset; membership comes only from reasoning."@en ;
+    rdfs:comment "Answers competency question 7. No individual is ever asserted as a member; membership comes only from reasoning. This says nothing about how important the equipment is to the plant: asset criticality is out of scope."@en ;
+    skos:historyNote "Added in version 0.3.0 to replace pmo:CriticalAsset, with the same logical definition."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+# Deprecated in 0.3.0. Kept so data or queries written against 0.2.0 still resolve,
+# but it has no logical definition, so the reasoner never classifies anything into it.
+pmo:CriticalAsset a owl:Class ;
+    owl:deprecated true ;
+    dcterms:isReplacedBy pmo:EquipmentWithHighPriorityAlarm ;
+    rdfs:label "critical asset (deprecated)"@en ;
+    skos:definition "Deprecated. Use equipment with high priority alarm."@en ;
+    skos:historyNote "Up to version 0.2.0 this class was defined as equipment that has raised at least one high priority alarm. Critical evaluation showed the name was misleading: in asset management, criticality means how much a failure would matter, and one high priority alarm does not make equipment critical. Version 0.3.0 moved the unchanged definition to pmo:EquipmentWithHighPriorityAlarm and removed the definition from this class."@en ;
     rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
 
 # --- Alarm priority: hasValue restriction ---

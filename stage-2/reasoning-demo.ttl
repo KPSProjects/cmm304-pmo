@@ -42,7 +42,7 @@ demo:SeparationArea a owl:NamedIndividual , pmo:ProcessArea ;
     pmo:isPartOf demo:TennesseeEastmanPlant .
 
 # Expected: isPartOf TennesseeEastmanPlant (transitive), MonitoredEquipment,
-# CriticalAsset, monitorsProperty Reactor1Temperature (property chain),
+# EquipmentWithHighPriorityAlarm, monitorsProperty Reactor1Temperature (property chain),
 # hasAlarm Reactor1HighTemperatureAlarm (inverse), isConnectedTo Condenser1 is mirrored.
 demo:Reactor1 a owl:NamedIndividual , pmo:Reactor ;
     rdfs:label "Reactor 1"@en ;

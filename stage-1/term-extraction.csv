@@ -23,7 +23,7 @@ P (first letter),ISA-5.1,PressureSensor,specialisation of Sensor
 F (first letter),ISA-5.1,FlowSensor,specialisation of Sensor
 L (first letter),ISA-5.1,LevelSensor,specialisation of Sensor
 A (first letter),ISA-5.1,Analyser,specialisation of Sensor
-transmitter,ISA-5.1,Sensor,merged (synonym kept as skos:altLabel)
+transmitter,ISA-5.1,Sensor,related not synonym: usual physical form of a Sensor (skos:scopeNote)
 indicating controller,ISA-5.1,Controller,merged (synonym)
 final control element,ISA-5.1,Actuator,merged (synonym kept as skos:altLabel)
 loop,ISA-5.1,ControlLoop,kept as class
@@ -37,8 +37,8 @@ setpoint (control),ISA-5.1,hasSetpoint,kept as data property of ControlLoop
 acknowledged,Ignition documentation,isAcknowledged,kept as data property
 shelved,Ignition documentation,,excluded (alarm workflow states out of scope)
 point,common usage,Tag,merged (synonym kept as skos:altLabel)
-measurement point,common usage,Sensor,merged (synonym)
-gauge,common usage,Sensor,merged (synonym)
+measurement point,common usage,,excluded (a location on the process not a device)
+gauge,common usage,,excluded (local indication only; publishes no value)
 trip,common usage,,excluded (safety instrumented systems out of scope)
 area,ISA-95,ProcessArea,kept as class
 site,ISA-95,Plant,merged (synonym)

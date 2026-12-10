@@ -398,7 +398,7 @@
     "https://schema.org/dateModified": [
       {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
-        "@value": "2026-12-03"
+        "@value": "2026-12-10"
       }
     ],
     "https://schema.org/description": [
@@ -462,7 +462,7 @@
             <dt>
               <a class="hover_property" href="http://purl.org/dc/terms/modified" title="Date on which the resource was changed. Defined in DCMI Metadata Terms">Date Modified</a>
             </dt>
-            <dd><p>2026-12-03</p></dd>
+            <dd><p>2026-12-10</p></dd>
           </div>
           <div>
             <dt>
@@ -477,21 +477,21 @@
               <a class="hover_property" href="http://www.w3.org/2002/07/owl#versionIRI" title="The property that identifies the version IRI of an ontology. Defined in The OWL 2 Schema vocabulary (OWL 2)">Version Iri</a>
             </dt>
             <dd>
-              <a href="https://kpsprojects.github.io/cmm304-pmo/pmo/0.2.0">https://kpsprojects.github.io/cmm304-pmo/pmo/0.2.0</a>
+              <a href="https://kpsprojects.github.io/cmm304-pmo/pmo/0.3.0">https://kpsprojects.github.io/cmm304-pmo/pmo/0.3.0</a>
             </dd>
           </div>
           <div>
             <dt>
               <a class="hover_property" href="http://www.w3.org/2002/07/owl#versionInfo" title="The annotation property that provides version information for an ontology or another OWL construct. Defined in The OWL 2 Schema vocabulary (OWL 2)">Version Info</a>
             </dt>
-            <dd><p>0.2.0</p></dd>
+            <dd><p>0.3.0</p></dd>
           </div>
           <div>
             <dt>
               <a class="hover_property" href="http://www.w3.org/2002/07/owl#priorVersion" title="The annotation property that indicates the predecessor ontology of a given ontology. Defined in The OWL 2 Schema vocabulary (OWL 2)">Prior Version</a>
             </dt>
             <dd>
-              <a href="https://kpsprojects.github.io/cmm304-pmo/pmo/0.1.0">https://kpsprojects.github.io/cmm304-pmo/pmo/0.1.0</a>
+              <a href="https://kpsprojects.github.io/cmm304-pmo/pmo/0.2.0">https://kpsprojects.github.io/cmm304-pmo/pmo/0.2.0</a>
             </dd>
           </div>
           <div>
@@ -547,6 +547,17 @@
               <a href="https://github.com/KPSProjects/cmm304-pmo">https://github.com/KPSProjects/cmm304-pmo</a>
             </dd>
           </div>
+          <div>
+            <dt>
+              <a class="hover_property" href="http://www.w3.org/2004/02/skos/core#changeNote" title="A note about a modification to a concept. Defined in None">Change Note</a>
+            </dt>
+            <dd>
+              <ul class="pylodelitlist">
+                <li><p>0.2.0: version published on GitHub before the final review; earlier versions are not described here.</p></li>
+                <li><p>0.3.0 (2026-12-10): CriticalAsset deprecated and replaced by EquipmentWithHighPriorityAlarm, a semantic refinement after critical evaluation (same logical definition, clearer meaning). Sensor definition narrowed: transmitter recorded as a scope note; gauge and measurement point removed as synonyms.</p></li>
+              </ul>
+            </dd>
+          </div>
         </dl>
       </div>
       <div class="section" id="classes">
@@ -573,7 +584,10 @@
               <a href="#ControlLoop">control loop</a>
             </li>
             <li>
-              <a href="#CriticalAsset">critical asset</a>
+              <a href="#CriticalAsset">critical asset (deprecated)</a>
+            </li>
+            <li>
+              <a href="#EquipmentWithHighPriorityAlarm">equipment with high priority alarm</a>
             </li>
             <li>
               <a href="#FaultScenario">fault scenario</a>
@@ -1519,7 +1533,7 @@
           </table>
         </div>
         <div class="property entity" id="CriticalAsset">
-          <h3>critical asset
+          <h3>critical asset (deprecated)
             <sup class="sup-c" title="OWL/RDFS Class">c</sup>
           </h3>
           <table>
@@ -1541,41 +1555,30 @@
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
+              <td><p>Deprecated. Use equipment with high priority alarm.</p></td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://purl.org/dc/terms/isReplacedBy" title="A related resource that supplants, displaces, or supersedes the described resource. Defined in None">Is Replaced By</a>
+              </th>
               <td>
-                <ul class="pylodelitlist">
-                  <li><p>Answers competency question 7. No individual is ever asserted as a critical asset; membership comes only from reasoning.</p></li>
-                  <li><p>Equipment that has raised at least one high priority alarm.</p></li>
-                </ul>
+                <span>
+                  <a href="#EquipmentWithHighPriorityAlarm">equipment with high priority alarm</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
               </td>
             </tr>
             <tr>
               <th>
-                <a class="hover_property" href="http://www.w3.org/2002/07/owl#equivalentClass" title="The property that determines that two given classes are equivalent, and that is used to specify datatype definitions. Defined in The OWL 2 Schema vocabulary (OWL 2)">Equivalent Class</a>
+                <a class="hover_property" href="http://www.w3.org/2002/07/owl#deprecated" title="The annotation property that indicates that a given entity has been deprecated. Defined in None">Deprecated</a>
               </th>
-              <td>
-                <span>
-                  <a href="#Equipment">equipment</a>
-                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
-                </span>
-                <span class="cardinality">and</span>
-                <span>
-                  <span>
-                    <span>
-                      <a href="#hasAlarm">has alarm</a>
-                      <sup class="sup-op" title="OWL Object Property">op</sup>
-                    </span>
-                    <span>
-                      <span class="cardinality">some</span>
-                      <span>
-                        <span>
-                          <a href="#HighPriorityAlarm">high priority alarm</a>
-                          <sup class="sup-c" title="OWL/RDFS Class">c</sup>
-                        </span>
-                      </span>
-                    </span><br>
-                  </span>
-                </span>
-              </td>
+              <td><p>true</p></td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2004/02/skos/core#historyNote" title="A note about the past state/use/meaning of a concept. Defined in SKOS Vocabulary">History Note</a>
+              </th>
+              <td><p>Up to version 0.2.0 this class was defined as equipment that has raised at least one high priority alarm. Critical evaluation showed the name was misleading: in asset management, criticality means how much a failure would matter, and one high priority alarm does not make equipment critical. Version 0.3.0 moved the unchanged definition to pmo:EquipmentWithHighPriorityAlarm and removed the definition from this class.</p></td>
             </tr>
           </table>
         </div>
@@ -1731,6 +1734,73 @@
                 <a class="hover_property" href="http://www.w3.org/2004/02/skos/core#altLabel" title="skos:prefLabel, skos:altLabel and skos:hiddenLabel are pairwise disjoint properties. Defined in SKOS Vocabulary">Alternative Label</a>
               </th>
               <td><p>unit operation</p></td>
+            </tr>
+          </table>
+        </div>
+        <div class="property entity" id="EquipmentWithHighPriorityAlarm">
+          <h3>equipment with high priority alarm
+            <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>https://kpsprojects.github.io/cmm304-pmo/pmo#EquipmentWithHighPriorityAlarm</code>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2000/01/rdf-schema#isDefinedBy" title="The definition of the subject resource. Defined in The RDF Schema vocabulary (RDFS)">Is Defined By</a>
+              </th>
+              <td>
+                <a href="https://kpsprojects.github.io/cmm304-pmo/pmo">Process Monitoring Ontology</a>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
+              </th>
+              <td>
+                <ul class="pylodelitlist">
+                  <li><p>Answers competency question 7. No individual is ever asserted as a member; membership comes only from reasoning. This says nothing about how important the equipment is to the plant: asset criticality is out of scope.</p></li>
+                  <li><p>Equipment that has raised at least one high priority alarm.</p></li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2002/07/owl#equivalentClass" title="The property that determines that two given classes are equivalent, and that is used to specify datatype definitions. Defined in The OWL 2 Schema vocabulary (OWL 2)">Equivalent Class</a>
+              </th>
+              <td>
+                <span>
+                  <a href="#Equipment">equipment</a>
+                  <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                </span>
+                <span class="cardinality">and</span>
+                <span>
+                  <span>
+                    <span>
+                      <a href="#hasAlarm">has alarm</a>
+                      <sup class="sup-op" title="OWL Object Property">op</sup>
+                    </span>
+                    <span>
+                      <span class="cardinality">some</span>
+                      <span>
+                        <span>
+                          <a href="#HighPriorityAlarm">high priority alarm</a>
+                          <sup class="sup-c" title="OWL/RDFS Class">c</sup>
+                        </span>
+                      </span>
+                    </span><br>
+                  </span>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2004/02/skos/core#historyNote" title="A note about the past state/use/meaning of a concept. Defined in SKOS Vocabulary">History Note</a>
+              </th>
+              <td><p>Added in version 0.3.0 to replace pmo:CriticalAsset, with the same logical definition.</p></td>
             </tr>
           </table>
         </div>
@@ -2033,7 +2103,7 @@
                       <span class="cardinality">some</span>
                       <span>
                         <span>
-                          <a href="na1f78dce45774e9f84eb036947f4d9e7b68">na1f78dce45774e9f84eb036947f4d9e7b68</a>
+                          <a href="nbcc14204356c497b95a9e3cbf8e6662cb68">nbcc14204356c497b95a9e3cbf8e6662cb68</a>
                           <sup class="sup-c" title="OWL/RDFS Class">c</sup>
                         </span>
                       </span>
@@ -3137,7 +3207,13 @@
               <th>
                 <a class="hover_property" href="http://purl.org/dc/terms/description" title="An account of the resource. Defined in DCMI Metadata Terms">Description</a>
               </th>
-              <td><p>An instrument that observes a property and publishes its value.</p></td>
+              <td><p>An instrument that observes a property and publishes its value to the control or SCADA system.</p></td>
+            </tr>
+            <tr>
+              <th>
+                <a class="hover_property" href="http://www.w3.org/2004/02/skos/core#scopeNote" title="A note that helps to clarify the meaning and/or the use of a concept. Defined in SKOS Vocabulary">Scope Note</a>
+              </th>
+              <td><p>Models the measuring instrument as the monitoring system sees it. In a plant this is usually a transmitter (a sensing element plus electronics that send the signal), but the terms are not synonyms: a gauge only indicates locally and publishes nothing, and a measurement point is a location on the process, not a device. Gauges and measurement points are out of scope.</p></td>
             </tr>
             <tr>
               <th>
@@ -3177,18 +3253,6 @@
                   <a href="#loopSensor">loop sensor</a>
                   <sup class="sup-op" title="OWL Object Property">op</sup>
                 </span>
-              </td>
-            </tr>
-            <tr>
-              <th>
-                <a class="hover_property" href="http://www.w3.org/2004/02/skos/core#altLabel" title="skos:prefLabel, skos:altLabel and skos:hiddenLabel are pairwise disjoint properties. Defined in SKOS Vocabulary">Alternative Label</a>
-              </th>
-              <td>
-                <ul class="pylodelitlist">
-                  <li><p>gauge</p></li>
-                  <li><p>measurement point</p></li>
-                  <li><p>transmitter</p></li>
-                </ul>
               </td>
             </tr>
           </table>
@@ -5368,6 +5432,19 @@
             </tr>
           </table>
         </div>
+        <div class="property entity" id="isReplacedBy">
+          <h3>Is Replaced By
+            <sup class="sup-ap" title="OWL Annotation Property">ap</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>http://purl.org/dc/terms/isReplacedBy</code>
+              </td>
+            </tr>
+          </table>
+        </div>
         <div class="property entity" id="license">
           <h3>License
             <sup class="sup-ap" title="OWL Annotation Property">ap</sup>
@@ -5459,6 +5536,19 @@
             </tr>
           </table>
         </div>
+        <div class="property entity" id="changeNote">
+          <h3>Change Note
+            <sup class="sup-ap" title="OWL Annotation Property">ap</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>http://www.w3.org/2004/02/skos/core#changeNote</code>
+              </td>
+            </tr>
+          </table>
+        </div>
         <div class="property entity" id="definition">
           <h3>Definition
             <sup class="sup-ap" title="OWL Annotation Property">ap</sup>
@@ -5481,6 +5571,32 @@
               <th>IRI</th>
               <td>
                 <code>http://www.w3.org/2004/02/skos/core#example</code>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="property entity" id="historyNote">
+          <h3>History Note
+            <sup class="sup-ap" title="OWL Annotation Property">ap</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>http://www.w3.org/2004/02/skos/core#historyNote</code>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div class="property entity" id="scopeNote">
+          <h3>Scope Note
+            <sup class="sup-ap" title="OWL Annotation Property">ap</sup>
+          </h3>
+          <table>
+            <tr>
+              <th>IRI</th>
+              <td>
+                <code>http://www.w3.org/2004/02/skos/core#scopeNote</code>
               </td>
             </tr>
           </table>
@@ -6342,10 +6458,13 @@
               <a href="#Controller">controller</a>
             </li>
             <li style="margin-left:10px;">
-              <a href="#CriticalAsset">critical asset</a>
+              <a href="#CriticalAsset">critical asset (deprecated)</a>
             </li>
             <li style="margin-left:10px;">
               <a href="#Equipment">equipment</a>
+            </li>
+            <li style="margin-left:10px;">
+              <a href="#EquipmentWithHighPriorityAlarm">equipment with high priority alarm</a>
             </li>
             <li style="margin-left:10px;">
               <a href="#FaultScenario">fault scenario</a>
@@ -6573,6 +6692,9 @@
               <a href="#altLabel">Alt Label</a>
             </li>
             <li>
+              <a href="#changeNote">Change Note</a>
+            </li>
+            <li>
               <a href="#created">Created</a>
             </li>
             <li>
@@ -6588,6 +6710,12 @@
               <a href="#example">Example</a>
             </li>
             <li>
+              <a href="#historyNote">History Note</a>
+            </li>
+            <li>
+              <a href="#isReplacedBy">Is Replaced By</a>
+            </li>
+            <li>
               <a href="#license">License</a>
             </li>
             <li>
@@ -6598,6 +6726,9 @@
             </li>
             <li>
               <a href="#preferredNamespaceUri">Preferred Namespace Uri</a>
+            </li>
+            <li>
+              <a href="#scopeNote">Scope Note</a>
             </li>
             <li>
               <a href="#source">Source</a>
