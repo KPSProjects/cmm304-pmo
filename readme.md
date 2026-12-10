@@ -2,9 +2,9 @@
 
 CMM304 Knowledge Modelling and Reasoning coursework.
 
-Repository: https://github.com/KPSProjects/cmm304-pmo (mark the `main` branch). Ontology documentation: https://kpsprojects.github.io/cmm304-pmo/pmo
+Repository: https://github.com/KPSProjects/cmm304-pmo. Ontology documentation: https://kpsprojects.github.io/cmm304-pmo/pmo
 
-PMO is an OWL 2 ontology and knowledge graph for live monitoring of industrial process plants: equipment, instruments, SCADA tags, observations, alarms, control loops and maintenance. It is populated with the public Tennessee Eastman Process benchmark plant and served through a Flask web application backed by Apache Jena Fuseki.
+PMO is an OWL 2 ontology and knowledge graph for monitoring industrial process plants, populated from the public Tennessee Eastman Process and served by a Flask application over Apache Jena Fuseki.
 
 ## Repository structure
 
@@ -37,28 +37,44 @@ cd stage-2
 python generate_readings.py   # writes data/readings.csv and data/alarm_journal.csv
 python populate.py            # writes kg.ttl from data/*.csv
 python check_reasoning.py     # HermiT consistency check and inferred classes
+python reasoning_tests.py     # six expected HermiT outcomes, including two negative tests
 python validate.py            # SHACL data quality report
 ```
 
 To use a real Tennessee Eastman Process dataset, save it as a CSV with columns `timestamp,tag_name,value` and run `python populate.py --readings your_file.csv`.
 
-To browse in Protégé: File → Open → `stage-2/kg.ttl` (loads the alignments, PMO and SOSA automatically; needs internet for SOSA), then Reasoner → HermiT → Start reasoner.
+To browse in Protégé: File → Open → `stage-2/kg.ttl` (loads the alignments, PMO and SOSA automatically; `catalog-v001.xml` points Protégé at the local files; needs internet for SOSA), then Reasoner → HermiT → Start reasoner. The Stage 2 screenshots use the DL Query and Individuals by class tabs.
+
+The small demo files reproduce the evidence in `stage-2/evidence/`:
+```
+python check_reasoning.py --data inconsistency-demo.ttl    # the deliberate Sensor and Actuator clash
+python validate.py --data shacl-broken-demo.ttl            # nine SHACL violations that HermiT does not detect
+```
+`reasoning-demo.ttl` is a small set of individuals for checking each OWL rule in Protégé; its comments list the expected inferences.
 
 To regenerate the documentation from the repository root:
 
 ```
 python -m pylode stage-2/pmo.ttl -o docs/pmo/index.html
 copy stage-2\pmo.ttl docs\pmo.ttl
+python -c "from rdflib import Graph; Graph().parse('stage-2/pmo.ttl').serialize('docs/pmo.owl', format='xml')"
 ```
+
+The version history is recorded in the ontology header (`skos:changeNote`); deprecated terms carry `owl:deprecated` and `dcterms:isReplacedBy`.
 
 ## Stage 3: run the competency questions
 
 ```
 cd stage-3
 python materialise_inferences.py   # writes inferred.ttl (HermiT and RDFS inferences)
-python run_cqs.py                  # runs the 16 CQ queries and updates stage-3-evaluation.md
+python run_cqs.py                  # runs the 16 CQs, checks each against expected_results.py, updates stage-3-evaluation.md
+python mutation_tests.py           # injects nine faults and confirms each check detects its fault
 python quality_metrics.py          # structural and quality metrics
 ```
+
+`queries/cq12-construct.rq` is the CQ12 alarm rule written as a CONSTRUCT query; run it in the Fuseki query page (http://localhost:3030) to see the alarms it would build.
+
+`run_cqs.py` exits with an error if any CQ fails. CQ16 reports UNAVAILABLE, never PASS, when Wikidata returns nothing.
 
 CQ16 is federated with Wikidata. With Fuseki running (below), run `python run_cqs.py --endpoint http://localhost:3030/pmo/query` to fill in its live answer.
 
@@ -83,8 +99,22 @@ CQ16 is federated with Wikidata. With Fuseki running (below), run `python run_cq
    python -m flask --app app run (macOS or Linux, from stage-4)
    ```
 
-If Java is not on the path, set `JAVA_EXE` to a Java executable before starting the app (the Windows scripts use the Java bundled with Protégé when it is found). Running `python load_data.py` again resets the dataset to its original state.
+5. Run the integration tests (Fuseki must be running; they use the separate in-memory dataset `pmo-test`, so the `pmo` dataset is never touched):
+   ```
+   cd stage-4
+   python -m pytest tests -v
+   ```
+   The federation test is skipped, not passed, when Wikidata cannot be reached.
+
+The User-Agent add-on is prebuilt. To rebuild it from its source with a Java Development Kit (11 or later), from `stage-4/fuseki/useragent`:
+```
+javac --release 11 -cp ../apache-jena-fuseki-4.10.0/fuseki-server.jar -d build src/pmo/ServiceUserAgent.java
+xcopy /E /I src\META-INF build\META-INF          (Windows; cp -r src/META-INF build/ on macOS or Linux)
+jar cf pmo-useragent.jar -C build .
+```
+
+If Java is not on the path, set `JAVA_EXE` to a Java executable before starting Fuseki, the reasoning scripts or the app (Protégé's bundled Java works). Running `python load_data.py` again resets the dataset to its original state.
 
 ## Licence
 
-Ontology and data: CC BY 4.0. Code: MIT.
+Ontology and data: CC BY 4.0 ([LICENSE-ontology](LICENSE-ontology)). Code: MIT ([LICENSE](LICENSE)). Tennessee Eastman Process values are cited from Downs and Vogel (1993), not relicensed.

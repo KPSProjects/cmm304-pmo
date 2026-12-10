@@ -8,3 +8,5 @@ fuseki-data/
 stage-4/fuseki/apache-jena-fuseki-*/
 stage-4/fuseki/databases/
 stage-4/fuseki/run/
+.pytest_cache/
+stage-4/fuseki/useragent/build/

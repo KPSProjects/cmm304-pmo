@@ -2,19 +2,17 @@
 
 ## Tools and Experience
 
-Protégé made the ontology tangible: the DL Query tab and the inconsistency explanation turned abstract axioms into visible results, although its file saving rewrites Turtle and discards comments, so I edited source files directly and used Protégé for reasoning. rdflib and Owlready2 automated what would be repetitive in Protégé, but Owlready2 cannot read Turtle, so I converted files to N-Triples first. Fuseki's named graphs were the most valuable architectural idea: separating asserted from inferred triples made reasoning measurable. SHACL changed my view of validation most; OWL accepted nine deliberate data errors that SHACL caught, which showed me the practical meaning of the open-world assumption.
-
-In future projects I will specify competency questions before any schema, keep inferred data separate from source data, and pair OWL with closed-world validation from the start.
+Protégé was the hardest tool, as I had never used it; fitting classes, properties and restrictions together felt unlike the relational databases I know. I used it to review how the conceptual model became an ontology. HermiT was useful, showing knowledge inferred rather than stated, and OOPS! found issues I would otherwise have missed. Flask was familiar; Fuseki and SPARQL were a new way to store and query data. Next time I would learn OWL first, and test and validate from the start.
 
 ## AI Audit Log
 
-**Key prompts and strategies.** I used Claude (Anthropic) throughout as a development aid. I asked it to plan the coursework against the brief and the marking grid, then gave it each lecture deck so its suggestions used the module's methods (Keet and Khan competency question types, CLaRO templates, the Topic 7 architecture). I required step-by-step approval, plain names instead of codes, and asked it to test every artefact by running HermiT, SHACL and the queries before I reviewed them.
+I used Claude (Anthropic, https://claude.ai) to plan against the brief and marking grid, explain concepts, and draft most of the ontology, queries, code and tests. I reviewed its output and test results, used the application myself, and approved the main decisions. I gave it the lecture slides and asked for plain names so a newcomer could follow the project.
 
-**Incorrect or flawed AI output, and how it was corrected.**
+**Flawed output and corrections.**
 
-1. *Invalid datatype.* The generated ontology gave `performedAt` the range `xsd:date`. HermiT refused to load the ontology because `xsd:date` is outside the OWL 2 datatype map; the range was changed to `xsd:dateTime`.
-2. *OWL 2 DL violations in the plan.* The first axiom plan made `isPartOf` both transitive and asymmetric and declared a datatype property inverse functional. Checking against OWL 2 DL restrictions showed both are illegal (non-simple properties cannot be asymmetric; datatype properties cannot be inverse functional), so `hasInstrument` became the asymmetric example and `owl:hasKey` replaced the inverse functional datatype property.
-3. *Faults hidden by a test stand-in.* Testing against an rdflib stand-in hid faults that real Fuseki exposed: repeated rows, stored facts shown as inferred (a `FILTER` inside `GRAPH` cannot see outer variables), and federation failing twice, with HTTP 403 from Wikidata for Java's default User-Agent and Jena's "Incompatible bindings" error inside `SERVICE`. I diagnosed each from Fuseki's responses and fixed it.
-4. *Unverified identifiers.* Proposed Wikidata item numbers could not be verified, so I rejected hard-coded identifiers and linked manufacturers through their Wikipedia articles, letting the federated query resolve Wikidata items itself.
+1. When I asked whether the OOPS! pitfalls were really fixed, a rescan showed the AI's fix had created a critical pitfall (P29).
+2. The AI's class CriticalAsset only meant "has raised a high priority alarm". It recommended keeping the name; I chose to rename it, because one alarm does not make equipment critical.
+3. The AI's review flagged that its term list merged *transmitter*, *gauge* and *measurement point* into Sensor; from equipment integration work, I know the instrument, the measured parameter and how the value reaches software must stay distinct.
+4. In testing I found a Fuseki start-up failure and stale styling that the AI had reported as fixed.
 
-**My design decisions versus accepted suggestions.** I chose the domain (process monitoring, inspired by my work at Nestling and agreed with the module coordinator and the company), excluded all company data, chose the public Tennessee Eastman Process as the data source, chose Protégé and Flask, and required readable naming. I accepted suggested modelling patterns (SOSA alignment, defined classes, SHACL alongside OWL, the three named graphs) after confirming each one in Protégé or by test results.
+**My decisions and accepted suggestions.** I chose process monitoring over the AI's licence-compliance recommendation because it connects the module to my work at Nestling Engineering. I considered the Tennessee Eastman Process suitable: well documented, complex enough for reasoning, and free of confidential data. I agreed with the suggested Middle-Out approach, because at work monitoring discussions start from equipment, its sensors and its parameters. I accepted Flask, which I knew, and Fuseki, which provides RDF storage and SPARQL updates. The main lesson: AI output must be tested, not trusted because it reports success.

@@ -1,14 +1,14 @@
 # Stage 1: Specification
 
 **Ontology:** Process Monitoring Ontology (PMO)
-**Domain:** Live monitoring of industrial process plants, inspired by the process monitoring work of Nestling Engineering (named with permission). The ontology models the general domain; no Nestling data is included.
-**Reference plant:** Tennessee Eastman Process (TEP), a public benchmark chemical plant (Downs and Vogel, 1993). No client or proprietary data is used.
+**Domain:** Live monitoring of industrial process plants, inspired by Nestling Engineering (named with permission); no Nestling data is used.
+**Reference plant:** Tennessee Eastman Process (TEP), a public benchmark chemical plant (Downs and Vogel, 1993).
 
 ---
 
 ## Abbreviations and Namespace Prefixes
 
-Every shortened term used in this document is listed here before it appears.
+Every shortened term used in this project is listed here.
 
 | Abbreviation | Full name | Plain meaning |
 |---|---|---|
@@ -47,6 +47,8 @@ Every shortened term used in this document is listed here before it appears.
 | XMV | TEP manipulated variable | A numbered valve or setting the controller can change, for example XMV(10) |
 | IDV | TEP disturbance variable | A numbered fault scenario, for example IDV(4) |
 | CC BY 4.0 | Creative Commons Attribution 4.0 licence | Anyone may reuse the work if they credit the author |
+| SHACL | Shapes Constraint Language | W3C rules that check data is complete and well formed |
+| CSV | Comma-Separated Values | A plain text table format |
 
 | Prefix | Namespace | What it is |
 |---|---|---|
@@ -59,45 +61,44 @@ Every shortened term used in this document is listed here before it appears.
 | dcterms: | http://purl.org/dc/terms/ | Dublin Core metadata terms |
 | skos: | http://www.w3.org/2004/02/skos/core# | SKOS vocabulary |
 | schema: | https://schema.org/ | Schema.org vocabulary |
-| wd: | http://www.wikidata.org/entity/ | Wikidata items |
+| dbr: | http://dbpedia.org/resource/ | DBpedia resources |
+| wd:, wdt: | http://www.wikidata.org/entity/ and http://www.wikidata.org/prop/direct/ | Wikidata items and properties |
 
 ---
 
-## 1. Modelling and Knowledge Acquisition Strategy
+## 1. Modelling Strategy
 
-### 1.1 Approach: Middle-Out
+### 1.1 Middle-Out
 
-PMO follows the Specification, Conceptualisation, Formalisation, Implementation and Evaluation lifecycle, organised on LOT, an industrial ontology engineering methodology (Poveda-Villalón et al., 2022), using a Middle-Out approach (Uschold and Gruninger, 1996). Engineers who monitor process plants reason with mid-level terms such as *reactor*, *transmitter* and *alarm*. Starting at this level produced stable core concepts early, which were then generalised upward for interoperability and specialised downward for precision. A pure Top-Down approach would have forced abstract categories before the domain was understood, while a pure Bottom-Up approach would have produced a model shaped by one dataset's quirks, such as TEP's numbered variables.
+PMO follows LOT (Poveda-Villalón et al., 2022), working Middle-Out (Uschold and Gruninger, 1996): terms engineers use, such as *reactor*, *sensor* and *alarm*, were fixed first, then generalised and specialised. Top-Down would have forced abstract categories early; Bottom-Up would have copied TEP's numbered-variable quirks.
 
 ### 1.2 Operationalisation
 
-1. **Term harvesting (bottom-up evidence).** Candidate terms were extracted from the TEP specification, the ISA-5.1 instrument letter codes and the Ignition SCADA tag and alarm documentation. All 48 terms are logged with their source and decision in [`stage-1/term-extraction.csv`](stage-1/term-extraction.csv).
-2. **Normalisation.** Synonyms were merged under one preferred label, with the rest kept as `skos:altLabel`. For example, *transmitter*, *gauge* and *measurement point* became **Sensor**, and *point*, *XMEAS* and *XMV* became **Tag**. The word *setpoint* had two meanings (alarm threshold and control target), so the alarm sense was renamed **AlarmLimit**.
-3. **Upward generalisation.** Reactor, Separator and Stripper were generalised to **ProcessVessel**, then **Equipment** and **PhysicalAsset**, which aligns with `sosa:FeatureOfInterest`.
-4. **Downward specialisation.** **Sensor** was decomposed using the ISA-5.1 first letter (T, P, F, L, A) into five sensor types. **Alarm** was decomposed by priority using a value partition.
-5. **Competency question filter.** Every concept had to serve at least one Competency Question. Terms serving none, such as *operator shift* and *agitator speed*, were excluded.
+1. **Harvesting.** 48 terms from the TEP paper, ISA-5.1 (ISA, 2022) and Ignition documentation, logged in [`term-extraction.csv`](stage-1/term-extraction.csv).
+2. **Normalisation.** Only true synonyms merged (*point*, *XMEAS*, *XMV* became **Tag**). A transmitter is the usual form of a **Sensor**, not a synonym; gauges (local display only) and measurement points (locations) were excluded. The alarm sense of *setpoint* became **AlarmLimit**.
+3. **Generalisation.** Reactor, Separator and Stripper rose to **ProcessVessel**, **Equipment** and **PhysicalAsset**.
+4. **Specialisation.** **Sensor** split by ISA-5.1 letter; **Alarm** by priority.
+5. **CQ filter.** Terms serving no CQ, such as *operator shift*, were dropped.
 
 ---
 
-## 2. Ontology Requirements Specification Document (ORSD)
+## 2. Requirements (ORSD)
 
-Structured following Suárez-Figueroa, Gómez-Pérez and Villazón-Terrazas (2009).
+Following Suárez-Figueroa, Gómez-Pérez and Villazón-Terrazas (2009).
 
 | Field | Specification |
 |---|---|
-| Purpose | A shared, machine-readable model of a process plant's equipment, instrumentation, observations and alarms, so monitoring software can query, validate and reason over plant data independently of the SCADA vendor. |
-| Implementation language | OWL 2 DL, serialised as Turtle |
-| Intended end users | Control and process engineers; monitoring software developers; maintenance planners; control room operators (indirectly, through applications) |
-| Intended uses | Contextualising a live reading; alarm triage; checking instrument configuration integrity; maintenance planning; enriching vendor information |
-| In scope | Plant hierarchy, equipment, instruments, tags, observations, alarm limits, alarms, control loops, maintenance events, fault scenarios, manufacturers |
-| Out of scope | Reaction chemistry, PLC logic and loop tuning, safety instrumented systems and HAZOP, staff rostering, alarm shelving workflow, any client data |
-| Non-functional requirements | NFR1: every term has an English `rdfs:label` and `skos:definition`; NFR2: classes in UpperCamelCase, properties in lowerCamelCase; NFR3: reuse W3C standards before creating terms; NFR4: versioned IRI and CC BY 4.0 licence (FAIR); NFR5: tag names follow ISA-5.1 conventions |
-
-Exclusions are deliberate. Chemistry and loop tuning belong to process design rather than monitoring, and safety systems follow separate standards (IEC 61511) that would double the scope without serving any intended use.
+| Purpose | Vendor-neutral model of plant equipment, instruments, readings and alarms for monitoring software |
+| Language | OWL 2 DL, Turtle |
+| Users | Control engineers, monitoring developers, maintenance planners |
+| Uses | Contextualising readings; alarm triage; configuration checks; maintenance planning |
+| In scope | Plant hierarchy, equipment, instruments, tags, readings, alarms, control loops, maintenance, faults, manufacturers |
+| Out of scope | Process design, PLC logic, safety systems (IEC 61511), asset criticality, alarm shelving |
+| NFRs | Labels and definitions on every term; standard naming; reuse first; versioned IRI and CC BY 4.0 (FAIR: Wilkinson et al., 2016) |
 
 ### 2.1 Competency Questions
 
-CQs follow the CLaRO controlled language templates (Keet, Mahlaza and Antia, 2019) and are classified using the categories of Keet and Khan (2025): Scoping, Relationship, Validation and Metaproperty. Priorities use MoSCoW; **Must** questions define the minimum viable ontology.
+CQs follow CLaRO templates (Keet, Mahlaza and Antia, 2019), are typed with Keet and Khan's (2025) categories and prioritised with MoSCoW.
 
 | ID | Competency Question | CLaRO style template | Type | Priority |
 |---|---|---|---|---|
@@ -107,22 +108,22 @@ CQs follow the CLaRO controlled language templates (Keet, Mahlaza and Antia, 201
 | CQ4 | Which equipment belongs to the reaction area, including sub-components? | Which [Equipment] isPartOf [ProcessArea]? | Relationship | Must |
 | CQ5 | What is the latest observed value of a given tag? | What is the latest [Observation] of [Tag]? | Relationship | Must |
 | CQ6 | Which High priority alarms were raised between two times? | Which [Alarm] hasPriority [High] between [t1] and [t2]? | Relationship | Must |
-| CQ7 | Which equipment items are critical assets? | Which [Equipment] is a [CriticalAsset]? | Scoping | Must |
-| CQ8 | Can an instrument be both a sensor and an actuator? | Can a [Sensor] also be an [Actuator]? | Validation | Must |
+| CQ7 | Which equipment items have raised a High priority alarm? | Which [Equipment] is an [EquipmentWithHighPriorityAlarm]? | Scoping | Must |
+| CQ8 | Are sensors and actuators mutually exclusive? | Are [Sensor] and [Actuator] disjoint? | Constraint check (see below) | Must |
 | CQ9 | How many sensors are installed in each process area? | How many [Sensor] are in each [ProcessArea]? | Relationship | Should |
-| CQ10 | Which control loops are missing a sensor, controller or actuator? | Is it true that exactly 1 [Controller] belongs to each [ControlLoop]? | Validation | Should |
-| CQ11 | Which equipment items have no sensor attached? | Which [Equipment] has no [Sensor]? | Validation | Should |
-| CQ12 | Which observations exceeded the High limit configured for their tag? | Which [Observation] exceeds the [AlarmLimit] of its [Tag]? | Validation | Should |
+| CQ10 | Which control loops are missing a sensor, controller or actuator? | Which [ControlLoop] has no [Sensor], [Controller] or [Actuator]? | Validating | Should |
+| CQ11 | Which equipment items have no sensor attached? | Which [Equipment] has no [Sensor]? | Validating | Should |
+| CQ12 | Which observations exceeded the High limit configured for their tag? | Which [Observation] exceeds the [AlarmLimit] of its [Tag]? | Validating | Should |
 | CQ13 | Is every sensor necessarily an instrument? | Is each instance of [Sensor] necessarily an instance of [Instrument]? | Metaproperty | Should |
-| CQ14 | What maintenance was performed on equipment that raised a High priority alarm? | Which [MaintenanceEvent] was performedOn [Equipment] with a [HighPriorityAlarm]? | Relationship | Could |
+| CQ14 | What maintenance was performed, after a High priority alarm, on the equipment that raised it or instruments serving it? | Which [MaintenanceEvent] was performedOn [Equipment] after its [HighPriorityAlarm]? | Relationship | Could |
 | CQ15 | Which fault scenario is associated with a given alarm? | Which [FaultScenario] is associatedWith [Alarm]? | Relationship | Could |
-| CQ16 | In which country is the manufacturer of a given instrument headquartered? | In which [Country] is the [Manufacturer] of [Instrument]? | Relationship (federated) | Could |
+| CQ16 | In which city and country is the manufacturer of a given instrument headquartered? | Where is the headquarters of the [Manufacturer] of [Instrument]? | Relationship (federated) | Could |
 
-CQ7 can only be answered through reasoning, because no individual is asserted as a CriticalAsset. CQ11 tests the open-world assumption: OWL cannot infer that a sensor is absent, so this CQ is answered by SPARQL `FILTER NOT EXISTS` and checked with SHACL in Stage 3.
+Keet and Khan treat disjointness questions such as CQ8 as constraint checks, not CQs; it stays because monitoring software relies on it. OWL cannot infer absence, so CQ11 uses SPARQL and SHACL.
 
 ---
 
-## 3. Conceptual Model and Knowledge Acquisition
+## 3. Conceptual Model
 
 ### 3.1 Glossary of Terms: Classes
 
@@ -133,22 +134,22 @@ CQ7 can only be answered through reasoning, because no individual is asserted as
 | ProcessArea | A functionally grouped section of a plant. | (top) | ISA-95 Area |
 | Equipment | A physical asset that holds, transforms or moves process material. | PhysicalAsset | sosa:FeatureOfInterest |
 | ProcessVessel | Equipment that contains material during processing. | Equipment | |
-| Reactor | A vessel in which the main chemical reaction takes place. | ProcessVessel | Wikidata: chemical reactor |
+| Reactor | A vessel in which the main chemical reaction takes place. | ProcessVessel | DBpedia: Chemical reactor (close) |
 | Separator | A vessel that splits a vapour and liquid mixture. | ProcessVessel | |
 | Stripper | A column that removes light components from the product stream. | ProcessVessel | |
-| HeatExchanger | Equipment that transfers heat between two fluids. | Equipment | Wikidata: heat exchanger |
+| HeatExchanger | Equipment that transfers heat between two fluids. | Equipment | DBpedia: Heat exchanger (exact) |
 | Condenser | A heat exchanger that turns vapour into liquid. | HeatExchanger | |
 | RotatingEquipment | Equipment with a driven rotating element. | Equipment | |
-| Compressor | Rotating equipment that raises gas pressure. | RotatingEquipment | Wikidata: gas compressor |
+| Compressor | Rotating equipment that raises gas pressure. | RotatingEquipment | DBpedia: Gas compressor (close) |
 | Instrument | A device that measures, controls or acts on a process variable. | PhysicalAsset | |
-| Sensor | An instrument that observes a property and publishes its value. Alt label: transmitter. | Instrument | sosa:Sensor |
+| Sensor | An instrument that observes a property and publishes its value to the control system. Usually a transmitter; gauges and measurement points are excluded. | Instrument | sosa:Sensor |
 | TemperatureSensor | A sensor that observes some temperature (defined class). | Sensor | |
 | PressureSensor | A sensor that observes some pressure (defined class). | Sensor | |
 | FlowSensor | A sensor that observes some flow (defined class). | Sensor | |
 | LevelSensor | A sensor that observes some level (defined class). | Sensor | |
 | Analyser | A sensor that observes some composition (defined class). | Sensor | |
 | Actuator | An instrument that changes the process. Alt label: final control element. | Instrument | sosa:Actuator |
-| ControlValve | An actuator that adjusts flow by changing its opening. | Actuator | Wikidata: control valve |
+| ControlValve | An actuator that adjusts flow by changing its opening. | Actuator | DBpedia: Control valve (exact) |
 | Controller | An instrument that compares a measurement to a setpoint and drives an actuator. | Instrument | |
 | ObservableProperty | A measurable quality of equipment or material. | (top) | sosa:ObservableProperty |
 | Temperature, Pressure, Flow, Level, Composition | Kinds of observable property. | ObservableProperty | QUDT quantity kinds |
@@ -162,7 +163,7 @@ CQ7 can only be answered through reasoning, because no individual is asserted as
 | ControlLoop | A sensor, controller and actuator working together to hold a property at a setpoint. | (top) | |
 | CompleteControlLoop | A control loop with exactly one controller and at least one sensor and actuator (defined class). | ControlLoop | |
 | MonitoredEquipment | Equipment with at least one attached sensor (defined class). | Equipment | |
-| CriticalAsset | Equipment that has raised at least one High priority alarm (defined class). | Equipment | |
+| EquipmentWithHighPriorityAlarm | Equipment that has raised at least one High priority alarm (defined class). Replaces CriticalAsset, deprecated in 0.3.0. | Equipment | |
 | MaintenanceEvent | Work carried out on a physical asset. | (top) | prov:Activity |
 | Inspection, Calibration, Repair | Kinds of maintenance event. | MaintenanceEvent | |
 | FaultScenario | A defined abnormal plant condition (TEP IDV disturbance). | (top) | |
@@ -174,7 +175,7 @@ CQ7 can only be answered through reasoning, because no individual is asserted as
 
 | Property | Domain | Range | Characteristics | Inverse |
 |---|---|---|---|---|
-| isPartOf | (open) | (open) | Transitive | hasPart |
+| isPartOf | PhysicalAsset or ProcessArea or Plant | same union | Transitive | hasPart |
 | hasInstrument | Equipment | Instrument | | isAttachedTo |
 | isConnectedTo | Equipment | Equipment | Symmetric (pipework connection) | itself |
 | observes | Sensor | ObservableProperty | subPropertyOf sosa:observes | |
@@ -195,7 +196,7 @@ CQ7 can only be answered through reasoning, because no individual is asserted as
 | associatedWithFault | Alarm | FaultScenario | | |
 | monitorsProperty | Equipment | ObservableProperty | Property chain: hasInstrument o observes | |
 
-`isPartOf` is deliberately left without domain and range so it can link equipment to areas, areas to the plant and components to equipment.
+`isPartOf` first had no domain or range; OOPS! pitfalls P11 and P29 led to one shared union (Stage 3).
 
 ### 3.3 Data Dictionary: Data Properties
 
@@ -211,7 +212,7 @@ CQ7 can only be answered through reasoning, because no individual is asserted as
 | isAcknowledged | Alarm | xsd:boolean | Functional | false |
 | performedAt | MaintenanceEvent | xsd:dateTime | Functional | 2026-11-21T09:00:00Z |
 
-### 3.4 Key Individuals and Groupings (sample)
+### 3.4 Key Individuals (sample)
 
 | Individual | Type | Notes |
 |---|---|---|
@@ -228,11 +229,11 @@ CQ7 can only be answered through reasoning, because no individual is asserted as
 | HighHighLimit, HighLimit, LowLimit, LowLowLimit | LimitType | Closed set |
 | ReactorCoolingWaterFault | FaultScenario | TEP IDV(4): a step change in reactor cooling water inlet temperature |
 
-Tag names follow the folder and tag path style used by SCADA systems such as Ignition, so they read naturally to engineers.
+Tag names follow SCADA folder paths, as in Ignition.
 
 ### 3.5 Conceptual Diagram
 
-Solid triangles show subclass relations; labelled arrows show object properties; attributes are listed inside each class.
+Triangles mark subclasses; labelled arrows are object properties.
 
 ```mermaid
 classDiagram
@@ -297,58 +298,69 @@ classDiagram
     }
 ```
 
-The Mermaid source renders natively on GitHub and is also kept in [`stage-1/conceptual-model.mmd`](stage-1/conceptual-model.mmd).
+Source: [`stage-1/conceptual-model.mmd`](stage-1/conceptual-model.mmd).
 
 ---
 
 ## 4. Design Patterns and Reuse
 
-### 4.1 Ontology Design Patterns
+### 4.1 Design Patterns
 
 | Pattern | Applied to | Serves |
 |---|---|---|
 | Part-Whole (transitive) | isPartOf across components, equipment, areas, plant | CQ4 |
 | Observation (SOSA) | Sensor, Observation, ObservableProperty | CQ3, CQ5, CQ12 |
 | N-ary Relation | Observation links sensor, tag, value and time | CQ5, CQ12 |
-| Value Partition (enumeration) | AlarmPriority, LimitType | CQ6, CQ7 |
-| Defined Class (classification by restriction) | CriticalAsset, sensor types, CompleteControlLoop | CQ1, CQ7, CQ10 |
+| Value Partition | AlarmPriority, LimitType | CQ6, CQ7 |
+| Defined Class | EquipmentWithHighPriorityAlarm, sensor types, CompleteControlLoop | CQ1, CQ7, CQ10 |
 
-Patterns were selected from the ODP catalogue (Gangemi and Presutti, 2009). The N-ary Relation pattern matters most: a reading has four participants, which a single triple cannot express.
+Patterns come from Gangemi and Presutti (2009). N-ary Relation matters most: a reading has four participants, which one triple cannot express.
 
-### 4.2 Reuse and Alignment Strategy
+### 4.2 Reuse and Alignment
 
 | Resource | Role in PMO | Strategy |
 |---|---|---|
-| SOSA/SSN (Haller et al., 2019) | Sensor, observation and actuator backbone | `owl:imports` SOSA; PMO classes are `rdfs:subClassOf` SOSA classes |
-| QUDT | Units of measure | Reuse unit IRIs directly without importing the full ontology |
-| DOLCE Ultralite (DUL) | Upper-level grounding | Inherited through the official SSN to DUL alignment module |
-| PROV-O and Dublin Core | Provenance and metadata | Ontology header annotations; MaintenanceEvent aligned to prov:Activity |
-| ISA-95 (IEC 62264) | Plant and Area hierarchy | `skos:closeMatch`, since no official OWL version exists |
-| schema.org | Manufacturer | `rdfs:subClassOf schema:Organization` |
-| Wikidata | Equipment types and manufacturers | `skos:exactMatch` on classes; `owl:sameAs` on manufacturer individuals to enable federated queries (CQ16) |
+| SOSA (Haller et al., 2019) | Sensor backbone | Imported and subclassed |
+| QUDT (QUDT.org, n.d.) | Units | Unit IRIs reused, not imported |
+| DUL (Ontology Design Patterns, n.d.) | Upper level | Subclassed |
+| PROV-O (Lebo, Sahoo and McGuinness, 2013), Dublin Core | Provenance, metadata | MaintenanceEvent subclasses `prov:Activity`; header metadata |
+| ISA-95 (IEC, 2013) | Plant, Area | `dcterms:source`; no official OWL exists |
+| schema.org | Manufacturer | Subclassed |
+| DBpedia | Equipment, manufacturers | SKOS matches; `owl:sameAs` |
+| Wikidata | Headquarters | Federated query (CQ16) |
 
-Strict OWL axioms are used only where meanings truly agree, such as subclassing SOSA. Looser SKOS mappings are used where meanings only overlap, avoiding `owl:equivalentClass` to external terms, which could trigger unintended inferences. All mappings sit in a separate alignment file so the core ontology stays lightweight and reusable on its own.
+OWL axioms link only where meanings agree; SKOS where they merely overlap, since `owl:equivalentClass` to external terms could import unintended inferences.
 
 ---
 
 ## References
 
-Downs, J.J. and Vogel, E.F. (1993) 'A plant-wide industrial process control problem', *Computers & Chemical Engineering*, 17(3), pp. 245-255.
+Downs, J.J. and Vogel, E.F. (1993) 'A plant-wide industrial process control problem', *Computers & Chemical Engineering*, 17(3), pp. 245-255. doi:10.1016/0098-1354(93)80018-I.
 
-Gangemi, A. and Presutti, V. (2009) 'Ontology design patterns', in Staab, S. and Studer, R. (eds.) *Handbook on Ontologies*. 2nd edition. Berlin: Springer, pp. 221-243.
+Gangemi, A. and Presutti, V. (2009) 'Ontology design patterns', in Staab, S. and Studer, R. (eds.) *Handbook on Ontologies*. 2nd edn. Berlin: Springer, pp. 221-243. doi:10.1007/978-3-540-92673-3_10.
 
-Haller, A. et al. (2019) 'The modular SSN ontology: a joint W3C and OGC standard specifying the semantics of sensors, observations, sampling, and actuation', *Semantic Web*, 10(1), pp. 9-32.
+Haller, A. et al. (2019) 'The modular SSN ontology: a joint W3C and OGC standard specifying the semantics of sensors, observations, sampling, and actuation', *Semantic Web*, 10(1), pp. 9-32. doi:10.3233/SW-180320.
 
-International Electrotechnical Commission (2013) *IEC 62264-1: Enterprise-control system integration, Part 1*. Geneva: IEC.
+International Electrotechnical Commission (IEC) (2013) *IEC 62264-1: Enterprise-control system integration, Part 1: Models and terminology*. Geneva: IEC.
 
-International Society of Automation (2022) *ANSI/ISA-5.1-2022 Instrumentation Symbols and Identification*. Research Triangle Park: ISA.
+International Electrotechnical Commission (IEC) (2016) *IEC 61511-1: Functional safety, Safety instrumented systems for the process industry sector, Part 1: Framework, definitions, system, hardware and application programming requirements*. 2nd edn. Geneva: IEC.
 
-Keet, C.M. and Khan, Z.C. (2025) 'Characterising competency questions for ontologies', in *Proceedings of the Joint Ontology Workshops 2025*. CEUR Workshop Proceedings, 4176. Available at: https://ceur-ws.org/Vol-4176/caos-9.pdf
+International Society of Automation (ISA) (2022) *ANSI/ISA-5.1-2022 Instrumentation Symbols and Identification*. Research Triangle Park, NC: ISA.
 
-Keet, C.M., Mahlaza, Z. and Antia, M.J. (2019) 'CLaRO: a controlled language for authoring competency questions', in *Metadata and Semantic Research 2019*. Cham: Springer, pp. 3-15.
+Keet, C.M. and Khan, Z.C. (2025) 'Characterising competency questions for ontologies', in *Proceedings of the Joint Ontology Workshops (JOWO) 2025*. CEUR Workshop Proceedings, 4176. Available at: https://ceur-ws.org/Vol-4176/caos-9.pdf (Accessed: 10 December 2026).
 
-Poveda-Villalón, M., Fernández-Izquierdo, A., Fernández-López, M. and García-Castro, R. (2022) 'LOT: an industrial oriented ontology engineering framework', *Engineering Applications of Artificial Intelligence*, 111, p. 104755.
+Keet, C.M., Mahlaza, Z. and Antia, M.J. (2019) 'CLaRO: a controlled language for authoring competency questions', in *Metadata and Semantic Research (MTSR 2019)*. Communications in Computer and Information Science 1057. Cham: Springer, pp. 3-15. doi:10.1007/978-3-030-36599-8_1.
 
-Suárez-Figueroa, M.C., Gómez-Pérez, A. and Villazón-Terrazas, B. (2009) 'How to write and use the Ontology Requirements Specification Document', in *On the Move to Meaningful Internet Systems 2009*. Lecture Notes in Computer Science 5871. Berlin: Springer, pp. 966-982.
+Lebo, T., Sahoo, S. and McGuinness, D. (eds.) (2013) *PROV-O: the PROV ontology*. W3C Recommendation, 30 April. Available at: https://www.w3.org/TR/prov-o/ (Accessed: 10 December 2026).
 
-Uschold, M. and Gruninger, M. (1996) 'Ontologies: principles, methods and applications', *The Knowledge Engineering Review*, 11(2), pp. 93-136.
+Ontology Design Patterns (no date) *DOLCE+DnS Ultralite (DUL)*. Available at: http://www.ontologydesignpatterns.org/ont/dul/DUL.owl (Accessed: 10 December 2026).
+
+Poveda-Villalón, M., Fernández-Izquierdo, A., Fernández-López, M. and García-Castro, R. (2022) 'LOT: an industrial oriented ontology engineering framework', *Engineering Applications of Artificial Intelligence*, 111, 104755. doi:10.1016/j.engappai.2022.104755.
+
+QUDT.org (no date) *QUDT: Quantities, Units, Dimensions and Types*. Available at: https://qudt.org/ (Accessed: 10 December 2026).
+
+Suárez-Figueroa, M.C., Gómez-Pérez, A. and Villazón-Terrazas, B. (2009) 'How to write and use the Ontology Requirements Specification Document', in *On the Move to Meaningful Internet Systems: OTM 2009*. Lecture Notes in Computer Science 5871. Berlin: Springer, pp. 966-982. doi:10.1007/978-3-642-05151-7_16.
+
+Uschold, M. and Gruninger, M. (1996) 'Ontologies: principles, methods and applications', *The Knowledge Engineering Review*, 11(2), pp. 93-136. doi:10.1017/S0269888900007797.
+
+Wilkinson, M.D. et al. (2016) 'The FAIR Guiding Principles for scientific data management and stewardship', *Scientific Data*, 3, 160018. doi:10.1038/sdata.2016.18.
