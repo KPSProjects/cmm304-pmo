@@ -1,0 +1,17 @@
+Structural metrics (OntoMetrics definitions)
+  classes: 47 (13 defined, 34 primitive)
+  object properties: 25; datatype properties: 7
+  logical axioms (approx.): 139
+  attribute richness: 0.15
+  inheritance richness: 0.57
+  relationship richness: 0.48
+
+Knowledge graph
+  asserted triples: 8677; inferred triples: 1579
+  individuals: 1133
+
+Quality checks
+  coverage: 43 of 48 harvested terms modelled (5 excluded by scope)
+  understandability: 79/79 terms labelled, 79/79 with a written definition
+  succinctness: classes never instantiated or inferred: none
+  succinctness: properties never used in the data: none
