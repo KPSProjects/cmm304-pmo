@@ -1,0 +1,15 @@
+tag_name,limit_type,value
+Reactor1/Temperature,HighHighLimit,128.0
+Reactor1/Temperature,HighLimit,122.0
+Reactor1/Pressure,HighHighLimit,2950.0
+Reactor1/Pressure,HighLimit,2800.0
+Reactor1/Level,HighLimit,90.0
+Reactor1/Level,LowLimit,60.0
+Reactor1/CoolingWaterOutletTemperature,HighHighLimit,101.0
+Reactor1/CoolingWaterOutletTemperature,HighLimit,98.0
+Separator1/Level,HighLimit,65.0
+Separator1/Level,LowLimit,35.0
+Separator1/Pressure,HighLimit,2750.0
+ProductStripper1/Level,HighLimit,65.0
+ProductStripper1/Level,LowLimit,35.0
+ProductStripper1/Temperature,HighLimit,70.0

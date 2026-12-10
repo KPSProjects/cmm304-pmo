@@ -1,0 +1,5 @@
+id,label,source_variable,description
+FeedRatioFault,A to C feed ratio step,IDV(1),Step change in the A to C feed ratio with B composition held constant
+ReactorCoolingWaterFault,Reactor cooling water inlet temperature step,IDV(4),Step change in the reactor cooling water inlet temperature
+AFeedLossFault,A feed loss,IDV(6),Loss of the A feed stream
+ReactorCoolingWaterValveSticking,Reactor cooling water valve sticking,IDV(14),Reactor cooling water valve sticks and responds unreliably
