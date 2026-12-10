@@ -1,0 +1,60 @@
+classDiagram
+    direction LR
+    PhysicalAsset <|-- Equipment
+    PhysicalAsset <|-- Instrument
+    Equipment <|-- ProcessVessel
+    Equipment <|-- HeatExchanger
+    Equipment <|-- RotatingEquipment
+    ProcessVessel <|-- Reactor
+    ProcessVessel <|-- Separator
+    ProcessVessel <|-- Stripper
+    HeatExchanger <|-- Condenser
+    RotatingEquipment <|-- Compressor
+    Instrument <|-- Sensor
+    Instrument <|-- Actuator
+    Instrument <|-- Controller
+    Actuator <|-- ControlValve
+    Alarm <|-- HighPriorityAlarm
+    MaintenanceEvent <|-- Calibration
+
+    ProcessArea --> Plant : isPartOf
+    Equipment --> ProcessArea : isPartOf
+    Equipment --> Instrument : hasInstrument
+    Sensor --> ObservableProperty : observes
+    Instrument --> Tag : hasTag
+    Instrument --> Manufacturer : manufacturedBy
+    Tag --> AlarmLimit : hasAlarmLimit
+    Observation --> Tag : ofTag
+    Observation --> Sensor : madeBySensor
+    Alarm --> Equipment : raisedOn
+    Alarm --> Observation : triggeredBy
+    Alarm --> AlarmPriority : hasPriority
+    Alarm --> FaultScenario : associatedWithFault
+    ControlLoop --> Sensor : loopSensor
+    ControlLoop --> Controller : loopController
+    ControlLoop --> Actuator : loopActuator
+    MaintenanceEvent --> PhysicalAsset : performedOn
+
+    class Tag {
+        hasTagName : string
+        sourceVariableId : string
+        hasUnit : qudt Unit
+    }
+    class Observation {
+        hasSimpleResult : decimal
+        resultTime : dateTime
+    }
+    class AlarmLimit {
+        limitValue : decimal
+        hasLimitType : LimitType
+    }
+    class Alarm {
+        raisedAt : dateTime
+        isAcknowledged : boolean
+    }
+    class ControlLoop {
+        hasSetpoint : decimal
+    }
+    class MaintenanceEvent {
+        performedAt : dateTime
+    }
