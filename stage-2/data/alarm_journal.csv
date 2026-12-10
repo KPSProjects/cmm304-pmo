@@ -1,0 +1,5 @@
+timestamp,tag_name,limit_type,value
+2026-11-20T08:33:00Z,Reactor1/Temperature,HighLimit,124.45
+2026-11-20T08:39:00Z,Reactor1/Temperature,HighHighLimit,129.67
+2026-11-20T08:42:00Z,Reactor1/Pressure,HighLimit,2806.83
+2026-11-20T08:42:00Z,Reactor1/CoolingWaterOutletTemperature,HighLimit,98.14
