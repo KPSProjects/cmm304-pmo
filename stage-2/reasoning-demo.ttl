@@ -1,0 +1,172 @@
+#####################################################################
+# PMO reasoning demo
+#
+# A small set of individuals (ABox) for checking the rules in pmo.ttl.
+# Open this file in Protege, start the HermiT reasoner, and compare what
+# was asserted here with what the reasoner infers. Expected inferences
+# are listed in comments next to each individual.
+#
+# The full plant data is produced later by populate.py (kg.ttl).
+#####################################################################
+
+@prefix pmo:   <https://kpsprojects.github.io/cmm304-pmo/pmo#> .
+@prefix demo:  <https://kpsprojects.github.io/cmm304-pmo/demo#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix sosa:  <http://www.w3.org/ns/sosa/> .
+@prefix qudt:  <http://qudt.org/schema/qudt/> .
+@prefix unit:  <http://qudt.org/vocab/unit/> .
+
+<https://kpsprojects.github.io/cmm304-pmo/demo>
+    a owl:Ontology ;
+    owl:imports <https://kpsprojects.github.io/cmm304-pmo/pmo> ;
+    rdfs:label "PMO reasoning demo"@en .
+
+# --- Units (QUDT individuals) ---
+
+unit:DEG_C a owl:NamedIndividual , qudt:Unit ; rdfs:label "degree Celsius"@en .
+unit:KiloPA a owl:NamedIndividual , qudt:Unit ; rdfs:label "kilopascal"@en .
+
+# --- Plant structure ---
+
+demo:TennesseeEastmanPlant a owl:NamedIndividual , pmo:Plant ;
+    rdfs:label "Tennessee Eastman plant"@en .
+
+demo:ReactionArea a owl:NamedIndividual , pmo:ProcessArea ;
+    rdfs:label "reaction area"@en ;
+    pmo:isPartOf demo:TennesseeEastmanPlant .
+
+demo:SeparationArea a owl:NamedIndividual , pmo:ProcessArea ;
+    rdfs:label "separation area"@en ;
+    pmo:isPartOf demo:TennesseeEastmanPlant .
+
+# Expected: isPartOf TennesseeEastmanPlant (transitive), MonitoredEquipment,
+# CriticalAsset, monitorsProperty Reactor1Temperature (property chain),
+# hasAlarm Reactor1HighTemperatureAlarm (inverse), isConnectedTo Condenser1 is mirrored.
+demo:Reactor1 a owl:NamedIndividual , pmo:Reactor ;
+    rdfs:label "Reactor 1"@en ;
+    pmo:isPartOf demo:ReactionArea ;
+    pmo:hasInstrument demo:Reactor1TemperatureSensor , demo:Reactor1PressureSensor ;
+    pmo:isConnectedTo demo:Condenser1 .
+
+# Expected: isConnectedTo Reactor1 (symmetric). Not MonitoredEquipment, because
+# no sensor is recorded (open world: the reasoner does not assume there is none).
+demo:Condenser1 a owl:NamedIndividual , pmo:Condenser ;
+    rdfs:label "Condenser 1"@en ;
+    pmo:isPartOf demo:ReactionArea .
+
+# Expected: isPartOf TennesseeEastmanPlant (transitive). Not monitored.
+demo:Separator1 a owl:NamedIndividual , pmo:Separator ;
+    rdfs:label "Separator 1"@en ;
+    pmo:isPartOf demo:SeparationArea .
+
+# --- Observable properties (individuals) ---
+
+demo:Reactor1Temperature a owl:NamedIndividual , pmo:Temperature ;
+    rdfs:label "Reactor 1 temperature"@en .
+
+demo:Reactor1Pressure a owl:NamedIndividual , pmo:Pressure ;
+    rdfs:label "Reactor 1 pressure"@en .
+
+# --- Instruments ---
+
+# Expected: TemperatureSensor (defined class), isAttachedTo Reactor1 (inverse).
+demo:Reactor1TemperatureSensor a owl:NamedIndividual , pmo:Sensor ;
+    rdfs:label "Reactor 1 temperature sensor"@en ;
+    pmo:observes demo:Reactor1Temperature ;
+    pmo:hasTag demo:Reactor1TemperatureTag .
+
+# Expected: PressureSensor (defined class).
+demo:Reactor1PressureSensor a owl:NamedIndividual , pmo:Sensor ;
+    rdfs:label "Reactor 1 pressure sensor"@en ;
+    pmo:observes demo:Reactor1Pressure ;
+    pmo:hasTag demo:Reactor1PressureTag .
+
+demo:Reactor1TemperatureController a owl:NamedIndividual , pmo:Controller ;
+    rdfs:label "Reactor 1 temperature controller"@en .
+
+# Expected: Actuator and Instrument (from the class hierarchy).
+demo:Reactor1CoolingWaterValve a owl:NamedIndividual , pmo:ControlValve ;
+    rdfs:label "Reactor 1 cooling water valve"@en ;
+    pmo:actsOn demo:Reactor1 .
+
+# --- Tags ---
+
+demo:Reactor1TemperatureTag a owl:NamedIndividual , pmo:Tag ;
+    rdfs:label "Reactor 1 temperature tag"@en ;
+    pmo:hasTagName "Reactor1/Temperature" ;
+    pmo:sourceVariableId "XMEAS(9)" ;
+    pmo:hasUnit unit:DEG_C ;
+    pmo:hasAlarmLimit demo:Reactor1TemperatureHighLimit .
+
+demo:Reactor1PressureTag a owl:NamedIndividual , pmo:Tag ;
+    rdfs:label "Reactor 1 pressure tag"@en ;
+    pmo:hasTagName "Reactor1/Pressure" ;
+    pmo:sourceVariableId "XMEAS(7)" ;
+    pmo:hasUnit unit:KiloPA .
+
+demo:Reactor1TemperatureHighLimit a owl:NamedIndividual , pmo:AlarmLimit ;
+    rdfs:label "Reactor 1 temperature high limit"@en ;
+    pmo:hasLimitType pmo:HighLimit ;
+    pmo:limitValue "130.0"^^xsd:decimal .
+
+# --- Observations ---
+
+# Expected: not a HighTemperatureReading (120.4 is below 130).
+demo:Observation001 a owl:NamedIndividual , pmo:Observation ;
+    rdfs:label "Reactor 1 temperature reading at 10:00"@en ;
+    sosa:madeBySensor demo:Reactor1TemperatureSensor ;
+    sosa:observedProperty demo:Reactor1Temperature ;
+    pmo:ofTag demo:Reactor1TemperatureTag ;
+    sosa:hasSimpleResult "120.4"^^xsd:decimal ;
+    sosa:resultTime "2026-11-20T10:00:00Z"^^xsd:dateTime .
+
+# Expected: HighTemperatureReading (datatype restriction, 135.2 is above 130).
+demo:Observation002 a owl:NamedIndividual , pmo:Observation ;
+    rdfs:label "Reactor 1 temperature reading at 10:02"@en ;
+    sosa:madeBySensor demo:Reactor1TemperatureSensor ;
+    sosa:observedProperty demo:Reactor1Temperature ;
+    pmo:ofTag demo:Reactor1TemperatureTag ;
+    sosa:hasSimpleResult "135.2"^^xsd:decimal ;
+    sosa:resultTime "2026-11-20T10:02:00Z"^^xsd:dateTime .
+
+# --- Alarms and faults ---
+
+demo:ReactorCoolingWaterFault a owl:NamedIndividual , pmo:FaultScenario ;
+    rdfs:label "Reactor cooling water fault, IDV(4)"@en .
+
+# Expected: HighPriorityAlarm (hasValue restriction).
+demo:Reactor1HighTemperatureAlarm a owl:NamedIndividual , pmo:Alarm ;
+    rdfs:label "Reactor 1 high temperature alarm"@en ;
+    pmo:raisedOn demo:Reactor1 ;
+    pmo:triggeredBy demo:Observation002 ;
+    pmo:hasPriority pmo:HighPriority ;
+    pmo:associatedWithFault demo:ReactorCoolingWaterFault ;
+    pmo:raisedAt "2026-11-20T10:02:00Z"^^xsd:dateTime ;
+    pmo:isAcknowledged false .
+
+# --- Control loops ---
+
+# Expected: CompleteControlLoop (cardinality) and TemperatureLoop.
+demo:Reactor1TemperatureLoop a owl:NamedIndividual , pmo:ControlLoop ;
+    rdfs:label "Reactor 1 temperature loop"@en ;
+    pmo:controlsProperty demo:Reactor1Temperature ;
+    pmo:loopSensor demo:Reactor1TemperatureSensor ;
+    pmo:loopController demo:Reactor1TemperatureController ;
+    pmo:loopActuator demo:Reactor1CoolingWaterValve ;
+    pmo:hasSetpoint "120.4"^^xsd:decimal .
+
+# Expected: NOT a CompleteControlLoop (no actuator recorded).
+demo:Reactor1PressureLoop a owl:NamedIndividual , pmo:ControlLoop ;
+    rdfs:label "Reactor 1 pressure loop"@en ;
+    pmo:controlsProperty demo:Reactor1Pressure ;
+    pmo:loopSensor demo:Reactor1PressureSensor ;
+    pmo:loopController demo:Reactor1TemperatureController .
+
+# --- Maintenance ---
+
+demo:Reactor1Calibration001 a owl:NamedIndividual , pmo:Calibration ;
+    rdfs:label "Reactor 1 temperature sensor calibration"@en ;
+    pmo:performedOn demo:Reactor1TemperatureSensor ;
+    pmo:performedAt "2026-11-21T09:00:00Z"^^xsd:dateTime .

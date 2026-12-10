@@ -1,0 +1,25 @@
+#####################################################################
+# PMO inconsistency demo
+#
+# Deliberately breaks a disjointness rule so the reasoner can be seen
+# catching it. Sensor and Actuator are disjoint in pmo.ttl, so an
+# instrument cannot be both. Open this file in Protege and start HermiT:
+# it reports the ontology as inconsistent. Use "Explain inconsistent
+# ontology" to see the two axioms that clash, and screenshot it.
+#
+# This file is evidence for Stage 2 only. It is never loaded into the
+# knowledge graph.
+#####################################################################
+
+@prefix pmo:   <https://kpsprojects.github.io/cmm304-pmo/pmo#> .
+@prefix demo:  <https://kpsprojects.github.io/cmm304-pmo/demo#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://kpsprojects.github.io/cmm304-pmo/inconsistency-demo>
+    a owl:Ontology ;
+    owl:imports <https://kpsprojects.github.io/cmm304-pmo/pmo> ;
+    rdfs:label "PMO inconsistency demo"@en .
+
+demo:ConfusedInstrument a owl:NamedIndividual , pmo:Sensor , pmo:Actuator ;
+    rdfs:label "Instrument wrongly recorded as both a sensor and an actuator"@en .
