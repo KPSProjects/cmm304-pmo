@@ -1,0 +1,8 @@
+rdflib>=7.0
+pyshacl>=0.26
+owlready2>=0.46
+owlrl>=6.0
+pylode>=3.0
+flask>=3.0
+sparqlwrapper>=2.0
+requests>=2.31

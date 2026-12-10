@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.DS_Store
+fuseki-data/
+stage-4/fuseki/apache-jena-fuseki-*/
+stage-4/fuseki/databases/
+stage-4/fuseki/run/
