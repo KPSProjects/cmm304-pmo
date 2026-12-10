@@ -1,0 +1,19 @@
+PREFIX pmo:  <https://kpsprojects.github.io/cmm304-pmo/pmo#>
+PREFIX tep:  <https://kpsprojects.github.io/cmm304-pmo/tep#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+# CQ3 What property does a given sensor observe, and in which unit?
+SELECT ?property ?unit
+WHERE {
+  tep:Reactor1TemperatureSensor pmo:observes ?p .
+  ?p rdfs:label ?property .
+  OPTIONAL {
+    tep:Reactor1TemperatureSensor pmo:hasTag ?tag .
+    ?tag pmo:hasUnit ?u .
+    ?u rdfs:label ?unit .
+  }
+}
