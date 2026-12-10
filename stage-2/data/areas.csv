@@ -1,0 +1,6 @@
+id,label,part_of
+TennesseeEastmanPlant,Tennessee Eastman plant,
+ReactionArea,reaction area,TennesseeEastmanPlant
+SeparationArea,separation area,TennesseeEastmanPlant
+RecycleArea,recycle area,TennesseeEastmanPlant
+StrippingArea,stripping area,TennesseeEastmanPlant

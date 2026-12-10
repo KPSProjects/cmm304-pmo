@@ -1,0 +1,9 @@
+id,label,iri
+DEG_C,degree Celsius,http://qudt.org/vocab/unit/DEG_C
+KiloPA,kilopascal,http://qudt.org/vocab/unit/KiloPA
+PERCENT,percent,http://qudt.org/vocab/unit/PERCENT
+M3-PER-HR,cubic metre per hour,http://qudt.org/vocab/unit/M3-PER-HR
+KiloGM-PER-HR,kilogram per hour,http://qudt.org/vocab/unit/KiloGM-PER-HR
+KiloW,kilowatt,http://qudt.org/vocab/unit/KiloW
+KiloSCMH,thousand standard cubic metres per hour,https://kpsprojects.github.io/cmm304-pmo/tep#KiloSCMH
+MOL-PERCENT,mole percent,https://kpsprojects.github.io/cmm304-pmo/tep#MolePercent

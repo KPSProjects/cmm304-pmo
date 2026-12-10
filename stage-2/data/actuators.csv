@@ -1,0 +1,8 @@
+id,label,acts_on,tag_name,source_variable,normal_value,manufacturer
+Reactor1CoolingWaterValve,Reactor 1 cooling water valve,Reactor1,Reactor1/CoolingWaterValve,XMV(10),41.106,Emerson
+Condenser1CoolingWaterValve,Condenser 1 cooling water valve,Condenser1,Condenser1/CoolingWaterValve,XMV(11),18.114,Emerson
+Separator1PurgeValve,Separator 1 purge valve,Separator1,Separator1/PurgeValve,XMV(6),40.064,Emerson
+Separator1UnderflowValve,Separator 1 underflow valve,Separator1,Separator1/UnderflowValve,XMV(7),38.100,Emerson
+ProductStripper1ProductValve,Product stripper 1 product valve,ProductStripper1,ProductStripper1/ProductValve,XMV(8),46.534,Emerson
+ProductStripper1SteamValve,Product stripper 1 steam valve,ProductStripper1,ProductStripper1/SteamValve,XMV(9),47.446,Emerson
+RecycleCompressor1RecycleValve,Recycle compressor 1 recycle valve,RecycleCompressor1,RecycleCompressor1/RecycleValve,XMV(5),22.210,Emerson

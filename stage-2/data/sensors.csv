@@ -1,0 +1,25 @@
+id,label,equipment,property_id,property_class,property_label,tag_name,source_variable,unit,normal_value,manufacturer
+Reactor1AFeedFlowSensor,Reactor 1 A feed flow sensor,Reactor1,Reactor1AFeedFlow,Flow,Reactor 1 A feed flow,Reactor1/AFeedFlow,XMEAS(1),KiloSCMH,0.25052,Emerson
+Reactor1DFeedFlowSensor,Reactor 1 D feed flow sensor,Reactor1,Reactor1DFeedFlow,Flow,Reactor 1 D feed flow,Reactor1/DFeedFlow,XMEAS(2),KiloGM-PER-HR,3664.0,Emerson
+Reactor1EFeedFlowSensor,Reactor 1 E feed flow sensor,Reactor1,Reactor1EFeedFlow,Flow,Reactor 1 E feed flow,Reactor1/EFeedFlow,XMEAS(3),KiloGM-PER-HR,4509.3,Emerson
+Reactor1FeedRateSensor,Reactor 1 feed rate sensor,Reactor1,Reactor1FeedRate,Flow,Reactor 1 feed rate,Reactor1/FeedRate,XMEAS(6),KiloSCMH,42.339,Emerson
+Reactor1PressureSensor,Reactor 1 pressure sensor,Reactor1,Reactor1Pressure,Pressure,Reactor 1 pressure,Reactor1/Pressure,XMEAS(7),KiloPA,2705.0,Yokogawa
+Reactor1LevelSensor,Reactor 1 level sensor,Reactor1,Reactor1Level,Level,Reactor 1 level,Reactor1/Level,XMEAS(8),PERCENT,75.0,Siemens
+Reactor1TemperatureSensor,Reactor 1 temperature sensor,Reactor1,Reactor1Temperature,Temperature,Reactor 1 temperature,Reactor1/Temperature,XMEAS(9),DEG_C,120.40,Yokogawa
+Reactor1CoolingWaterOutletTemperatureSensor,Reactor 1 cooling water outlet temperature sensor,Reactor1,Reactor1CoolingWaterOutletTemperature,Temperature,Reactor 1 cooling water outlet temperature,Reactor1/CoolingWaterOutletTemperature,XMEAS(21),DEG_C,94.599,Yokogawa
+Reactor1FeedAnalyser,Reactor 1 feed analyser,Reactor1,Reactor1FeedComponentA,Composition,Reactor 1 feed component A,Reactor1/FeedComponentA,XMEAS(23),MOL-PERCENT,32.188,Siemens
+Condenser1CoolingWaterOutletTemperatureSensor,Condenser 1 cooling water outlet temperature sensor,Condenser1,Condenser1CoolingWaterOutletTemperature,Temperature,Condenser 1 cooling water outlet temperature,Condenser1/CoolingWaterOutletTemperature,XMEAS(22),DEG_C,77.297,Yokogawa
+Separator1TemperatureSensor,Separator 1 temperature sensor,Separator1,Separator1Temperature,Temperature,Separator 1 temperature,Separator1/Temperature,XMEAS(11),DEG_C,80.109,Yokogawa
+Separator1LevelSensor,Separator 1 level sensor,Separator1,Separator1Level,Level,Separator 1 level,Separator1/Level,XMEAS(12),PERCENT,50.0,Siemens
+Separator1PressureSensor,Separator 1 pressure sensor,Separator1,Separator1Pressure,Pressure,Separator 1 pressure,Separator1/Pressure,XMEAS(13),KiloPA,2633.7,Yokogawa
+Separator1UnderflowSensor,Separator 1 underflow sensor,Separator1,Separator1Underflow,Flow,Separator 1 underflow,Separator1/Underflow,XMEAS(14),M3-PER-HR,25.160,Emerson
+Separator1PurgeRateSensor,Separator 1 purge rate sensor,Separator1,Separator1PurgeRate,Flow,Separator 1 purge rate,Separator1/PurgeRate,XMEAS(10),KiloSCMH,0.33712,Emerson
+Separator1PurgeAnalyser,Separator 1 purge analyser,Separator1,Separator1PurgeComponentA,Composition,Separator 1 purge component A,Separator1/PurgeComponentA,XMEAS(29),MOL-PERCENT,32.958,Siemens
+RecycleCompressor1RecycleFlowSensor,Recycle compressor 1 recycle flow sensor,RecycleCompressor1,RecycleCompressor1RecycleFlow,Flow,Recycle compressor 1 recycle flow,RecycleCompressor1/RecycleFlow,XMEAS(5),KiloSCMH,26.902,Emerson
+RecycleCompressor1PowerSensor,Recycle compressor 1 power sensor,RecycleCompressor1,RecycleCompressor1Power,ObservableProperty,Recycle compressor 1 power,RecycleCompressor1/Power,XMEAS(20),KiloW,341.43,Honeywell
+ProductStripper1LevelSensor,Product stripper 1 level sensor,ProductStripper1,ProductStripper1Level,Level,Product stripper 1 level,ProductStripper1/Level,XMEAS(15),PERCENT,50.0,Siemens
+ProductStripper1PressureSensor,Product stripper 1 pressure sensor,ProductStripper1,ProductStripper1Pressure,Pressure,Product stripper 1 pressure,ProductStripper1/Pressure,XMEAS(16),KiloPA,3102.2,Yokogawa
+ProductStripper1UnderflowSensor,Product stripper 1 underflow sensor,ProductStripper1,ProductStripper1Underflow,Flow,Product stripper 1 underflow,ProductStripper1/Underflow,XMEAS(17),M3-PER-HR,22.949,Emerson
+ProductStripper1TemperatureSensor,Product stripper 1 temperature sensor,ProductStripper1,ProductStripper1Temperature,Temperature,Product stripper 1 temperature,ProductStripper1/Temperature,XMEAS(18),DEG_C,65.731,Yokogawa
+ProductStripper1SteamFlowSensor,Product stripper 1 steam flow sensor,ProductStripper1,ProductStripper1SteamFlow,Flow,Product stripper 1 steam flow,ProductStripper1/SteamFlow,XMEAS(19),KiloGM-PER-HR,230.31,Emerson
+ProductStripper1ProductAnalyser,Product stripper 1 product analyser,ProductStripper1,ProductStripper1ProductComponentD,Composition,Product stripper 1 product component D,ProductStripper1/ProductComponentD,XMEAS(37),MOL-PERCENT,0.01787,Siemens

@@ -1,0 +1,7 @@
+id,label,class,part_of,connected_to
+Reactor1,Reactor 1,Reactor,ReactionArea,Condenser1
+Reactor1CoolingBundle,Reactor 1 internal cooling bundle,HeatExchanger,Reactor1,
+Condenser1,Condenser 1,Condenser,SeparationArea,Separator1
+Separator1,Separator 1,Separator,SeparationArea,RecycleCompressor1;ProductStripper1
+RecycleCompressor1,Recycle compressor 1,Compressor,RecycleArea,Reactor1
+ProductStripper1,Product stripper 1,Stripper,StrippingArea,

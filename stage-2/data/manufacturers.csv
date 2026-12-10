@@ -1,0 +1,5 @@
+id,label,dbpedia,wikipedia
+Emerson,Emerson Electric,http://dbpedia.org/resource/Emerson_Electric,https://en.wikipedia.org/wiki/Emerson_Electric
+Yokogawa,Yokogawa Electric,http://dbpedia.org/resource/Yokogawa_Electric,https://en.wikipedia.org/wiki/Yokogawa_Electric
+Siemens,Siemens,http://dbpedia.org/resource/Siemens,https://en.wikipedia.org/wiki/Siemens
+Honeywell,Honeywell,http://dbpedia.org/resource/Honeywell,https://en.wikipedia.org/wiki/Honeywell
