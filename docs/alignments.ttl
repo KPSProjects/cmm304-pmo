@@ -1,0 +1,114 @@
+#####################################################################
+# PMO alignments
+#
+# Connects PMO terms to recognised external ontologies and knowledge
+# graphs, using the three reuse strategies from Topic 5:
+#
+#   Import:   SOSA is imported by pmo.ttl itself (see that file).
+#   Link:     strict OWL axioms (rdfs:subClassOf) to upper-level and
+#             general ontologies, used only where the meaning truly
+#             agrees, so the reasoner can safely use them.
+#   Annotate: SKOS mappings to DBpedia resources, used where meanings
+#             only match or overlap. These are annotations, so they
+#             never change what the reasoner infers.
+#
+# Kept in a separate file so pmo.ttl can be reused without these
+# outside dependencies.
+#
+# DBpedia addresses are built from English Wikipedia article titles,
+# for example the article "Chemical reactor" is dbr:Chemical_reactor.
+# DBpedia in turn links each resource to its Wikidata item, which the
+# web application follows with federated SPARQL queries.
+#####################################################################
+
+@prefix pmo:     <https://kpsprojects.github.io/cmm304-pmo/pmo#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dul:     <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix schema:  <https://schema.org/> .
+@prefix dbr:     <http://dbpedia.org/resource/> .
+
+<https://kpsprojects.github.io/cmm304-pmo/alignments>
+    a owl:Ontology ;
+    owl:imports <https://kpsprojects.github.io/cmm304-pmo/pmo> ;
+    owl:versionInfo "0.1.0" ;
+    dcterms:title "Process Monitoring Ontology alignments"@en ;
+    dcterms:description "Mappings from PMO to DOLCE+DnS Ultralite, PROV-O, schema.org and DBpedia."@en ;
+    dcterms:creator <https://github.com/KPSProjects> ;
+    dcterms:created "2026-11-19"^^xsd:date ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> .
+
+
+#####################################################################
+# Declarations
+#
+# SKOS mapping properties are declared as annotation properties here.
+# This keeps the file inside OWL 2 DL: mapping a class to a DBpedia
+# resource with an object property would make the reasoner treat the
+# class as an individual too.
+#####################################################################
+
+skos:exactMatch a owl:AnnotationProperty .
+skos:closeMatch a owl:AnnotationProperty .
+skos:relatedMatch a owl:AnnotationProperty .
+
+dul:PhysicalObject a owl:Class ;
+    rdfs:label "physical object"@en ;
+    rdfs:isDefinedBy <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl> .
+
+dul:Event a owl:Class ;
+    rdfs:label "event"@en ;
+    rdfs:isDefinedBy <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl> .
+
+dul:Organization a owl:Class ;
+    rdfs:label "organization"@en ;
+    rdfs:isDefinedBy <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl> .
+
+prov:Activity a owl:Class ;
+    rdfs:label "activity"@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov#> .
+
+schema:Organization a owl:Class ;
+    rdfs:label "organization"@en ;
+    rdfs:isDefinedBy <https://schema.org/> .
+
+
+#####################################################################
+# Link: strict OWL alignments (the reasoner uses these)
+#####################################################################
+
+# Upper level: DOLCE+DnS Ultralite, the upper ontology SSN aligns to.
+pmo:PhysicalAsset rdfs:subClassOf dul:PhysicalObject .
+pmo:Alarm rdfs:subClassOf dul:Event .
+pmo:MaintenanceEvent rdfs:subClassOf dul:Event .
+pmo:Manufacturer rdfs:subClassOf dul:Organization .
+
+# Provenance: maintenance work is an activity in the PROV-O sense.
+pmo:MaintenanceEvent rdfs:subClassOf prov:Activity .
+
+# Schema.org: lets general web tools recognise manufacturers.
+pmo:Manufacturer rdfs:subClassOf schema:Organization .
+
+
+#####################################################################
+# Annotate: SKOS mappings to DBpedia (no effect on reasoning)
+#####################################################################
+
+pmo:Plant skos:closeMatch dbr:Chemical_plant .
+pmo:Reactor skos:closeMatch dbr:Chemical_reactor .
+pmo:HeatExchanger skos:exactMatch dbr:Heat_exchanger .
+pmo:Condenser skos:exactMatch <http://dbpedia.org/resource/Condenser_(heat_transfer)> .
+pmo:Compressor skos:closeMatch dbr:Gas_compressor .
+pmo:Sensor skos:closeMatch dbr:Sensor .
+pmo:Actuator skos:closeMatch dbr:Actuator .
+pmo:ControlValve skos:exactMatch dbr:Control_valve .
+pmo:PressureSensor skos:exactMatch dbr:Pressure_sensor .
+pmo:LevelSensor skos:exactMatch dbr:Level_sensor .
+pmo:TemperatureSensor skos:relatedMatch dbr:Thermometer .
+pmo:Temperature skos:exactMatch dbr:Temperature .
+pmo:Pressure skos:exactMatch dbr:Pressure .
+pmo:ControlLoop skos:closeMatch dbr:Control_loop .
