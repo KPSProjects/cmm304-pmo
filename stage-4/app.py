@@ -52,10 +52,24 @@ EQUIPMENT_CLASSES = ["Reactor", "Separator", "Stripper", "HeatExchanger", "Conde
                      "RotatingEquipment", "ProcessVessel", "Equipment"]
 PROPERTY_CLASSES = ["Temperature", "Pressure", "Flow", "Level", "Composition", "ObservableProperty"]
 MAINTENANCE_CLASSES = ["Inspection", "Calibration", "Repair"]
-INFERRED_BADGES = ["CriticalAsset", "MonitoredEquipment", "CompleteControlLoop", "TemperatureLoop",
+INFERRED_BADGES = ["EquipmentWithHighPriorityAlarm", "MonitoredEquipment", "CompleteControlLoop", "TemperatureLoop",
                    "HighPriorityAlarm", "HighTemperatureReading", "TemperatureSensor", "PressureSensor",
                    "FlowSensor", "LevelSensor", "Analyser"]
-UPDATE_WORDS = re.compile(r"\b(INSERT|DELETE|LOAD|CLEAR|DROP|CREATE|ADD|MOVE|COPY|WITH)\b", re.I)
+def is_update(text):
+    """True when the text is a SPARQL Update rather than a query. The console sends queries
+    to Fuseki's query-only endpoint, which cannot run updates anyway; this check just gives
+    a clear message instead of a parser error."""
+    from rdflib.plugins.sparql.parser import parseQuery, parseUpdate
+    try:
+        parseQuery(text)
+        return False
+    except Exception:
+        pass
+    try:
+        parseUpdate(text)
+        return True
+    except Exception:
+        return False
 
 app = Flask(__name__)
 app.secret_key = "pmo-coursework"  # only used to sign flash messages
@@ -220,21 +234,23 @@ def reasoning_rebuild():
 @app.route("/")
 def dashboard():
     if not store.available():
-        return render_template("offline.html", fuseki=store.FUSEKI)
+        return render_template("offline.html", fuseki=store.FUSEKI, reachable=False)
+    if not store.has_data():
+        return render_template("offline.html", fuseki=store.FUSEKI, reachable=True)
     counts = store.select("""
         SELECT (COUNT(DISTINCT ?e) AS ?equipment) (COUNT(DISTINCT ?s) AS ?sensors)
                (COUNT(DISTINCT ?o) AS ?readings) (COUNT(DISTINCT ?a) AS ?alarms)
         WHERE { { ?e a/rdfs:subClassOf* pmo:Equipment } UNION { ?s a/rdfs:subClassOf* pmo:Sensor } UNION
                 { ?o a pmo:Observation } UNION { ?a a pmo:Alarm } }""")[0]
     tree = store.select(f"""
-        SELECT ?area ?areaLabel ?e ?eLabel ?parent ?critical ?monitored
+        SELECT ?area ?areaLabel ?e ?eLabel ?parent ?highAlarm ?monitored
         WHERE {{
             ?area a pmo:ProcessArea ; rdfs:label ?areaLabel .
             ?e a/rdfs:subClassOf* pmo:Equipment ; rdfs:label ?eLabel ; pmo:isPartOf ?area .
             GRAPH <{store.DATA}> {{ ?e pmo:isPartOf ?parent }}
-            OPTIONAL {{ GRAPH <{store.INFERRED}> {{ ?e a ?c FILTER(?c = pmo:CriticalAsset) }} }}
+            OPTIONAL {{ GRAPH <{store.INFERRED}> {{ ?e a ?c FILTER(?c = pmo:EquipmentWithHighPriorityAlarm) }} }}
             OPTIONAL {{ GRAPH <{store.INFERRED}> {{ ?e a ?m FILTER(?m = pmo:MonitoredEquipment) }} }}
-            BIND (BOUND(?c) AS ?critical) BIND (BOUND(?m) AS ?monitored)
+            BIND (BOUND(?c) AS ?highAlarm) BIND (BOUND(?m) AS ?monitored)
         }} ORDER BY ?areaLabel ?eLabel""")
     areas = {}
     for row in tree:
@@ -298,7 +314,8 @@ def equipment(local):
 
 def wikidata_details(articles):
     """Federated query: local manufacturers joined with Wikidata through their Wikipedia article.
-    VALUES keeps the remote call to only these articles (W3C Federated Query guidance)."""
+    Headquarters is Wikidata P159 (headquarters location); its country is P17 of that place,
+    not P17 of the company. VALUES keeps the remote call to only these articles."""
     if not articles:
         return {}
     values = " ".join(URIRef(a).n3() for a in articles)
@@ -306,15 +323,16 @@ def wikidata_details(articles):
         rows = store.select(f"""
             PREFIX schema: <http://schema.org/>
             PREFIX wdt: <http://www.wikidata.org/prop/direct/>
-            SELECT ?article ?item ?country ?founded ?website WHERE {{
+            SELECT ?article ?item ?headquarters ?country ?founded ?website WHERE {{
                 {{ ?m a pmo:Manufacturer ; rdfs:seeAlso ?article . VALUES ?article {{ {values} }} }}
                 # The remote call is wrapped in a sub-query so Jena sends it once, as written,
                 # rather than pushing each local ?article into it (which clashes with VALUES).
-                OPTIONAL {{ {{ SELECT ?article ?item ?country ?founded ?website WHERE {{
+                OPTIONAL {{ {{ SELECT ?article ?item ?headquarters ?country ?founded ?website WHERE {{
                     SERVICE SILENT <{WIKIDATA}> {{
                         VALUES ?article {{ {values} }}
                         ?article schema:about ?item .
-                        OPTIONAL {{ ?item wdt:P17 ?c . ?c rdfs:label ?country FILTER(LANG(?country) = "en") }}
+                        OPTIONAL {{ ?item wdt:P159 ?hq . ?hq rdfs:label ?headquarters FILTER(LANG(?headquarters) = "en")
+                                   OPTIONAL {{ ?hq wdt:P17 ?c . ?c rdfs:label ?country FILTER(LANG(?country) = "en") }} }}
                         OPTIONAL {{ ?item wdt:P571 ?founded }}
                         OPTIONAL {{ ?item wdt:P856 ?website }}
                     }}
@@ -324,10 +342,12 @@ def wikidata_details(articles):
         return {}
     details = {}
     for row in rows:
-        entry = details.setdefault(row["article"], {"item": row.get("item"), "country": row.get("country"),
+        entry = details.setdefault(row["article"], {"item": row.get("item"), "headquarters": row.get("headquarters"),
+                                                    "country": row.get("country"),
                                                     "founded": (row.get("founded") or "")[:4],
                                                     "website": row.get("website")})
         entry["country"] = entry["country"] or row.get("country")
+        entry["headquarters"] = entry["headquarters"] or row.get("headquarters")
     return details
 
 
@@ -564,6 +584,12 @@ def delete_sensor(local):
     s = tep(local)
     if not store.ask(f"ASK {{ {s.n3()} a/rdfs:subClassOf* pmo:Sensor }}"):
         abort(400)
+    loops_using = store.select(f"""SELECT DISTINCT ?label WHERE {{ GRAPH <{store.DATA}> {{
+        ?l pmo:loopSensor {s.n3()} ; rdfs:label ?label }} }}""")
+    if loops_using:
+        flash("Cannot delete: this sensor measures the controlled property of "
+              + ", ".join(r["label"] for r in loops_using) + ". Change the loop first.", "error")
+        return redirect(url_for("instrument", local=local))
     label = label_of(s)
     # One request, run atomically: the sensor's alarms, readings, tag limits, tag and property go with it.
     statement = f"""
@@ -762,8 +788,7 @@ def sparql():
     query = request.form.get("query", "")
     result, error = None, None
     if query:
-        stripped = re.sub(r"#.*", "", re.sub(r'"[^"]*"', "", query))
-        if UPDATE_WORDS.search(stripped):
+        if is_update(query):
             error = "The console is read-only: use the forms to change data."
         else:
             try:
@@ -789,7 +814,7 @@ def sparql_download(fmt):
     if fmt not in FORMATS:
         abort(404)
     query = request.form.get("query", "")
-    if UPDATE_WORDS.search(re.sub(r"#.*", "", re.sub(r'"[^"]*"', "", query))):
+    if is_update(query):
         abort(400)
     mime, ext = FORMATS[fmt]
     body = store.raw_query(query, mime)
@@ -808,4 +833,4 @@ def bad_request(_):
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run()

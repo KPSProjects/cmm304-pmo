@@ -110,6 +110,16 @@ def put_graph(graph_iri, graph):
 
 
 def available():
+    """True when Fuseki answers at all (the dataset may still be empty)."""
+    try:
+        ask("ASK {}")
+        return True
+    except Exception:
+        return False
+
+
+def has_data():
+    """True when the dataset holds at least one triple."""
     try:
         return ask("ASK { ?s ?p ?o }")
     except Exception:

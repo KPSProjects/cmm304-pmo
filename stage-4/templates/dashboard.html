@@ -22,7 +22,7 @@
   <tr><th>Equipment</th><th>Inferred</th></tr>
   {% for e in items %}
   <tr><td>{% if e.parent != e.area %}&nbsp;&nbsp;&#8627; {% endif %}<a href="{{ url_for('equipment', local=name(e.e)) }}">{{ e.eLabel }}</a></td>
-      <td>{% if e.critical == 'true' %}<span class="badge">Critical asset</span>{% endif %}
+      <td>{% if e.highAlarm == 'true' %}<span class="badge">High priority alarm</span>{% endif %}
           {% if e.monitored == 'true' %}<span class="badge">Monitored</span>{% else %}<span class="badge plain">No sensor</span>{% endif %}</td></tr>
   {% endfor %}
 </table>

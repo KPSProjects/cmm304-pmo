@@ -10,5 +10,5 @@
   <label for="time">Time (UTC)</label><input id="time" name="time" type="datetime-local" value="{{ form.time or '' }}">
   <div class="actions"><button>Save</button></div>
 </form>
-<p class="legend">Readings that cross an alarm limit raise an alarm automatically (SPARQL rule), and the reasoner then updates critical assets.</p>
+<p class="legend">Readings that cross an alarm limit raise an alarm automatically (SPARQL rule), and the reasoner then updates which equipment has a high priority alarm.</p>
 {% endblock %}

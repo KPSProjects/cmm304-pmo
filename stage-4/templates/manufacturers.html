@@ -4,11 +4,11 @@
 <h1>Manufacturers</h1>
 <p class="sub">Local manufacturers joined live with Wikidata through their English Wikipedia article (federated query, {{ seconds }} s).</p>
 <table>
-  <tr><th>Manufacturer</th><th>Instruments</th><th>Country</th><th>Founded</th><th>Links</th></tr>
+  <tr><th>Manufacturer</th><th>Instruments</th><th>Headquarters</th><th>Country</th><th>Founded</th><th>Links</th></tr>
   {% for r in rows %}{% set d = details.get(r.article, {}) %}
-  <tr><td>{{ r.label }}</td><td>{{ r.instruments }}</td><td>{{ d.country or '' }}</td><td>{{ d.founded or '' }}</td>
+  <tr><td>{{ r.label }}</td><td>{{ r.instruments }}</td><td>{{ d.headquarters or '' }}</td><td>{{ d.country or '' }}</td><td>{{ d.founded or '' }}</td>
       <td><a href="{{ r.article }}">Wikipedia</a>{% if d.item %} &middot; <a href="{{ d.item }}">Wikidata</a>{% endif %}{% if d.website %} &middot; <a href="{{ d.website }}">website</a>{% endif %}</td></tr>
   {% endfor %}
 </table>
-{% if not details or not details.values()|selectattr('item')|list %}<p class="legend">Wikidata did not respond, so only local data is shown.</p>{% endif %}
+{% if not details or not details.values()|selectattr('item')|list %}<p class="legend">Wikidata did not respond, so only local data is shown: headquarters, country and founding year are unavailable, not empty.</p>{% endif %}
 {% endblock %}

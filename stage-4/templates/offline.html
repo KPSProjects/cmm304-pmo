@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block content %}
-<h1>Fuseki is not reachable</h1>
+<h1>{% if reachable %}The PMO dataset is empty{% else %}Fuseki is not reachable{% endif %}</h1>
 <p class="sub">The app expects the PMO dataset at <code>{{ fuseki }}</code>.</p>
-<div class="card">Start Fuseki and load the data as described in the readme, then refresh this page.</div>
+<div class="card">{% if reachable %}Fuseki is running but holds no data: run <code>python load_data.py</code> in stage-4, then refresh this page.{% else %}Start Fuseki and load the data as described in the readme, then refresh this page.{% endif %}</div>
 {% endblock %}

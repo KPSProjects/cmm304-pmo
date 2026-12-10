@@ -15,7 +15,7 @@
   <a href="{{ url_for('manufacturers') }}">Manufacturers</a>
   <a href="{{ url_for('sparql') }}">SPARQL</a>
   <span class="status" id="reasoning">
-    {% if reasoning.running %}Reasoner running...{% elif reasoning.last and reasoning.last.ok %}Inferences updated {{ reasoning.last.at }}{% elif reasoning.last %}Reasoner error{% else %}Inferences loaded{% endif %}
+    {% if reasoning.running %}Reasoner running...{% elif reasoning.last and reasoning.last.ok %}Inferences updated {{ reasoning.last.at }}{% elif reasoning.last %}Reasoner error: inferred facts may be out of date{% else %}Inferences loaded{% endif %}
   </span>
 </header>
 <main>
@@ -30,7 +30,7 @@
     const r = await fetch("{{ url_for('reasoning_status') }}"); const s = await r.json();
     const el = document.getElementById("reasoning");
     if (s.running) { el.textContent = "Reasoner running..."; setTimeout(poll, 2000); }
-    else if (s.last) { el.textContent = s.last.ok ? "Inferences updated " + s.last.at : "Reasoner error: " + s.last.error; }
+    else if (s.last) { el.textContent = s.last.ok ? "Inferences updated " + s.last.at : "Reasoner error (inferred facts may be out of date): " + s.last.error; }
   }
   {% if reasoning.running %}poll();{% endif %}
 </script>

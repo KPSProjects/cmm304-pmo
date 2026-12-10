@@ -1,0 +1,36 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- <python>\python.exe
+rootdir: <repo>\stage-4
+plugins: anyio-4.16.0, platformdirs-4.14.5
+collecting ... collected 18 items
+
+tests/test_app.py::test_create_valid_equipment PASSED                    [  5%]
+tests/test_app.py::test_create_valid_sensor PASSED                       [ 11%]
+tests/test_app.py::test_reject_invalid_sensor PASSED                     [ 16%]
+tests/test_app.py::test_update_equipment PASSED                          [ 22%]
+tests/test_app.py::test_reject_delete_of_referenced_equipment PASSED     [ 27%]
+tests/test_app.py::test_reject_delete_of_sensor_used_by_a_loop PASSED    [ 33%]
+tests/test_app.py::test_delete_sensor_leaves_no_dangling_references PASSED [ 38%]
+tests/test_app.py::test_reading_above_limit_raises_alarm PASSED          [ 44%]
+tests/test_app.py::test_acknowledge_alarm PASSED                         [ 50%]
+tests/test_app.py::test_reasoning_rebuild_updates_inferred_graph PASSED  [ 55%]
+tests/test_app.py::test_console_rejects_updates PASSED                   [ 61%]
+tests/test_app.py::test_console_runs_competency_question PASSED          [ 66%]
+tests/test_app.py::test_console_downloads[csv] PASSED                    [ 72%]
+tests/test_app.py::test_console_downloads[json] PASSED                   [ 77%]
+tests/test_app.py::test_console_downloads[xml] PASSED                    [ 83%]
+tests/test_app.py::test_console_download_refuses_update PASSED           [ 88%]
+tests/test_app.py::test_manufacturers_page_federation PASSED             [ 94%]
+tests/test_app.py::test_unit_is_update PASSED                            [100%]
+
+============================== warnings summary ===============================
+tests/test_app.py::test_create_valid_equipment
+  <python>\Lib\site-packages\SPARQLWrapper\Wrapper.py:1086: DeprecationWarning: ConjunctiveGraph is deprecated, use Dataset instead.
+    retval = ConjunctiveGraph()
+
+tests/test_app.py::test_reasoning_rebuild_updates_inferred_graph
+  <python>\Lib\site-packages\rdflib\plugins\serializers\nt.py:39: UserWarning: NTSerializer always uses UTF-8 encoding. Given encoding was: None
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 18 passed, 2 warnings in 32.55s =======================

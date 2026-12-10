@@ -1,12 +1,11 @@
 @echo off
 rem Starts Apache Jena Fuseki 4.10 with the PMO configuration (config.ttl).
-rem Needs Java 11 or later. Uses the Java bundled with Protege if it sits in the folder
-rem above the repository, otherwise Java on PATH.
+rem Needs Java 11 or later: uses Java on PATH, or the java.exe named by JAVA_EXE if set.
 cd /d "%~dp0"
 set "FUSEKI_HOME=%~dp0apache-jena-fuseki-4.10.0"
 set "FUSEKI_BASE=%~dp0run"
 set "JAVA=java"
-if exist "%~dp0..\..\..\Protege-5.6.9-win\Protege-5.6.9\jre\bin\java.exe" set "JAVA=%~dp0..\..\..\Protege-5.6.9-win\Protege-5.6.9\jre\bin\java.exe"
+if defined JAVA_EXE set "JAVA=%JAVA_EXE%"
 if not exist "%FUSEKI_HOME%\fuseki-server.jar" (
   echo Fuseki not found. Unzip apache-jena-fuseki-4.10.0.zip into this folder first.
   pause
