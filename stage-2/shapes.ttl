@@ -1,0 +1,364 @@
+#####################################################################
+# PMO data quality rules (SHACL shapes)
+#
+# What SHACL is: the Shapes Constraint Language, a W3C standard for
+# checking that data is filled in properly.
+#
+# Why it is needed as well as OWL: OWL works on the "open world"
+# assumption. If a sensor has no tag recorded, OWL assumes the tag
+# might exist but is simply unknown, so it never complains. SHACL works
+# on the "closed world" assumption: what is not in the data is treated
+# as missing, so it can report gaps and mistakes.
+#
+# Each shape below targets one class and lists rules for its
+# properties. sh:Violation means the data is wrong; sh:Warning means
+# it is allowed but worth a human look.
+#
+# Run the checks with:  python validate.py
+#####################################################################
+
+@prefix pmo:  <https://kpsprojects.github.io/cmm304-pmo/pmo#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix pmosh: <https://kpsprojects.github.io/cmm304-pmo/shapes#> .
+
+pmosh:
+    sh:declare [
+        sh:prefix "pmo" ;
+        sh:namespace "https://kpsprojects.github.io/cmm304-pmo/pmo#"^^xsd:anyURI
+    ] , [
+        sh:prefix "sosa" ;
+        sh:namespace "http://www.w3.org/ns/sosa/"^^xsd:anyURI
+    ] .
+
+
+#####################################################################
+# Every physical asset has a human readable name.
+#####################################################################
+
+pmosh:PhysicalAssetShape a sh:NodeShape ;
+    sh:targetClass pmo:PhysicalAsset ;
+    sh:property [
+        sh:path rdfs:label ;
+        sh:minCount 1 ;
+        sh:datatype rdf:langString ;
+        sh:name "label" ;
+        sh:message "Every physical asset needs at least one language tagged label."@en
+    ] .
+
+
+#####################################################################
+# Equipment must be placed somewhere in the plant.
+#####################################################################
+
+pmosh:EquipmentShape a sh:NodeShape ;
+    sh:targetClass pmo:Equipment ;
+    sh:property [
+        sh:path pmo:isPartOf ;
+        sh:minCount 1 ;
+        sh:name "is part of" ;
+        sh:message "Equipment must be part of a process area or of other equipment."@en
+    ] .
+
+
+#####################################################################
+# Sensors: installed on equipment, observe one property, publish a tag.
+#####################################################################
+
+pmosh:SensorShape a sh:NodeShape ;
+    sh:targetClass pmo:Sensor ;
+    sh:property [
+        sh:path [ sh:inversePath pmo:hasInstrument ] ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class pmo:Equipment ;
+        sh:name "installed on" ;
+        sh:message "A sensor must be installed on exactly one piece of equipment."@en
+    ] ;
+    sh:property [
+        sh:path pmo:observes ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class pmo:ObservableProperty ;
+        sh:name "observes" ;
+        sh:message "A sensor must observe exactly one property."@en
+    ] ;
+    sh:property [
+        sh:path pmo:hasTag ;
+        sh:minCount 1 ;
+        sh:class pmo:Tag ;
+        sh:name "has tag" ;
+        sh:message "A sensor must publish its value through at least one tag."@en
+    ] ;
+    sh:property [
+        sh:path pmo:manufacturedBy ;
+        sh:maxCount 1 ;
+        sh:class pmo:Manufacturer ;
+        sh:severity sh:Warning ;
+        sh:name "manufactured by" ;
+        sh:message "A sensor should have at most one recorded manufacturer."@en
+    ] .
+
+
+#####################################################################
+# Tags: one name, one unit, owned by exactly one instrument.
+#####################################################################
+
+pmosh:TagShape a sh:NodeShape ;
+    sh:targetClass pmo:Tag ;
+    sh:property [
+        sh:path pmo:hasTagName ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:pattern "^[A-Za-z0-9]+/[A-Za-z0-9]+$" ;
+        sh:name "tag name" ;
+        sh:message "A tag needs exactly one name in the form Equipment/Measurement, for example Reactor1/Temperature."@en
+    ] ;
+    sh:property [
+        sh:path pmo:hasUnit ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class qudt:Unit ;
+        sh:name "unit" ;
+        sh:message "A tag needs exactly one unit of measure."@en
+    ] ;
+    sh:property [
+        sh:path [ sh:inversePath pmo:hasTag ] ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:name "belongs to instrument" ;
+        sh:message "A tag must belong to exactly one instrument."@en
+    ] .
+
+
+#####################################################################
+# Observations: one sensor, one tag, one property, one numeric value,
+# one time. Plus a range check that OWL cannot express per property.
+#####################################################################
+
+pmosh:ObservationShape a sh:NodeShape ;
+    sh:targetClass pmo:Observation ;
+    sh:property [
+        sh:path sosa:madeBySensor ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class pmo:Sensor ;
+        sh:name "made by sensor" ;
+        sh:message "An observation must be made by exactly one sensor."@en
+    ] ;
+    sh:property [
+        sh:path pmo:ofTag ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class pmo:Tag ;
+        sh:name "of tag" ;
+        sh:message "An observation must come from exactly one tag."@en
+    ] ;
+    sh:property [
+        sh:path sosa:observedProperty ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:name "observed property" ;
+        sh:message "An observation must record exactly one observed property."@en
+    ] ;
+    sh:property [
+        sh:path sosa:hasSimpleResult ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:decimal ;
+        sh:name "value" ;
+        sh:message "An observation must have exactly one decimal value."@en
+    ] ;
+    sh:property [
+        sh:path sosa:resultTime ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:dateTime ;
+        sh:name "result time" ;
+        sh:message "An observation must have exactly one date and time."@en
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Level readings must be between 0 and 100 percent: {?value} is impossible."@en ;
+        sh:prefixes pmosh: ;
+        sh:select """
+            SELECT $this ?value
+            WHERE {
+                $this sosa:observedProperty ?property ;
+                      sosa:hasSimpleResult ?value .
+                ?property a pmo:Level .
+                FILTER (?value < 0 || ?value > 100)
+            }
+        """
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The observation's sensor does not observe the property recorded on the observation."@en ;
+        sh:prefixes pmosh: ;
+        sh:select """
+            SELECT $this
+            WHERE {
+                $this sosa:madeBySensor ?sensor ;
+                      sosa:observedProperty ?property .
+                FILTER NOT EXISTS { ?sensor pmo:observes ?property }
+            }
+        """
+    ] .
+
+
+#####################################################################
+# Alarm limits: one type, one value, on exactly one tag. High high
+# limits must sit above high limits on the same tag (and low low below
+# low).
+#####################################################################
+
+pmosh:AlarmLimitShape a sh:NodeShape ;
+    sh:targetClass pmo:AlarmLimit ;
+    sh:property [
+        sh:path pmo:hasLimitType ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( pmo:HighHighLimit pmo:HighLimit pmo:LowLimit pmo:LowLowLimit ) ;
+        sh:name "limit type" ;
+        sh:message "An alarm limit needs exactly one limit type."@en
+    ] ;
+    sh:property [
+        sh:path pmo:limitValue ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:decimal ;
+        sh:name "limit value" ;
+        sh:message "An alarm limit needs exactly one decimal value."@en
+    ] ;
+    sh:property [
+        sh:path [ sh:inversePath pmo:hasAlarmLimit ] ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:name "on tag" ;
+        sh:message "An alarm limit must be configured on exactly one tag."@en
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Limits are in the wrong order: a high high limit must be above the high limit, and a low low limit below the low limit, on the same tag."@en ;
+        sh:prefixes pmosh: ;
+        sh:select """
+            SELECT $this
+            WHERE {
+                ?tag pmo:hasAlarmLimit $this , ?other .
+                $this pmo:hasLimitType ?type ; pmo:limitValue ?value .
+                ?other pmo:hasLimitType ?otherType ; pmo:limitValue ?otherValue .
+                FILTER (
+                    (?type = pmo:HighHighLimit && ?otherType = pmo:HighLimit && ?value <= ?otherValue) ||
+                    (?type = pmo:LowLowLimit && ?otherType = pmo:LowLimit && ?value >= ?otherValue)
+                )
+            }
+        """
+    ] .
+
+
+#####################################################################
+# Alarms: raised on one piece of equipment, with a priority and a time.
+#####################################################################
+
+pmosh:AlarmShape a sh:NodeShape ;
+    sh:targetClass pmo:Alarm ;
+    sh:property [
+        sh:path pmo:raisedOn ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class pmo:Equipment ;
+        sh:name "raised on" ;
+        sh:message "An alarm must be raised on exactly one piece of equipment."@en
+    ] ;
+    sh:property [
+        sh:path pmo:hasPriority ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( pmo:HighPriority pmo:MediumPriority pmo:LowPriority ) ;
+        sh:name "priority" ;
+        sh:message "An alarm needs exactly one priority: high, medium or low."@en
+    ] ;
+    sh:property [
+        sh:path pmo:raisedAt ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:dateTime ;
+        sh:name "raised at" ;
+        sh:message "An alarm needs exactly one date and time."@en
+    ] ;
+    sh:property [
+        sh:path pmo:triggeredBy ;
+        sh:maxCount 1 ;
+        sh:class pmo:Observation ;
+        sh:name "triggered by" ;
+        sh:message "An alarm can be triggered by at most one observation."@en
+    ] .
+
+
+#####################################################################
+# Control loops: exactly one controller, at least one sensor. A
+# missing actuator is only a warning, because a loop can be recorded
+# before all its parts are commissioned.
+#####################################################################
+
+pmosh:ControlLoopShape a sh:NodeShape ;
+    sh:targetClass pmo:ControlLoop ;
+    sh:property [
+        sh:path pmo:loopController ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class pmo:Controller ;
+        sh:name "controller" ;
+        sh:message "A control loop needs exactly one controller."@en
+    ] ;
+    sh:property [
+        sh:path pmo:loopSensor ;
+        sh:minCount 1 ;
+        sh:class pmo:Sensor ;
+        sh:name "sensor" ;
+        sh:message "A control loop needs at least one sensor."@en
+    ] ;
+    sh:property [
+        sh:path pmo:loopActuator ;
+        sh:minCount 1 ;
+        sh:class pmo:Actuator ;
+        sh:severity sh:Warning ;
+        sh:name "actuator" ;
+        sh:message "This control loop has no actuator recorded, so it cannot act on the process."@en
+    ] ;
+    sh:property [
+        sh:path pmo:hasSetpoint ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:decimal ;
+        sh:name "setpoint" ;
+        sh:message "A control loop has at most one decimal setpoint."@en
+    ] .
+
+
+#####################################################################
+# Maintenance events: performed on one asset at one time.
+#####################################################################
+
+pmosh:MaintenanceEventShape a sh:NodeShape ;
+    sh:targetClass pmo:MaintenanceEvent ;
+    sh:property [
+        sh:path pmo:performedOn ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class pmo:PhysicalAsset ;
+        sh:name "performed on" ;
+        sh:message "A maintenance event must be performed on exactly one asset."@en
+    ] ;
+    sh:property [
+        sh:path pmo:performedAt ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:dateTime ;
+        sh:name "performed at" ;
+        sh:message "A maintenance event needs exactly one date and time."@en
+    ] .
