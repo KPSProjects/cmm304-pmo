@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!--
+  Tells Protege where to find the PMO files on this computer, so files
+  that import them work before anything is published on GitHub Pages.
+  Protege reads this file automatically when it sits next to the
+  ontology files.
+-->
+<catalog prefer="public" xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
+    <uri name="https://kpsprojects.github.io/cmm304-pmo/pmo" uri="pmo.ttl"/>
+    <uri name="https://kpsprojects.github.io/cmm304-pmo/alignments" uri="alignments.ttl"/>
+</catalog>

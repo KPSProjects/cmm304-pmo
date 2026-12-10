@@ -1,0 +1,802 @@
+#####################################################################
+# Process Monitoring Ontology (PMO)
+#
+# What this file is: the schema (TBox) for PMO. It defines the classes,
+# properties and logical rules. Plant data (the ABox) lives in separate
+# files so this ontology can be reused on its own.
+#
+# Sections in this file:
+#   1. Prefixes (short names for long web addresses)
+#   2. Ontology header and metadata
+#   3. Reused external terms
+#   4. Object properties (links between two things)
+#   5. Datatype properties (links from a thing to a value such as a number)
+#   6. Classes, from the top of the hierarchy down
+#   7. Defined classes (classes the reasoner fills in automatically)
+#   8. Fixed value lists (enumerations)
+#   9. Disjointness rules (things that can never overlap)
+#####################################################################
+
+
+#####################################################################
+# 1. Prefixes
+#####################################################################
+
+@prefix pmo:     <https://kpsprojects.github.io/cmm304-pmo/pmo#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix vann:    <http://purl.org/vocab/vann/> .
+@prefix sosa:    <http://www.w3.org/ns/sosa/> .
+@prefix qudt:    <http://qudt.org/schema/qudt/> .
+
+
+#####################################################################
+# 2. Ontology header and metadata (supports the FAIR principles)
+#####################################################################
+
+<https://kpsprojects.github.io/cmm304-pmo/pmo>
+    a owl:Ontology ;
+    owl:imports <http://www.w3.org/ns/sosa/> ;
+    owl:versionIRI <https://kpsprojects.github.io/cmm304-pmo/pmo/0.2.0> ;
+    owl:versionInfo "0.2.0" ;
+    owl:priorVersion <https://kpsprojects.github.io/cmm304-pmo/pmo/0.1.0> ;
+    dcterms:title "Process Monitoring Ontology"@en ;
+    dcterms:description "An ontology for live monitoring of industrial process plants: equipment, instruments, SCADA tags, observations, alarms, control loops, maintenance events and fault scenarios. Populated with the public Tennessee Eastman Process benchmark plant."@en ;
+    dcterms:creator <https://github.com/KPSProjects> ;
+    dcterms:created "2026-11-18"^^xsd:date ;
+    dcterms:modified "2026-12-03"^^xsd:date ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:source "Downs, J.J. and Vogel, E.F. (1993) A plant-wide industrial process control problem. Computers and Chemical Engineering, 17(3), pp. 245-255."@en ;
+    dcterms:source "ANSI/ISA-5.1 Instrumentation Symbols and Identification"@en ;
+    dcterms:source "IEC 62264 (ISA-95) Enterprise Control System Integration"@en ;
+    vann:preferredNamespacePrefix "pmo" ;
+    vann:preferredNamespaceUri "https://kpsprojects.github.io/cmm304-pmo/pmo#" ;
+    rdfs:seeAlso <https://github.com/KPSProjects/cmm304-pmo> ;
+    rdfs:comment "Developed for the CMM304 Knowledge Modelling and Reasoning coursework at Robert Gordon University."@en .
+
+
+#####################################################################
+# 3. Reused external terms
+#
+# SOSA is imported, so its classes and properties are used directly.
+# QUDT is not imported (it is very large); only its Unit class is
+# declared here so units can be referenced by their QUDT web address.
+# The extra annotation properties used for documentation are declared
+# so Protege treats them as annotations.
+#####################################################################
+
+qudt:Unit a owl:Class ;
+    rdfs:label "unit of measure"@en ;
+    skos:definition "A standard unit in which a quantity is expressed, such as degree Celsius."@en ;
+    rdfs:isDefinedBy <http://qudt.org/schema/qudt/> .
+
+dcterms:title       a owl:AnnotationProperty .
+dcterms:description a owl:AnnotationProperty .
+dcterms:creator     a owl:AnnotationProperty .
+dcterms:created     a owl:AnnotationProperty .
+dcterms:modified    a owl:AnnotationProperty .
+dcterms:license     a owl:AnnotationProperty .
+dcterms:source      a owl:AnnotationProperty .
+vann:preferredNamespacePrefix a owl:AnnotationProperty .
+vann:preferredNamespaceUri    a owl:AnnotationProperty .
+skos:definition a owl:AnnotationProperty .
+skos:altLabel   a owl:AnnotationProperty .
+skos:example    a owl:AnnotationProperty .
+
+
+#####################################################################
+# 4. Object properties
+#####################################################################
+
+# --- Plant structure ---
+
+pmo:isPartOf a owl:ObjectProperty , owl:TransitiveProperty ;
+    owl:inverseOf pmo:hasPart ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( pmo:PhysicalAsset pmo:ProcessArea pmo:Plant ) ] ;
+    rdfs:range [ a owl:Class ; owl:unionOf ( pmo:PhysicalAsset pmo:ProcessArea pmo:Plant ) ] ;
+    rdfs:label "is part of"@en ;
+    skos:definition "Links a component to the larger whole it belongs to, for example equipment to a process area, or a process area to a plant. Transitive: a part of a part is also a part of the whole."@en ;
+    rdfs:comment "Domain and range are the same union so the same property links components, equipment, areas and plants; a transitive property needs matching domain and range for chains to stay meaningful. Because it is transitive, OWL 2 DL does not allow it to be asymmetric, functional or used in cardinality rules."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:hasPart a owl:ObjectProperty ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( pmo:PhysicalAsset pmo:ProcessArea pmo:Plant ) ] ;
+    rdfs:range [ a owl:Class ; owl:unionOf ( pmo:PhysicalAsset pmo:ProcessArea pmo:Plant ) ] ;
+    rdfs:label "has part"@en ;
+    skos:definition "Inverse of is part of: links a whole to one of its components."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:isConnectedTo a owl:ObjectProperty , owl:SymmetricProperty ;
+    rdfs:domain pmo:Equipment ;
+    rdfs:range pmo:Equipment ;
+    rdfs:label "is connected to"@en ;
+    skos:definition "Two pieces of equipment are joined by process pipework. Symmetric: if A is connected to B, then B is connected to A."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+# --- Equipment and instruments ---
+
+pmo:hasInstrument a owl:ObjectProperty , owl:AsymmetricProperty ;
+    owl:inverseOf pmo:isAttachedTo ;
+    rdfs:domain pmo:Equipment ;
+    rdfs:range pmo:Instrument ;
+    rdfs:label "has instrument"@en ;
+    skos:definition "Links equipment to an instrument installed on it. Asymmetric: an instrument can never have the equipment as its own instrument."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:isAttachedTo a owl:ObjectProperty ;
+    rdfs:domain pmo:Instrument ;
+    rdfs:range pmo:Equipment ;
+    rdfs:label "is attached to"@en ;
+    skos:definition "Inverse of has instrument: links an instrument to the equipment it is installed on."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:observes a owl:ObjectProperty ;
+    rdfs:subPropertyOf sosa:observes ;
+    rdfs:domain pmo:Sensor ;
+    rdfs:range pmo:ObservableProperty ;
+    rdfs:label "observes"@en ;
+    skos:definition "Links a sensor to the property it measures. A specialised version of the SOSA observes property."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:monitorsProperty a owl:ObjectProperty ;
+    owl:propertyChainAxiom ( pmo:hasInstrument pmo:observes ) ;
+    rdfs:domain pmo:Equipment ;
+    rdfs:range pmo:ObservableProperty ;
+    rdfs:label "monitors property"@en ;
+    skos:definition "Links equipment to a property that one of its sensors observes. Never asserted by hand: the reasoner works it out from the chain has instrument followed by observes."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:manufacturedBy a owl:ObjectProperty ;
+    rdfs:domain pmo:Instrument ;
+    rdfs:range pmo:Manufacturer ;
+    rdfs:label "manufactured by"@en ;
+    skos:definition "Links an instrument to the organisation that made it."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+# --- Tags and observations ---
+
+pmo:hasTag a owl:ObjectProperty , owl:InverseFunctionalProperty ;
+    owl:inverseOf pmo:isTagOf ;
+    rdfs:domain pmo:Instrument ;
+    rdfs:range pmo:Tag ;
+    rdfs:label "has tag"@en ;
+    skos:definition "Links an instrument to a SCADA tag that publishes its value. Inverse functional: a tag belongs to only one instrument, so two instruments sharing a tag would be inferred to be the same instrument."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:isTagOf a owl:ObjectProperty ;
+    rdfs:domain pmo:Tag ;
+    rdfs:range pmo:Instrument ;
+    rdfs:label "is tag of"@en ;
+    skos:definition "Inverse of has tag: links a tag to its instrument."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:ofTag a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain pmo:Observation ;
+    rdfs:range pmo:Tag ;
+    rdfs:label "of tag"@en ;
+    skos:definition "Links an observation to the tag it was read from. Functional: each observation comes from exactly one tag."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:hasUnit a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain pmo:Tag ;
+    rdfs:range qudt:Unit ;
+    rdfs:label "has unit"@en ;
+    skos:definition "Links a tag to the QUDT unit its values are recorded in, for example degrees Celsius. Functional: a tag has one unit."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+# --- Alarms ---
+
+pmo:hasAlarmLimit a owl:ObjectProperty ;
+    rdfs:domain pmo:Tag ;
+    rdfs:range pmo:AlarmLimit ;
+    rdfs:label "has alarm limit"@en ;
+    skos:definition "Links a tag to a threshold configured on it."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:hasLimitType a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain pmo:AlarmLimit ;
+    rdfs:range pmo:LimitType ;
+    rdfs:label "has limit type"@en ;
+    skos:definition "States whether an alarm limit is a high high, high, low or low low limit."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:raisedOn a owl:ObjectProperty , owl:FunctionalProperty ;
+    owl:inverseOf pmo:hasAlarm ;
+    rdfs:domain pmo:Alarm ;
+    rdfs:range pmo:Equipment ;
+    rdfs:label "raised on"@en ;
+    skos:definition "Links an alarm to the equipment it concerns. Functional: an alarm is raised on one piece of equipment."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:hasAlarm a owl:ObjectProperty ;
+    rdfs:domain pmo:Equipment ;
+    rdfs:range pmo:Alarm ;
+    rdfs:label "has alarm"@en ;
+    skos:definition "Inverse of raised on: links equipment to an alarm raised on it."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:triggeredBy a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain pmo:Alarm ;
+    rdfs:range pmo:Observation ;
+    rdfs:label "triggered by"@en ;
+    skos:definition "Links an alarm to the observation that crossed the limit."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:hasPriority a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain pmo:Alarm ;
+    rdfs:range pmo:AlarmPriority ;
+    rdfs:label "has priority"@en ;
+    skos:definition "Links an alarm to its priority. Functional: an alarm has one priority."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:associatedWithFault a owl:ObjectProperty ;
+    rdfs:domain pmo:Alarm ;
+    rdfs:range pmo:FaultScenario ;
+    rdfs:label "associated with fault"@en ;
+    skos:definition "Links an alarm to the abnormal plant condition that explains it."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+# --- Control loops ---
+
+pmo:loopSensor a owl:ObjectProperty ;
+    rdfs:domain pmo:ControlLoop ;
+    rdfs:range pmo:Sensor ;
+    rdfs:label "loop sensor"@en ;
+    skos:definition "Links a control loop to the sensor that measures the controlled property."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:loopController a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain pmo:ControlLoop ;
+    rdfs:range pmo:Controller ;
+    rdfs:label "loop controller"@en ;
+    skos:definition "Links a control loop to its controller. Functional: a loop has one controller."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:loopActuator a owl:ObjectProperty ;
+    rdfs:domain pmo:ControlLoop ;
+    rdfs:range pmo:Actuator ;
+    rdfs:label "loop actuator"@en ;
+    skos:definition "Links a control loop to the actuator that changes the process."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:controlsProperty a owl:ObjectProperty ;
+    rdfs:domain pmo:ControlLoop ;
+    rdfs:range pmo:ObservableProperty ;
+    rdfs:label "controls property"@en ;
+    skos:definition "Links a control loop to the property it holds at a setpoint."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:actsOn a owl:ObjectProperty ;
+    rdfs:domain pmo:Actuator ;
+    rdfs:range pmo:Equipment ;
+    rdfs:label "acts on"@en ;
+    skos:definition "Links an actuator to the equipment whose process it changes."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+# --- Maintenance ---
+
+pmo:performedOn a owl:ObjectProperty ;
+    rdfs:domain pmo:MaintenanceEvent ;
+    rdfs:range pmo:PhysicalAsset ;
+    rdfs:label "performed on"@en ;
+    skos:definition "Links a maintenance event to the asset that was worked on."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+
+#####################################################################
+# 5. Datatype properties
+#
+# Two SOSA datatype properties are reused directly:
+#   sosa:hasSimpleResult  the numeric value of an observation
+#   sosa:resultTime       when the observation was made
+#####################################################################
+
+pmo:hasTagName a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain pmo:Tag ;
+    rdfs:range xsd:string ;
+    rdfs:label "has tag name"@en ;
+    skos:definition "The tag path used in the SCADA system."@en ;
+    skos:example "Reactor1/Temperature" ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:sourceVariableId a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain pmo:Tag ;
+    rdfs:range xsd:string ;
+    rdfs:label "source variable identifier"@en ;
+    skos:definition "The identifier of the variable in the source dataset, for example a Tennessee Eastman Process measured variable."@en ;
+    skos:example "XMEAS(9)" ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:limitValue a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain pmo:AlarmLimit ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "limit value"@en ;
+    skos:definition "The threshold value of an alarm limit, in the unit of its tag."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:hasSetpoint a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain pmo:ControlLoop ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "has setpoint"@en ;
+    skos:definition "The target value a control loop holds its property at."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:raisedAt a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain pmo:Alarm ;
+    rdfs:range xsd:dateTime ;
+    rdfs:label "raised at"@en ;
+    skos:definition "The date and time an alarm was raised."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:isAcknowledged a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain pmo:Alarm ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "is acknowledged"@en ;
+    skos:definition "Whether an operator has acknowledged the alarm."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:performedAt a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain pmo:MaintenanceEvent ;
+    rdfs:range xsd:dateTime ;
+    rdfs:label "performed at"@en ;
+    skos:definition "The date and time a maintenance event took place."@en ;
+    rdfs:comment "Uses xsd:dateTime rather than xsd:date because xsd:date is not in the OWL 2 datatype map, so OWL 2 DL reasoners such as HermiT reject it."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+
+#####################################################################
+# 6. Classes (primitive classes: defined with SubClass Of only)
+#####################################################################
+
+# --- Plant structure ---
+
+pmo:Plant a owl:Class ;
+    rdfs:label "plant"@en ;
+    skos:altLabel "site"@en ;
+    skos:definition "An industrial site made up of process areas."@en ;
+    dcterms:source "IEC 62264 (ISA-95) Site"@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:ProcessArea a owl:Class ;
+    rdfs:label "process area"@en ;
+    skos:altLabel "area"@en ;
+    skos:definition "A functionally grouped section of a plant, such as the reaction area."@en ;
+    dcterms:source "IEC 62264 (ISA-95) Area"@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:PhysicalAsset a owl:Class ;
+    rdfs:label "physical asset"@en ;
+    skos:definition "A tangible object installed and operated within a plant."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+# --- Equipment ---
+
+pmo:Equipment a owl:Class ;
+    rdfs:subClassOf pmo:PhysicalAsset , sosa:FeatureOfInterest ;
+    rdfs:label "equipment"@en ;
+    skos:altLabel "unit operation"@en ;
+    skos:definition "A physical asset that holds, transforms or moves process material."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:ProcessVessel a owl:Class ;
+    rdfs:subClassOf pmo:Equipment ;
+    rdfs:label "process vessel"@en ;
+    skos:definition "Equipment that contains material during processing."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:Reactor a owl:Class ;
+    rdfs:subClassOf pmo:ProcessVessel ;
+    rdfs:label "reactor"@en ;
+    skos:definition "A vessel in which the main chemical reaction takes place."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:Separator a owl:Class ;
+    rdfs:subClassOf pmo:ProcessVessel ;
+    rdfs:label "separator"@en ;
+    skos:altLabel "vapour liquid separator"@en ;
+    skos:definition "A vessel that splits a vapour and liquid mixture."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:Stripper a owl:Class ;
+    rdfs:subClassOf pmo:ProcessVessel ;
+    rdfs:label "stripper"@en ;
+    skos:altLabel "product stripper"@en ;
+    skos:definition "A column that removes light components from the product stream."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:HeatExchanger a owl:Class ;
+    rdfs:subClassOf pmo:Equipment ;
+    rdfs:label "heat exchanger"@en ;
+    skos:definition "Equipment that transfers heat between two fluids."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:Condenser a owl:Class ;
+    rdfs:subClassOf pmo:HeatExchanger ;
+    rdfs:label "condenser"@en ;
+    skos:definition "A heat exchanger that turns vapour into liquid."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:RotatingEquipment a owl:Class ;
+    rdfs:subClassOf pmo:Equipment ;
+    rdfs:label "rotating equipment"@en ;
+    skos:definition "Equipment with a driven rotating element."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:Compressor a owl:Class ;
+    rdfs:subClassOf pmo:RotatingEquipment ;
+    rdfs:label "compressor"@en ;
+    skos:altLabel "recycle compressor"@en ;
+    skos:definition "Rotating equipment that raises gas pressure."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+# --- Instruments ---
+
+pmo:Instrument a owl:Class ;
+    rdfs:subClassOf pmo:PhysicalAsset ;
+    rdfs:label "instrument"@en ;
+    skos:definition "A device that measures, controls or acts on a process variable."@en ;
+    dcterms:source "ANSI/ISA-5.1"@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:Sensor a owl:Class ;
+    rdfs:subClassOf pmo:Instrument , sosa:Sensor ;
+    rdfs:label "sensor"@en ;
+    skos:altLabel "transmitter"@en , "gauge"@en , "measurement point"@en ;
+    skos:definition "An instrument that observes a property and publishes its value."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:Actuator a owl:Class ;
+    rdfs:subClassOf pmo:Instrument , sosa:Actuator ;
+    rdfs:label "actuator"@en ;
+    skos:altLabel "final control element"@en ;
+    skos:definition "An instrument that changes the process, such as a control valve."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:ControlValve a owl:Class ;
+    rdfs:subClassOf pmo:Actuator ;
+    rdfs:label "control valve"@en ;
+    skos:definition "An actuator that adjusts flow by changing its opening."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:Controller a owl:Class ;
+    rdfs:subClassOf pmo:Instrument ;
+    rdfs:label "controller"@en ;
+    skos:altLabel "indicating controller"@en ;
+    skos:definition "An instrument that compares a measurement to a setpoint and drives an actuator."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+# --- Observable properties ---
+
+pmo:ObservableProperty a owl:Class ;
+    rdfs:subClassOf sosa:ObservableProperty ;
+    rdfs:label "observable property"@en ;
+    skos:definition "A measurable quality of equipment or process material, such as the temperature of Reactor 1."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:Temperature a owl:Class ;
+    rdfs:subClassOf pmo:ObservableProperty ;
+    rdfs:label "temperature"@en ;
+    skos:definition "How hot or cold equipment or material is."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:Pressure a owl:Class ;
+    rdfs:subClassOf pmo:ObservableProperty ;
+    rdfs:label "pressure"@en ;
+    skos:definition "Force per unit area exerted by process material."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:Flow a owl:Class ;
+    rdfs:subClassOf pmo:ObservableProperty ;
+    rdfs:label "flow"@en ;
+    skos:definition "The rate at which material moves through a line."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:Level a owl:Class ;
+    rdfs:subClassOf pmo:ObservableProperty ;
+    rdfs:label "level"@en ;
+    skos:definition "How full a vessel is."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:Composition a owl:Class ;
+    rdfs:subClassOf pmo:ObservableProperty ;
+    rdfs:label "composition"@en ;
+    skos:definition "The proportion of a component within a stream."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+# --- Tags, observations and alarms ---
+
+pmo:Tag a owl:Class ;
+    owl:hasKey ( pmo:hasTagName ) ;
+    rdfs:label "tag"@en ;
+    skos:altLabel "point"@en , "data point"@en ;
+    skos:definition "A named data point in a SCADA or control system that publishes one instrument value."@en ;
+    rdfs:comment "The key on tag name means two tags with the same name are treated as the same tag."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:Observation a owl:Class ;
+    rdfs:subClassOf sosa:Observation ;
+    rdfs:label "observation"@en ;
+    skos:altLabel "reading"@en ;
+    skos:definition "One reading of a tag: its value, its time and the sensor that made it."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:AlarmLimit a owl:Class ;
+    rdfs:label "alarm limit"@en ;
+    skos:definition "A configured threshold on a tag that raises an alarm when crossed."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:Alarm a owl:Class ;
+    rdfs:label "alarm"@en ;
+    skos:definition "An event raised on equipment when an observation crosses an alarm limit."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+# --- Control loops ---
+
+pmo:ControlLoop a owl:Class ;
+    rdfs:label "control loop"@en ;
+    skos:definition "A sensor, controller and actuator working together to hold a property at a setpoint."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+# --- Maintenance, faults and manufacturers ---
+
+pmo:MaintenanceEvent a owl:Class ;
+    rdfs:label "maintenance event"@en ;
+    skos:definition "Work carried out on a physical asset."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:Inspection a owl:Class ;
+    rdfs:subClassOf pmo:MaintenanceEvent ;
+    rdfs:label "inspection"@en ;
+    skos:definition "A maintenance event that checks condition without changing the asset."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:Calibration a owl:Class ;
+    rdfs:subClassOf pmo:MaintenanceEvent ;
+    rdfs:label "calibration"@en ;
+    skos:definition "A maintenance event that adjusts an instrument so its readings are accurate."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:Repair a owl:Class ;
+    rdfs:subClassOf pmo:MaintenanceEvent ;
+    rdfs:label "repair"@en ;
+    skos:definition "A maintenance event that restores a faulty asset to working order."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:FaultScenario a owl:Class ;
+    rdfs:label "fault scenario"@en ;
+    skos:definition "A defined abnormal plant condition, such as a Tennessee Eastman Process disturbance."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:Manufacturer a owl:Class ;
+    rdfs:label "manufacturer"@en ;
+    skos:definition "An organisation that makes instruments or equipment."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+
+#####################################################################
+# 7. Defined classes (Equivalent To: necessary and sufficient
+#    conditions, so the reasoner can place individuals in them)
+#####################################################################
+
+# --- Sensor types: existential (some) restrictions ---
+
+pmo:TemperatureSensor a owl:Class ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf ( pmo:Sensor
+                             [ a owl:Restriction ; owl:onProperty pmo:observes ; owl:someValuesFrom pmo:Temperature ] )
+    ] ;
+    rdfs:label "temperature sensor"@en ;
+    skos:definition "A sensor that observes some temperature. ISA-5.1 first letter T."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:PressureSensor a owl:Class ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf ( pmo:Sensor
+                             [ a owl:Restriction ; owl:onProperty pmo:observes ; owl:someValuesFrom pmo:Pressure ] )
+    ] ;
+    rdfs:label "pressure sensor"@en ;
+    skos:definition "A sensor that observes some pressure. ISA-5.1 first letter P."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:FlowSensor a owl:Class ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf ( pmo:Sensor
+                             [ a owl:Restriction ; owl:onProperty pmo:observes ; owl:someValuesFrom pmo:Flow ] )
+    ] ;
+    rdfs:label "flow sensor"@en ;
+    skos:definition "A sensor that observes some flow. ISA-5.1 first letter F."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:LevelSensor a owl:Class ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf ( pmo:Sensor
+                             [ a owl:Restriction ; owl:onProperty pmo:observes ; owl:someValuesFrom pmo:Level ] )
+    ] ;
+    rdfs:label "level sensor"@en ;
+    skos:definition "A sensor that observes some level. ISA-5.1 first letter L."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:Analyser a owl:Class ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf ( pmo:Sensor
+                             [ a owl:Restriction ; owl:onProperty pmo:observes ; owl:someValuesFrom pmo:Composition ] )
+    ] ;
+    rdfs:label "analyser"@en ;
+    skos:altLabel "analyzer"@en ;
+    skos:definition "A sensor that observes some composition. ISA-5.1 first letter A."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+# --- Equipment states: existential restrictions ---
+
+pmo:MonitoredEquipment a owl:Class ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf ( pmo:Equipment
+                             [ a owl:Restriction ; owl:onProperty pmo:hasInstrument ; owl:someValuesFrom pmo:Sensor ] )
+    ] ;
+    rdfs:label "monitored equipment"@en ;
+    skos:definition "Equipment with at least one attached sensor."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:CriticalAsset a owl:Class ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf ( pmo:Equipment
+                             [ a owl:Restriction ; owl:onProperty pmo:hasAlarm ; owl:someValuesFrom pmo:HighPriorityAlarm ] )
+    ] ;
+    rdfs:label "critical asset"@en ;
+    skos:definition "Equipment that has raised at least one high priority alarm."@en ;
+    rdfs:comment "Answers competency question 7. No individual is ever asserted as a critical asset; membership comes only from reasoning."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+# --- Alarm priority: hasValue restriction ---
+
+pmo:HighPriorityAlarm a owl:Class ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf ( pmo:Alarm
+                             [ a owl:Restriction ; owl:onProperty pmo:hasPriority ; owl:hasValue pmo:HighPriority ] )
+    ] ;
+    rdfs:label "high priority alarm"@en ;
+    skos:definition "An alarm whose priority is high."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+# --- Control loops: cardinality and universal (only) restrictions ---
+
+pmo:CompleteControlLoop a owl:Class ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf ( pmo:ControlLoop
+                             [ a owl:Restriction ; owl:onProperty pmo:loopController ;
+                               owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass pmo:Controller ]
+                             [ a owl:Restriction ; owl:onProperty pmo:loopSensor ;
+                               owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass pmo:Sensor ]
+                             [ a owl:Restriction ; owl:onProperty pmo:loopActuator ;
+                               owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass pmo:Actuator ] )
+    ] ;
+    rdfs:label "complete control loop"@en ;
+    skos:definition "A control loop with exactly one controller and at least one sensor and one actuator."@en ;
+    rdfs:comment "Exactly one controller can be proven because loop controller is a functional property."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:TemperatureLoop a owl:Class ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf ( pmo:ControlLoop
+                             [ a owl:Restriction ; owl:onProperty pmo:controlsProperty ; owl:someValuesFrom pmo:Temperature ] )
+    ] ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty pmo:loopSensor ; owl:allValuesFrom pmo:TemperatureSensor ] ;
+    rdfs:label "temperature loop"@en ;
+    skos:definition "A control loop that controls some temperature. Every sensor in such a loop must be a temperature sensor."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+# --- Readings: datatype restriction on a number ---
+
+pmo:HighTemperatureReading a owl:Class ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf ( pmo:Observation
+                             [ a owl:Restriction ; owl:onProperty sosa:observedProperty ; owl:someValuesFrom pmo:Temperature ]
+                             [ a owl:Restriction ; owl:onProperty sosa:hasSimpleResult ;
+                               owl:someValuesFrom [ a rdfs:Datatype ;
+                                                    owl:onDatatype xsd:decimal ;
+                                                    owl:withRestrictions ( [ xsd:minExclusive "130.0"^^xsd:decimal ] ) ] ] )
+    ] ;
+    rdfs:label "high temperature reading"@en ;
+    skos:definition "A temperature observation with a value above 130 degrees Celsius, the high alarm threshold used for the reference reactor."@en ;
+    rdfs:comment "Demonstrates a datatype restriction. The fixed threshold suits the reference plant; per-tag limits are compared in SPARQL (competency question 12)."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+
+#####################################################################
+# 8. Fixed value lists (enumerations with oneOf)
+#####################################################################
+
+pmo:AlarmPriority a owl:Class ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( pmo:HighPriority pmo:MediumPriority pmo:LowPriority ) ] ;
+    rdfs:label "alarm priority"@en ;
+    skos:definition "The urgency of an alarm. Closed list: high, medium or low."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:HighPriority a owl:NamedIndividual , pmo:AlarmPriority ;
+    rdfs:label "high priority"@en ;
+    skos:definition "Needs immediate operator action."@en .
+
+pmo:MediumPriority a owl:NamedIndividual , pmo:AlarmPriority ;
+    rdfs:label "medium priority"@en ;
+    skos:definition "Needs operator action soon."@en .
+
+pmo:LowPriority a owl:NamedIndividual , pmo:AlarmPriority ;
+    rdfs:label "low priority"@en ;
+    skos:definition "For awareness; no urgent action needed."@en .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( pmo:HighPriority pmo:MediumPriority pmo:LowPriority ) .
+
+pmo:LimitType a owl:Class ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( pmo:HighHighLimit pmo:HighLimit pmo:LowLimit pmo:LowLowLimit ) ] ;
+    rdfs:label "limit type"@en ;
+    skos:definition "The kind of alarm threshold. Closed list: high high, high, low or low low."@en ;
+    rdfs:isDefinedBy <https://kpsprojects.github.io/cmm304-pmo/pmo> .
+
+pmo:HighHighLimit a owl:NamedIndividual , pmo:LimitType ;
+    rdfs:label "high high limit"@en ;
+    skos:definition "The upper emergency threshold, above the high limit."@en .
+
+pmo:HighLimit a owl:NamedIndividual , pmo:LimitType ;
+    rdfs:label "high limit"@en ;
+    skos:definition "The upper warning threshold."@en .
+
+pmo:LowLimit a owl:NamedIndividual , pmo:LimitType ;
+    rdfs:label "low limit"@en ;
+    skos:definition "The lower warning threshold."@en .
+
+pmo:LowLowLimit a owl:NamedIndividual , pmo:LimitType ;
+    rdfs:label "low low limit"@en ;
+    skos:definition "The lower emergency threshold, below the low limit."@en .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( pmo:HighHighLimit pmo:HighLimit pmo:LowLimit pmo:LowLowLimit ) .
+
+
+#####################################################################
+# 9. Disjointness rules (no individual can belong to two of these)
+#####################################################################
+
+# Top-level kinds of thing never overlap.
+[] a owl:AllDisjointClasses ;
+    owl:members ( pmo:Plant pmo:ProcessArea pmo:PhysicalAsset pmo:ObservableProperty
+                  pmo:Tag pmo:Observation pmo:AlarmLimit pmo:Alarm pmo:ControlLoop
+                  pmo:MaintenanceEvent pmo:FaultScenario pmo:Manufacturer
+                  pmo:AlarmPriority pmo:LimitType ) .
+
+# Equipment and instruments are different kinds of asset.
+pmo:Equipment owl:disjointWith pmo:Instrument .
+
+# Equipment families.
+[] a owl:AllDisjointClasses ;
+    owl:members ( pmo:ProcessVessel pmo:HeatExchanger pmo:RotatingEquipment ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( pmo:Reactor pmo:Separator pmo:Stripper ) .
+
+# An instrument is a sensor, an actuator or a controller, never two at once.
+[] a owl:AllDisjointClasses ;
+    owl:members ( pmo:Sensor pmo:Actuator pmo:Controller ) .
+
+# Kinds of observable property.
+[] a owl:AllDisjointClasses ;
+    owl:members ( pmo:Temperature pmo:Pressure pmo:Flow pmo:Level pmo:Composition ) .
+
+# Kinds of maintenance.
+[] a owl:AllDisjointClasses ;
+    owl:members ( pmo:Inspection pmo:Calibration pmo:Repair ) .
