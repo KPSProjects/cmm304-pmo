@@ -46,7 +46,7 @@ PMO = "https://kpsprojects.github.io/cmm304-pmo/pmo#"
 SOSA = "http://www.w3.org/ns/sosa/"
 
 DEFINED_CLASSES = [
-    "CriticalAsset", "MonitoredEquipment", "CompleteControlLoop", "TemperatureLoop",
+    "EquipmentWithHighPriorityAlarm", "MonitoredEquipment", "CompleteControlLoop", "TemperatureLoop",
     "HighPriorityAlarm", "HighTemperatureReading", "TemperatureSensor",
     "PressureSensor", "FlowSensor", "LevelSensor", "Analyser",
 ]
@@ -85,7 +85,9 @@ def main():
     g = merged_graph(args.data)
     with tempfile.NamedTemporaryFile(suffix=".nt", delete=False) as tmp:
         g.serialize(destination=tmp.name, format="nt")
-    onto = get_ontology(Path(tmp.name).as_uri()).load()
+    # Pass an open file: Owlready2 turns file:///C:/... into an invalid path on Windows.
+    with open(tmp.name, "rb") as source:
+        onto = get_ontology(Path(tmp.name).as_uri()).load(fileobj=source)
 
     start = time.time()
     try:

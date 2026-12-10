@@ -1,7 +1,7 @@
-Consistent. HermiT finished in 12.9 seconds.
+Consistent. HermiT finished in 16.0 seconds.
 Unsatisfiable classes: none
 
-CriticalAsset (1): Reactor 1
+EquipmentWithHighPriorityAlarm (1): Reactor 1
 MonitoredEquipment (5): Condenser 1, Product stripper 1, Reactor 1, Recycle compressor 1, Separator 1
 CompleteControlLoop (6): Product stripper 1 level loop, Product stripper 1 temperature loop, Reactor 1 pressure loop, Reactor 1 temperature loop, Separator 1 level loop, Separator 1 temperature loop
 TemperatureLoop (3): Product stripper 1 temperature loop, Reactor 1 temperature loop, Separator 1 temperature loop

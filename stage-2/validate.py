@@ -59,7 +59,7 @@ def main():
 
     results = list(report.subjects(RDF.type, SH.ValidationResult))
     severities = Counter(short(report.value(r, SH.resultSeverity), report) for r in results)
-    print(f"Data: {args.data}")
+    print(f"Data: {Path(args.data).name}")
     print(f"Conforms (no violations): {conforms}")
     print(f"Results: {len(results)} " + ", ".join(f"{k}: {v}" for k, v in sorted(severities.items())))
     for r in sorted(results, key=lambda r: str(report.value(r, SH.resultSeverity))):

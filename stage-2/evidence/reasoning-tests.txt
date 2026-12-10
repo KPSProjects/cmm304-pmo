@@ -1,0 +1,8 @@
+| Reasoning test | Result | Evidence |
+|---|---|---|
+| Sensor and not Instrument is unsatisfiable (CQ13) | PASS | unsatisfiable classes: ['Nothing', 'SensorNotInstrument'] |
+| Individual that is both Sensor and Actuator is inconsistent (CQ8) | PASS | inconsistent |
+| Loop with controller, sensor and actuator is a CompleteControlLoop | PASS | types: ['CompleteControlLoop', 'ControlLoop'] |
+| Loop with no recorded actuator is not classified complete (open world) | PASS | types: ['ControlLoop'] |
+| Two unnamed-distinct controllers on one loop are merged, not rejected | PASS | consistent=True; tags inferred for CA: ['TagB'] |
+| Two controllers declared different on one loop are inconsistent | PASS | inconsistent |

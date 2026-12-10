@@ -53,7 +53,9 @@ def infer(asserted):
     world = World()
     with tempfile.NamedTemporaryFile(suffix=".nt", delete=False) as tmp:
         asserted.serialize(destination=tmp.name, format="nt")
-    onto = world.get_ontology(Path(tmp.name).as_uri()).load()
+    # Pass an open file: Owlready2 turns file:///C:/... into an invalid path on Windows.
+    with open(tmp.name, "rb") as source:
+        onto = world.get_ontology(Path(tmp.name).as_uri()).load(fileobj=source)
     with onto:
         sync_reasoner(world, infer_property_values=True, debug=0)
 

@@ -2237,7 +2237,7 @@ tep:Siemens a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Organizatio
 tep:Yokogawa a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Organization>,
         schema:Organization .
 
-pmo:CriticalAsset rdfs:subClassOf <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+pmo:EquipmentWithHighPriorityAlarm rdfs:subClassOf <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
         sosa:FeatureOfInterest,
         pmo:Equipment,
         pmo:PhysicalAsset .
@@ -2730,8 +2730,8 @@ tep:Separator1 a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Physical
 
 tep:Reactor1 a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
         sosa:FeatureOfInterest,
-        pmo:CriticalAsset,
         pmo:Equipment,
+        pmo:EquipmentWithHighPriorityAlarm,
         pmo:MonitoredEquipment,
         pmo:PhysicalAsset,
         pmo:ProcessVessel ;
