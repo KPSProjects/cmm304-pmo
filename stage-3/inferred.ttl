@@ -1,0 +1,2758 @@
+@prefix pmo: <https://kpsprojects.github.io/cmm304-pmo/pmo#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix tep: <https://kpsprojects.github.io/cmm304-pmo/tep#> .
+
+pmo:Calibration rdfs:subClassOf <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Event>,
+        prov:Activity .
+
+pmo:Composition rdfs:subClassOf sosa:ObservableProperty .
+
+pmo:Compressor rdfs:subClassOf <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        sosa:FeatureOfInterest,
+        pmo:Equipment,
+        pmo:PhysicalAsset .
+
+pmo:Condenser rdfs:subClassOf <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        sosa:FeatureOfInterest,
+        pmo:Equipment,
+        pmo:PhysicalAsset .
+
+pmo:ControlValve rdfs:subClassOf <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        sosa:Actuator,
+        pmo:Instrument,
+        pmo:PhysicalAsset .
+
+pmo:Controller rdfs:subClassOf <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        pmo:PhysicalAsset .
+
+pmo:Flow rdfs:subClassOf sosa:ObservableProperty .
+
+pmo:Inspection rdfs:subClassOf <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Event>,
+        prov:Activity .
+
+pmo:Level rdfs:subClassOf sosa:ObservableProperty .
+
+pmo:Pressure rdfs:subClassOf sosa:ObservableProperty .
+
+pmo:Reactor rdfs:subClassOf <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        sosa:FeatureOfInterest,
+        pmo:Equipment,
+        pmo:PhysicalAsset .
+
+pmo:Repair rdfs:subClassOf <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Event>,
+        prov:Activity .
+
+pmo:Separator rdfs:subClassOf <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        sosa:FeatureOfInterest,
+        pmo:Equipment,
+        pmo:PhysicalAsset .
+
+pmo:Stripper rdfs:subClassOf <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        sosa:FeatureOfInterest,
+        pmo:Equipment,
+        pmo:PhysicalAsset .
+
+pmo:Temperature rdfs:subClassOf sosa:ObservableProperty .
+
+pmo:actsOn a rdf:Property .
+
+pmo:associatedWithFault a rdf:Property .
+
+pmo:controlsProperty a rdf:Property .
+
+pmo:hasAlarm a rdf:Property .
+
+pmo:hasAlarmLimit a rdf:Property .
+
+pmo:hasInstrument a rdf:Property .
+
+pmo:hasLimitType a rdf:Property .
+
+pmo:hasPart a rdf:Property .
+
+pmo:hasPriority a rdf:Property .
+
+pmo:hasSetpoint a rdf:Property .
+
+pmo:hasTag a rdf:Property .
+
+pmo:hasTagName a rdf:Property .
+
+pmo:hasUnit a rdf:Property .
+
+pmo:isAcknowledged a rdf:Property .
+
+pmo:isAttachedTo a rdf:Property .
+
+pmo:isConnectedTo a rdf:Property .
+
+pmo:isPartOf a rdf:Property .
+
+pmo:isTagOf a rdf:Property .
+
+pmo:limitValue a rdf:Property .
+
+pmo:loopActuator a rdf:Property .
+
+pmo:loopController a rdf:Property .
+
+pmo:loopSensor a rdf:Property .
+
+pmo:manufacturedBy a rdf:Property .
+
+pmo:monitorsProperty a rdf:Property .
+
+pmo:observes a rdf:Property .
+
+pmo:ofTag a rdf:Property .
+
+pmo:performedAt a rdf:Property .
+
+pmo:performedOn a rdf:Property .
+
+pmo:raisedAt a rdf:Property .
+
+pmo:raisedOn a rdf:Property .
+
+pmo:sourceVariableId a rdf:Property .
+
+pmo:triggeredBy a rdf:Property .
+
+tep:Condenser1CoolingWaterOutletTemperatureTag pmo:isTagOf tep:Condenser1CoolingWaterOutletTemperatureSensor .
+
+tep:Condenser1CoolingWaterValveTag pmo:isTagOf tep:Condenser1CoolingWaterValve .
+
+tep:Emerson a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Organization>,
+        schema:Organization .
+
+tep:Honeywell a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Organization>,
+        schema:Organization .
+
+tep:ProductStripper1LevelController a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        pmo:Instrument,
+        pmo:PhysicalAsset ;
+    pmo:manufacturedBy <http://dbpedia.org/resource/Honeywell> .
+
+tep:ProductStripper1LevelLoop a pmo:CompleteControlLoop .
+
+tep:ProductStripper1LevelTag pmo:isTagOf tep:ProductStripper1LevelSensor .
+
+tep:ProductStripper1PressureTag pmo:isTagOf tep:ProductStripper1PressureSensor .
+
+tep:ProductStripper1ProductComponentDTag pmo:isTagOf tep:ProductStripper1ProductAnalyser .
+
+tep:ProductStripper1ProductValveTag pmo:isTagOf tep:ProductStripper1ProductValve .
+
+tep:ProductStripper1SteamFlowTag pmo:isTagOf tep:ProductStripper1SteamFlowSensor .
+
+tep:ProductStripper1SteamValveTag pmo:isTagOf tep:ProductStripper1SteamValve .
+
+tep:ProductStripper1TemperatureController a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        pmo:Instrument,
+        pmo:PhysicalAsset ;
+    pmo:manufacturedBy <http://dbpedia.org/resource/Honeywell> .
+
+tep:ProductStripper1TemperatureLoop a pmo:CompleteControlLoop,
+        pmo:TemperatureLoop .
+
+tep:ProductStripper1TemperatureTag pmo:isTagOf tep:ProductStripper1TemperatureSensor .
+
+tep:ProductStripper1UnderflowTag pmo:isTagOf tep:ProductStripper1UnderflowSensor .
+
+tep:Reactor1AFeedFlowTag pmo:isTagOf tep:Reactor1AFeedFlowSensor .
+
+tep:Reactor1CoolingWaterOutletTemperatureTag pmo:isTagOf tep:Reactor1CoolingWaterOutletTemperatureSensor .
+
+tep:Reactor1CoolingWaterValveInspection a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Event>,
+        prov:Activity,
+        pmo:MaintenanceEvent .
+
+tep:Reactor1CoolingWaterValveTag pmo:isTagOf tep:Reactor1CoolingWaterValve .
+
+tep:Reactor1DFeedFlowTag pmo:isTagOf tep:Reactor1DFeedFlowSensor .
+
+tep:Reactor1EFeedFlowTag pmo:isTagOf tep:Reactor1EFeedFlowSensor .
+
+tep:Reactor1FeedComponentATag pmo:isTagOf tep:Reactor1FeedAnalyser .
+
+tep:Reactor1FeedRateTag pmo:isTagOf tep:Reactor1FeedRateSensor .
+
+tep:Reactor1LevelTag pmo:isTagOf tep:Reactor1LevelSensor .
+
+tep:Reactor1PressureController a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        pmo:Instrument,
+        pmo:PhysicalAsset ;
+    pmo:manufacturedBy <http://dbpedia.org/resource/Honeywell> .
+
+tep:Reactor1PressureLoop a pmo:CompleteControlLoop .
+
+tep:Reactor1PressureTag pmo:isTagOf tep:Reactor1PressureSensor .
+
+tep:Reactor1TemperatureController a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        pmo:Instrument,
+        pmo:PhysicalAsset ;
+    pmo:manufacturedBy <http://dbpedia.org/resource/Honeywell> .
+
+tep:Reactor1TemperatureLoop a pmo:CompleteControlLoop,
+        pmo:TemperatureLoop .
+
+tep:Reactor1TemperatureSensorCalibration a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Event>,
+        prov:Activity,
+        pmo:MaintenanceEvent .
+
+tep:Reactor1TemperatureTag pmo:isTagOf tep:Reactor1TemperatureSensor .
+
+tep:ReadingCondenser1CoolingWaterOutletTemperature20261120T0800 a sosa:Observation .
+
+tep:ReadingCondenser1CoolingWaterOutletTemperature20261120T0803 a sosa:Observation .
+
+tep:ReadingCondenser1CoolingWaterOutletTemperature20261120T0806 a sosa:Observation .
+
+tep:ReadingCondenser1CoolingWaterOutletTemperature20261120T0809 a sosa:Observation .
+
+tep:ReadingCondenser1CoolingWaterOutletTemperature20261120T0812 a sosa:Observation .
+
+tep:ReadingCondenser1CoolingWaterOutletTemperature20261120T0815 a sosa:Observation .
+
+tep:ReadingCondenser1CoolingWaterOutletTemperature20261120T0818 a sosa:Observation .
+
+tep:ReadingCondenser1CoolingWaterOutletTemperature20261120T0821 a sosa:Observation .
+
+tep:ReadingCondenser1CoolingWaterOutletTemperature20261120T0824 a sosa:Observation .
+
+tep:ReadingCondenser1CoolingWaterOutletTemperature20261120T0827 a sosa:Observation .
+
+tep:ReadingCondenser1CoolingWaterOutletTemperature20261120T0830 a sosa:Observation .
+
+tep:ReadingCondenser1CoolingWaterOutletTemperature20261120T0833 a sosa:Observation .
+
+tep:ReadingCondenser1CoolingWaterOutletTemperature20261120T0836 a sosa:Observation .
+
+tep:ReadingCondenser1CoolingWaterOutletTemperature20261120T0839 a sosa:Observation .
+
+tep:ReadingCondenser1CoolingWaterOutletTemperature20261120T0842 a sosa:Observation .
+
+tep:ReadingCondenser1CoolingWaterOutletTemperature20261120T0845 a sosa:Observation .
+
+tep:ReadingCondenser1CoolingWaterOutletTemperature20261120T0848 a sosa:Observation .
+
+tep:ReadingCondenser1CoolingWaterOutletTemperature20261120T0851 a sosa:Observation .
+
+tep:ReadingCondenser1CoolingWaterOutletTemperature20261120T0854 a sosa:Observation .
+
+tep:ReadingCondenser1CoolingWaterOutletTemperature20261120T0857 a sosa:Observation .
+
+tep:ReadingCondenser1CoolingWaterOutletTemperature20261120T0900 a sosa:Observation .
+
+tep:ReadingCondenser1CoolingWaterOutletTemperature20261120T0903 a sosa:Observation .
+
+tep:ReadingCondenser1CoolingWaterOutletTemperature20261120T0906 a sosa:Observation .
+
+tep:ReadingCondenser1CoolingWaterOutletTemperature20261120T0909 a sosa:Observation .
+
+tep:ReadingCondenser1CoolingWaterOutletTemperature20261120T0912 a sosa:Observation .
+
+tep:ReadingCondenser1CoolingWaterOutletTemperature20261120T0915 a sosa:Observation .
+
+tep:ReadingCondenser1CoolingWaterOutletTemperature20261120T0918 a sosa:Observation .
+
+tep:ReadingCondenser1CoolingWaterOutletTemperature20261120T0921 a sosa:Observation .
+
+tep:ReadingCondenser1CoolingWaterOutletTemperature20261120T0924 a sosa:Observation .
+
+tep:ReadingCondenser1CoolingWaterOutletTemperature20261120T0927 a sosa:Observation .
+
+tep:ReadingCondenser1CoolingWaterOutletTemperature20261120T0930 a sosa:Observation .
+
+tep:ReadingCondenser1CoolingWaterOutletTemperature20261120T0933 a sosa:Observation .
+
+tep:ReadingCondenser1CoolingWaterOutletTemperature20261120T0936 a sosa:Observation .
+
+tep:ReadingCondenser1CoolingWaterOutletTemperature20261120T0939 a sosa:Observation .
+
+tep:ReadingCondenser1CoolingWaterOutletTemperature20261120T0942 a sosa:Observation .
+
+tep:ReadingCondenser1CoolingWaterOutletTemperature20261120T0945 a sosa:Observation .
+
+tep:ReadingCondenser1CoolingWaterOutletTemperature20261120T0948 a sosa:Observation .
+
+tep:ReadingCondenser1CoolingWaterOutletTemperature20261120T0951 a sosa:Observation .
+
+tep:ReadingCondenser1CoolingWaterOutletTemperature20261120T0954 a sosa:Observation .
+
+tep:ReadingCondenser1CoolingWaterOutletTemperature20261120T0957 a sosa:Observation .
+
+tep:ReadingCondenser1CoolingWaterOutletTemperature20261120T1000 a sosa:Observation .
+
+tep:ReadingProductStripper1Level20261120T0800 a sosa:Observation .
+
+tep:ReadingProductStripper1Level20261120T0803 a sosa:Observation .
+
+tep:ReadingProductStripper1Level20261120T0806 a sosa:Observation .
+
+tep:ReadingProductStripper1Level20261120T0809 a sosa:Observation .
+
+tep:ReadingProductStripper1Level20261120T0812 a sosa:Observation .
+
+tep:ReadingProductStripper1Level20261120T0815 a sosa:Observation .
+
+tep:ReadingProductStripper1Level20261120T0818 a sosa:Observation .
+
+tep:ReadingProductStripper1Level20261120T0821 a sosa:Observation .
+
+tep:ReadingProductStripper1Level20261120T0824 a sosa:Observation .
+
+tep:ReadingProductStripper1Level20261120T0827 a sosa:Observation .
+
+tep:ReadingProductStripper1Level20261120T0830 a sosa:Observation .
+
+tep:ReadingProductStripper1Level20261120T0833 a sosa:Observation .
+
+tep:ReadingProductStripper1Level20261120T0836 a sosa:Observation .
+
+tep:ReadingProductStripper1Level20261120T0839 a sosa:Observation .
+
+tep:ReadingProductStripper1Level20261120T0842 a sosa:Observation .
+
+tep:ReadingProductStripper1Level20261120T0845 a sosa:Observation .
+
+tep:ReadingProductStripper1Level20261120T0848 a sosa:Observation .
+
+tep:ReadingProductStripper1Level20261120T0851 a sosa:Observation .
+
+tep:ReadingProductStripper1Level20261120T0854 a sosa:Observation .
+
+tep:ReadingProductStripper1Level20261120T0857 a sosa:Observation .
+
+tep:ReadingProductStripper1Level20261120T0900 a sosa:Observation .
+
+tep:ReadingProductStripper1Level20261120T0903 a sosa:Observation .
+
+tep:ReadingProductStripper1Level20261120T0906 a sosa:Observation .
+
+tep:ReadingProductStripper1Level20261120T0909 a sosa:Observation .
+
+tep:ReadingProductStripper1Level20261120T0912 a sosa:Observation .
+
+tep:ReadingProductStripper1Level20261120T0915 a sosa:Observation .
+
+tep:ReadingProductStripper1Level20261120T0918 a sosa:Observation .
+
+tep:ReadingProductStripper1Level20261120T0921 a sosa:Observation .
+
+tep:ReadingProductStripper1Level20261120T0924 a sosa:Observation .
+
+tep:ReadingProductStripper1Level20261120T0927 a sosa:Observation .
+
+tep:ReadingProductStripper1Level20261120T0930 a sosa:Observation .
+
+tep:ReadingProductStripper1Level20261120T0933 a sosa:Observation .
+
+tep:ReadingProductStripper1Level20261120T0936 a sosa:Observation .
+
+tep:ReadingProductStripper1Level20261120T0939 a sosa:Observation .
+
+tep:ReadingProductStripper1Level20261120T0942 a sosa:Observation .
+
+tep:ReadingProductStripper1Level20261120T0945 a sosa:Observation .
+
+tep:ReadingProductStripper1Level20261120T0948 a sosa:Observation .
+
+tep:ReadingProductStripper1Level20261120T0951 a sosa:Observation .
+
+tep:ReadingProductStripper1Level20261120T0954 a sosa:Observation .
+
+tep:ReadingProductStripper1Level20261120T0957 a sosa:Observation .
+
+tep:ReadingProductStripper1Level20261120T1000 a sosa:Observation .
+
+tep:ReadingProductStripper1Pressure20261120T0800 a sosa:Observation .
+
+tep:ReadingProductStripper1Pressure20261120T0803 a sosa:Observation .
+
+tep:ReadingProductStripper1Pressure20261120T0806 a sosa:Observation .
+
+tep:ReadingProductStripper1Pressure20261120T0809 a sosa:Observation .
+
+tep:ReadingProductStripper1Pressure20261120T0812 a sosa:Observation .
+
+tep:ReadingProductStripper1Pressure20261120T0815 a sosa:Observation .
+
+tep:ReadingProductStripper1Pressure20261120T0818 a sosa:Observation .
+
+tep:ReadingProductStripper1Pressure20261120T0821 a sosa:Observation .
+
+tep:ReadingProductStripper1Pressure20261120T0824 a sosa:Observation .
+
+tep:ReadingProductStripper1Pressure20261120T0827 a sosa:Observation .
+
+tep:ReadingProductStripper1Pressure20261120T0830 a sosa:Observation .
+
+tep:ReadingProductStripper1Pressure20261120T0833 a sosa:Observation .
+
+tep:ReadingProductStripper1Pressure20261120T0836 a sosa:Observation .
+
+tep:ReadingProductStripper1Pressure20261120T0839 a sosa:Observation .
+
+tep:ReadingProductStripper1Pressure20261120T0842 a sosa:Observation .
+
+tep:ReadingProductStripper1Pressure20261120T0845 a sosa:Observation .
+
+tep:ReadingProductStripper1Pressure20261120T0848 a sosa:Observation .
+
+tep:ReadingProductStripper1Pressure20261120T0851 a sosa:Observation .
+
+tep:ReadingProductStripper1Pressure20261120T0854 a sosa:Observation .
+
+tep:ReadingProductStripper1Pressure20261120T0857 a sosa:Observation .
+
+tep:ReadingProductStripper1Pressure20261120T0900 a sosa:Observation .
+
+tep:ReadingProductStripper1Pressure20261120T0903 a sosa:Observation .
+
+tep:ReadingProductStripper1Pressure20261120T0906 a sosa:Observation .
+
+tep:ReadingProductStripper1Pressure20261120T0909 a sosa:Observation .
+
+tep:ReadingProductStripper1Pressure20261120T0912 a sosa:Observation .
+
+tep:ReadingProductStripper1Pressure20261120T0915 a sosa:Observation .
+
+tep:ReadingProductStripper1Pressure20261120T0918 a sosa:Observation .
+
+tep:ReadingProductStripper1Pressure20261120T0921 a sosa:Observation .
+
+tep:ReadingProductStripper1Pressure20261120T0924 a sosa:Observation .
+
+tep:ReadingProductStripper1Pressure20261120T0927 a sosa:Observation .
+
+tep:ReadingProductStripper1Pressure20261120T0930 a sosa:Observation .
+
+tep:ReadingProductStripper1Pressure20261120T0933 a sosa:Observation .
+
+tep:ReadingProductStripper1Pressure20261120T0936 a sosa:Observation .
+
+tep:ReadingProductStripper1Pressure20261120T0939 a sosa:Observation .
+
+tep:ReadingProductStripper1Pressure20261120T0942 a sosa:Observation .
+
+tep:ReadingProductStripper1Pressure20261120T0945 a sosa:Observation .
+
+tep:ReadingProductStripper1Pressure20261120T0948 a sosa:Observation .
+
+tep:ReadingProductStripper1Pressure20261120T0951 a sosa:Observation .
+
+tep:ReadingProductStripper1Pressure20261120T0954 a sosa:Observation .
+
+tep:ReadingProductStripper1Pressure20261120T0957 a sosa:Observation .
+
+tep:ReadingProductStripper1Pressure20261120T1000 a sosa:Observation .
+
+tep:ReadingProductStripper1ProductComponentD20261120T0800 a sosa:Observation .
+
+tep:ReadingProductStripper1ProductComponentD20261120T0803 a sosa:Observation .
+
+tep:ReadingProductStripper1ProductComponentD20261120T0806 a sosa:Observation .
+
+tep:ReadingProductStripper1ProductComponentD20261120T0809 a sosa:Observation .
+
+tep:ReadingProductStripper1ProductComponentD20261120T0812 a sosa:Observation .
+
+tep:ReadingProductStripper1ProductComponentD20261120T0815 a sosa:Observation .
+
+tep:ReadingProductStripper1ProductComponentD20261120T0818 a sosa:Observation .
+
+tep:ReadingProductStripper1ProductComponentD20261120T0821 a sosa:Observation .
+
+tep:ReadingProductStripper1ProductComponentD20261120T0824 a sosa:Observation .
+
+tep:ReadingProductStripper1ProductComponentD20261120T0827 a sosa:Observation .
+
+tep:ReadingProductStripper1ProductComponentD20261120T0830 a sosa:Observation .
+
+tep:ReadingProductStripper1ProductComponentD20261120T0833 a sosa:Observation .
+
+tep:ReadingProductStripper1ProductComponentD20261120T0836 a sosa:Observation .
+
+tep:ReadingProductStripper1ProductComponentD20261120T0839 a sosa:Observation .
+
+tep:ReadingProductStripper1ProductComponentD20261120T0842 a sosa:Observation .
+
+tep:ReadingProductStripper1ProductComponentD20261120T0845 a sosa:Observation .
+
+tep:ReadingProductStripper1ProductComponentD20261120T0848 a sosa:Observation .
+
+tep:ReadingProductStripper1ProductComponentD20261120T0851 a sosa:Observation .
+
+tep:ReadingProductStripper1ProductComponentD20261120T0854 a sosa:Observation .
+
+tep:ReadingProductStripper1ProductComponentD20261120T0857 a sosa:Observation .
+
+tep:ReadingProductStripper1ProductComponentD20261120T0900 a sosa:Observation .
+
+tep:ReadingProductStripper1ProductComponentD20261120T0903 a sosa:Observation .
+
+tep:ReadingProductStripper1ProductComponentD20261120T0906 a sosa:Observation .
+
+tep:ReadingProductStripper1ProductComponentD20261120T0909 a sosa:Observation .
+
+tep:ReadingProductStripper1ProductComponentD20261120T0912 a sosa:Observation .
+
+tep:ReadingProductStripper1ProductComponentD20261120T0915 a sosa:Observation .
+
+tep:ReadingProductStripper1ProductComponentD20261120T0918 a sosa:Observation .
+
+tep:ReadingProductStripper1ProductComponentD20261120T0921 a sosa:Observation .
+
+tep:ReadingProductStripper1ProductComponentD20261120T0924 a sosa:Observation .
+
+tep:ReadingProductStripper1ProductComponentD20261120T0927 a sosa:Observation .
+
+tep:ReadingProductStripper1ProductComponentD20261120T0930 a sosa:Observation .
+
+tep:ReadingProductStripper1ProductComponentD20261120T0933 a sosa:Observation .
+
+tep:ReadingProductStripper1ProductComponentD20261120T0936 a sosa:Observation .
+
+tep:ReadingProductStripper1ProductComponentD20261120T0939 a sosa:Observation .
+
+tep:ReadingProductStripper1ProductComponentD20261120T0942 a sosa:Observation .
+
+tep:ReadingProductStripper1ProductComponentD20261120T0945 a sosa:Observation .
+
+tep:ReadingProductStripper1ProductComponentD20261120T0948 a sosa:Observation .
+
+tep:ReadingProductStripper1ProductComponentD20261120T0951 a sosa:Observation .
+
+tep:ReadingProductStripper1ProductComponentD20261120T0954 a sosa:Observation .
+
+tep:ReadingProductStripper1ProductComponentD20261120T0957 a sosa:Observation .
+
+tep:ReadingProductStripper1ProductComponentD20261120T1000 a sosa:Observation .
+
+tep:ReadingProductStripper1SteamFlow20261120T0800 a sosa:Observation .
+
+tep:ReadingProductStripper1SteamFlow20261120T0803 a sosa:Observation .
+
+tep:ReadingProductStripper1SteamFlow20261120T0806 a sosa:Observation .
+
+tep:ReadingProductStripper1SteamFlow20261120T0809 a sosa:Observation .
+
+tep:ReadingProductStripper1SteamFlow20261120T0812 a sosa:Observation .
+
+tep:ReadingProductStripper1SteamFlow20261120T0815 a sosa:Observation .
+
+tep:ReadingProductStripper1SteamFlow20261120T0818 a sosa:Observation .
+
+tep:ReadingProductStripper1SteamFlow20261120T0821 a sosa:Observation .
+
+tep:ReadingProductStripper1SteamFlow20261120T0824 a sosa:Observation .
+
+tep:ReadingProductStripper1SteamFlow20261120T0827 a sosa:Observation .
+
+tep:ReadingProductStripper1SteamFlow20261120T0830 a sosa:Observation .
+
+tep:ReadingProductStripper1SteamFlow20261120T0833 a sosa:Observation .
+
+tep:ReadingProductStripper1SteamFlow20261120T0836 a sosa:Observation .
+
+tep:ReadingProductStripper1SteamFlow20261120T0839 a sosa:Observation .
+
+tep:ReadingProductStripper1SteamFlow20261120T0842 a sosa:Observation .
+
+tep:ReadingProductStripper1SteamFlow20261120T0845 a sosa:Observation .
+
+tep:ReadingProductStripper1SteamFlow20261120T0848 a sosa:Observation .
+
+tep:ReadingProductStripper1SteamFlow20261120T0851 a sosa:Observation .
+
+tep:ReadingProductStripper1SteamFlow20261120T0854 a sosa:Observation .
+
+tep:ReadingProductStripper1SteamFlow20261120T0857 a sosa:Observation .
+
+tep:ReadingProductStripper1SteamFlow20261120T0900 a sosa:Observation .
+
+tep:ReadingProductStripper1SteamFlow20261120T0903 a sosa:Observation .
+
+tep:ReadingProductStripper1SteamFlow20261120T0906 a sosa:Observation .
+
+tep:ReadingProductStripper1SteamFlow20261120T0909 a sosa:Observation .
+
+tep:ReadingProductStripper1SteamFlow20261120T0912 a sosa:Observation .
+
+tep:ReadingProductStripper1SteamFlow20261120T0915 a sosa:Observation .
+
+tep:ReadingProductStripper1SteamFlow20261120T0918 a sosa:Observation .
+
+tep:ReadingProductStripper1SteamFlow20261120T0921 a sosa:Observation .
+
+tep:ReadingProductStripper1SteamFlow20261120T0924 a sosa:Observation .
+
+tep:ReadingProductStripper1SteamFlow20261120T0927 a sosa:Observation .
+
+tep:ReadingProductStripper1SteamFlow20261120T0930 a sosa:Observation .
+
+tep:ReadingProductStripper1SteamFlow20261120T0933 a sosa:Observation .
+
+tep:ReadingProductStripper1SteamFlow20261120T0936 a sosa:Observation .
+
+tep:ReadingProductStripper1SteamFlow20261120T0939 a sosa:Observation .
+
+tep:ReadingProductStripper1SteamFlow20261120T0942 a sosa:Observation .
+
+tep:ReadingProductStripper1SteamFlow20261120T0945 a sosa:Observation .
+
+tep:ReadingProductStripper1SteamFlow20261120T0948 a sosa:Observation .
+
+tep:ReadingProductStripper1SteamFlow20261120T0951 a sosa:Observation .
+
+tep:ReadingProductStripper1SteamFlow20261120T0954 a sosa:Observation .
+
+tep:ReadingProductStripper1SteamFlow20261120T0957 a sosa:Observation .
+
+tep:ReadingProductStripper1SteamFlow20261120T1000 a sosa:Observation .
+
+tep:ReadingProductStripper1Temperature20261120T0800 a sosa:Observation .
+
+tep:ReadingProductStripper1Temperature20261120T0803 a sosa:Observation .
+
+tep:ReadingProductStripper1Temperature20261120T0806 a sosa:Observation .
+
+tep:ReadingProductStripper1Temperature20261120T0809 a sosa:Observation .
+
+tep:ReadingProductStripper1Temperature20261120T0812 a sosa:Observation .
+
+tep:ReadingProductStripper1Temperature20261120T0815 a sosa:Observation .
+
+tep:ReadingProductStripper1Temperature20261120T0818 a sosa:Observation .
+
+tep:ReadingProductStripper1Temperature20261120T0821 a sosa:Observation .
+
+tep:ReadingProductStripper1Temperature20261120T0824 a sosa:Observation .
+
+tep:ReadingProductStripper1Temperature20261120T0827 a sosa:Observation .
+
+tep:ReadingProductStripper1Temperature20261120T0830 a sosa:Observation .
+
+tep:ReadingProductStripper1Temperature20261120T0833 a sosa:Observation .
+
+tep:ReadingProductStripper1Temperature20261120T0836 a sosa:Observation .
+
+tep:ReadingProductStripper1Temperature20261120T0839 a sosa:Observation .
+
+tep:ReadingProductStripper1Temperature20261120T0842 a sosa:Observation .
+
+tep:ReadingProductStripper1Temperature20261120T0845 a sosa:Observation .
+
+tep:ReadingProductStripper1Temperature20261120T0848 a sosa:Observation .
+
+tep:ReadingProductStripper1Temperature20261120T0851 a sosa:Observation .
+
+tep:ReadingProductStripper1Temperature20261120T0854 a sosa:Observation .
+
+tep:ReadingProductStripper1Temperature20261120T0857 a sosa:Observation .
+
+tep:ReadingProductStripper1Temperature20261120T0900 a sosa:Observation .
+
+tep:ReadingProductStripper1Temperature20261120T0903 a sosa:Observation .
+
+tep:ReadingProductStripper1Temperature20261120T0906 a sosa:Observation .
+
+tep:ReadingProductStripper1Temperature20261120T0909 a sosa:Observation .
+
+tep:ReadingProductStripper1Temperature20261120T0912 a sosa:Observation .
+
+tep:ReadingProductStripper1Temperature20261120T0915 a sosa:Observation .
+
+tep:ReadingProductStripper1Temperature20261120T0918 a sosa:Observation .
+
+tep:ReadingProductStripper1Temperature20261120T0921 a sosa:Observation .
+
+tep:ReadingProductStripper1Temperature20261120T0924 a sosa:Observation .
+
+tep:ReadingProductStripper1Temperature20261120T0927 a sosa:Observation .
+
+tep:ReadingProductStripper1Temperature20261120T0930 a sosa:Observation .
+
+tep:ReadingProductStripper1Temperature20261120T0933 a sosa:Observation .
+
+tep:ReadingProductStripper1Temperature20261120T0936 a sosa:Observation .
+
+tep:ReadingProductStripper1Temperature20261120T0939 a sosa:Observation .
+
+tep:ReadingProductStripper1Temperature20261120T0942 a sosa:Observation .
+
+tep:ReadingProductStripper1Temperature20261120T0945 a sosa:Observation .
+
+tep:ReadingProductStripper1Temperature20261120T0948 a sosa:Observation .
+
+tep:ReadingProductStripper1Temperature20261120T0951 a sosa:Observation .
+
+tep:ReadingProductStripper1Temperature20261120T0954 a sosa:Observation .
+
+tep:ReadingProductStripper1Temperature20261120T0957 a sosa:Observation .
+
+tep:ReadingProductStripper1Temperature20261120T1000 a sosa:Observation .
+
+tep:ReadingProductStripper1Underflow20261120T0800 a sosa:Observation .
+
+tep:ReadingProductStripper1Underflow20261120T0803 a sosa:Observation .
+
+tep:ReadingProductStripper1Underflow20261120T0806 a sosa:Observation .
+
+tep:ReadingProductStripper1Underflow20261120T0809 a sosa:Observation .
+
+tep:ReadingProductStripper1Underflow20261120T0812 a sosa:Observation .
+
+tep:ReadingProductStripper1Underflow20261120T0815 a sosa:Observation .
+
+tep:ReadingProductStripper1Underflow20261120T0818 a sosa:Observation .
+
+tep:ReadingProductStripper1Underflow20261120T0821 a sosa:Observation .
+
+tep:ReadingProductStripper1Underflow20261120T0824 a sosa:Observation .
+
+tep:ReadingProductStripper1Underflow20261120T0827 a sosa:Observation .
+
+tep:ReadingProductStripper1Underflow20261120T0830 a sosa:Observation .
+
+tep:ReadingProductStripper1Underflow20261120T0833 a sosa:Observation .
+
+tep:ReadingProductStripper1Underflow20261120T0836 a sosa:Observation .
+
+tep:ReadingProductStripper1Underflow20261120T0839 a sosa:Observation .
+
+tep:ReadingProductStripper1Underflow20261120T0842 a sosa:Observation .
+
+tep:ReadingProductStripper1Underflow20261120T0845 a sosa:Observation .
+
+tep:ReadingProductStripper1Underflow20261120T0848 a sosa:Observation .
+
+tep:ReadingProductStripper1Underflow20261120T0851 a sosa:Observation .
+
+tep:ReadingProductStripper1Underflow20261120T0854 a sosa:Observation .
+
+tep:ReadingProductStripper1Underflow20261120T0857 a sosa:Observation .
+
+tep:ReadingProductStripper1Underflow20261120T0900 a sosa:Observation .
+
+tep:ReadingProductStripper1Underflow20261120T0903 a sosa:Observation .
+
+tep:ReadingProductStripper1Underflow20261120T0906 a sosa:Observation .
+
+tep:ReadingProductStripper1Underflow20261120T0909 a sosa:Observation .
+
+tep:ReadingProductStripper1Underflow20261120T0912 a sosa:Observation .
+
+tep:ReadingProductStripper1Underflow20261120T0915 a sosa:Observation .
+
+tep:ReadingProductStripper1Underflow20261120T0918 a sosa:Observation .
+
+tep:ReadingProductStripper1Underflow20261120T0921 a sosa:Observation .
+
+tep:ReadingProductStripper1Underflow20261120T0924 a sosa:Observation .
+
+tep:ReadingProductStripper1Underflow20261120T0927 a sosa:Observation .
+
+tep:ReadingProductStripper1Underflow20261120T0930 a sosa:Observation .
+
+tep:ReadingProductStripper1Underflow20261120T0933 a sosa:Observation .
+
+tep:ReadingProductStripper1Underflow20261120T0936 a sosa:Observation .
+
+tep:ReadingProductStripper1Underflow20261120T0939 a sosa:Observation .
+
+tep:ReadingProductStripper1Underflow20261120T0942 a sosa:Observation .
+
+tep:ReadingProductStripper1Underflow20261120T0945 a sosa:Observation .
+
+tep:ReadingProductStripper1Underflow20261120T0948 a sosa:Observation .
+
+tep:ReadingProductStripper1Underflow20261120T0951 a sosa:Observation .
+
+tep:ReadingProductStripper1Underflow20261120T0954 a sosa:Observation .
+
+tep:ReadingProductStripper1Underflow20261120T0957 a sosa:Observation .
+
+tep:ReadingProductStripper1Underflow20261120T1000 a sosa:Observation .
+
+tep:ReadingReactor1AFeedFlow20261120T0800 a sosa:Observation .
+
+tep:ReadingReactor1AFeedFlow20261120T0803 a sosa:Observation .
+
+tep:ReadingReactor1AFeedFlow20261120T0806 a sosa:Observation .
+
+tep:ReadingReactor1AFeedFlow20261120T0809 a sosa:Observation .
+
+tep:ReadingReactor1AFeedFlow20261120T0812 a sosa:Observation .
+
+tep:ReadingReactor1AFeedFlow20261120T0815 a sosa:Observation .
+
+tep:ReadingReactor1AFeedFlow20261120T0818 a sosa:Observation .
+
+tep:ReadingReactor1AFeedFlow20261120T0821 a sosa:Observation .
+
+tep:ReadingReactor1AFeedFlow20261120T0824 a sosa:Observation .
+
+tep:ReadingReactor1AFeedFlow20261120T0827 a sosa:Observation .
+
+tep:ReadingReactor1AFeedFlow20261120T0830 a sosa:Observation .
+
+tep:ReadingReactor1AFeedFlow20261120T0833 a sosa:Observation .
+
+tep:ReadingReactor1AFeedFlow20261120T0836 a sosa:Observation .
+
+tep:ReadingReactor1AFeedFlow20261120T0839 a sosa:Observation .
+
+tep:ReadingReactor1AFeedFlow20261120T0842 a sosa:Observation .
+
+tep:ReadingReactor1AFeedFlow20261120T0845 a sosa:Observation .
+
+tep:ReadingReactor1AFeedFlow20261120T0848 a sosa:Observation .
+
+tep:ReadingReactor1AFeedFlow20261120T0851 a sosa:Observation .
+
+tep:ReadingReactor1AFeedFlow20261120T0854 a sosa:Observation .
+
+tep:ReadingReactor1AFeedFlow20261120T0857 a sosa:Observation .
+
+tep:ReadingReactor1AFeedFlow20261120T0900 a sosa:Observation .
+
+tep:ReadingReactor1AFeedFlow20261120T0903 a sosa:Observation .
+
+tep:ReadingReactor1AFeedFlow20261120T0906 a sosa:Observation .
+
+tep:ReadingReactor1AFeedFlow20261120T0909 a sosa:Observation .
+
+tep:ReadingReactor1AFeedFlow20261120T0912 a sosa:Observation .
+
+tep:ReadingReactor1AFeedFlow20261120T0915 a sosa:Observation .
+
+tep:ReadingReactor1AFeedFlow20261120T0918 a sosa:Observation .
+
+tep:ReadingReactor1AFeedFlow20261120T0921 a sosa:Observation .
+
+tep:ReadingReactor1AFeedFlow20261120T0924 a sosa:Observation .
+
+tep:ReadingReactor1AFeedFlow20261120T0927 a sosa:Observation .
+
+tep:ReadingReactor1AFeedFlow20261120T0930 a sosa:Observation .
+
+tep:ReadingReactor1AFeedFlow20261120T0933 a sosa:Observation .
+
+tep:ReadingReactor1AFeedFlow20261120T0936 a sosa:Observation .
+
+tep:ReadingReactor1AFeedFlow20261120T0939 a sosa:Observation .
+
+tep:ReadingReactor1AFeedFlow20261120T0942 a sosa:Observation .
+
+tep:ReadingReactor1AFeedFlow20261120T0945 a sosa:Observation .
+
+tep:ReadingReactor1AFeedFlow20261120T0948 a sosa:Observation .
+
+tep:ReadingReactor1AFeedFlow20261120T0951 a sosa:Observation .
+
+tep:ReadingReactor1AFeedFlow20261120T0954 a sosa:Observation .
+
+tep:ReadingReactor1AFeedFlow20261120T0957 a sosa:Observation .
+
+tep:ReadingReactor1AFeedFlow20261120T1000 a sosa:Observation .
+
+tep:ReadingReactor1CoolingWaterOutletTemperature20261120T0800 a sosa:Observation .
+
+tep:ReadingReactor1CoolingWaterOutletTemperature20261120T0803 a sosa:Observation .
+
+tep:ReadingReactor1CoolingWaterOutletTemperature20261120T0806 a sosa:Observation .
+
+tep:ReadingReactor1CoolingWaterOutletTemperature20261120T0809 a sosa:Observation .
+
+tep:ReadingReactor1CoolingWaterOutletTemperature20261120T0812 a sosa:Observation .
+
+tep:ReadingReactor1CoolingWaterOutletTemperature20261120T0815 a sosa:Observation .
+
+tep:ReadingReactor1CoolingWaterOutletTemperature20261120T0818 a sosa:Observation .
+
+tep:ReadingReactor1CoolingWaterOutletTemperature20261120T0821 a sosa:Observation .
+
+tep:ReadingReactor1CoolingWaterOutletTemperature20261120T0824 a sosa:Observation .
+
+tep:ReadingReactor1CoolingWaterOutletTemperature20261120T0827 a sosa:Observation .
+
+tep:ReadingReactor1CoolingWaterOutletTemperature20261120T0830 a sosa:Observation .
+
+tep:ReadingReactor1CoolingWaterOutletTemperature20261120T0833 a sosa:Observation .
+
+tep:ReadingReactor1CoolingWaterOutletTemperature20261120T0836 a sosa:Observation .
+
+tep:ReadingReactor1CoolingWaterOutletTemperature20261120T0839 a sosa:Observation .
+
+tep:ReadingReactor1CoolingWaterOutletTemperature20261120T0842 a sosa:Observation .
+
+tep:ReadingReactor1CoolingWaterOutletTemperature20261120T0845 a sosa:Observation .
+
+tep:ReadingReactor1CoolingWaterOutletTemperature20261120T0848 a sosa:Observation .
+
+tep:ReadingReactor1CoolingWaterOutletTemperature20261120T0851 a sosa:Observation .
+
+tep:ReadingReactor1CoolingWaterOutletTemperature20261120T0854 a sosa:Observation .
+
+tep:ReadingReactor1CoolingWaterOutletTemperature20261120T0857 a sosa:Observation .
+
+tep:ReadingReactor1CoolingWaterOutletTemperature20261120T0900 a sosa:Observation .
+
+tep:ReadingReactor1CoolingWaterOutletTemperature20261120T0903 a sosa:Observation .
+
+tep:ReadingReactor1CoolingWaterOutletTemperature20261120T0906 a sosa:Observation .
+
+tep:ReadingReactor1CoolingWaterOutletTemperature20261120T0909 a sosa:Observation .
+
+tep:ReadingReactor1CoolingWaterOutletTemperature20261120T0912 a sosa:Observation .
+
+tep:ReadingReactor1CoolingWaterOutletTemperature20261120T0915 a sosa:Observation .
+
+tep:ReadingReactor1CoolingWaterOutletTemperature20261120T0918 a sosa:Observation .
+
+tep:ReadingReactor1CoolingWaterOutletTemperature20261120T0921 a sosa:Observation .
+
+tep:ReadingReactor1CoolingWaterOutletTemperature20261120T0924 a sosa:Observation .
+
+tep:ReadingReactor1CoolingWaterOutletTemperature20261120T0927 a sosa:Observation .
+
+tep:ReadingReactor1CoolingWaterOutletTemperature20261120T0930 a sosa:Observation .
+
+tep:ReadingReactor1CoolingWaterOutletTemperature20261120T0933 a sosa:Observation .
+
+tep:ReadingReactor1CoolingWaterOutletTemperature20261120T0936 a sosa:Observation .
+
+tep:ReadingReactor1CoolingWaterOutletTemperature20261120T0939 a sosa:Observation .
+
+tep:ReadingReactor1CoolingWaterOutletTemperature20261120T0942 a sosa:Observation .
+
+tep:ReadingReactor1CoolingWaterOutletTemperature20261120T0945 a sosa:Observation .
+
+tep:ReadingReactor1CoolingWaterOutletTemperature20261120T0948 a sosa:Observation .
+
+tep:ReadingReactor1CoolingWaterOutletTemperature20261120T0951 a sosa:Observation .
+
+tep:ReadingReactor1CoolingWaterOutletTemperature20261120T0954 a sosa:Observation .
+
+tep:ReadingReactor1CoolingWaterOutletTemperature20261120T0957 a sosa:Observation .
+
+tep:ReadingReactor1CoolingWaterOutletTemperature20261120T1000 a sosa:Observation .
+
+tep:ReadingReactor1DFeedFlow20261120T0800 a sosa:Observation .
+
+tep:ReadingReactor1DFeedFlow20261120T0803 a sosa:Observation .
+
+tep:ReadingReactor1DFeedFlow20261120T0806 a sosa:Observation .
+
+tep:ReadingReactor1DFeedFlow20261120T0809 a sosa:Observation .
+
+tep:ReadingReactor1DFeedFlow20261120T0812 a sosa:Observation .
+
+tep:ReadingReactor1DFeedFlow20261120T0815 a sosa:Observation .
+
+tep:ReadingReactor1DFeedFlow20261120T0818 a sosa:Observation .
+
+tep:ReadingReactor1DFeedFlow20261120T0821 a sosa:Observation .
+
+tep:ReadingReactor1DFeedFlow20261120T0824 a sosa:Observation .
+
+tep:ReadingReactor1DFeedFlow20261120T0827 a sosa:Observation .
+
+tep:ReadingReactor1DFeedFlow20261120T0830 a sosa:Observation .
+
+tep:ReadingReactor1DFeedFlow20261120T0833 a sosa:Observation .
+
+tep:ReadingReactor1DFeedFlow20261120T0836 a sosa:Observation .
+
+tep:ReadingReactor1DFeedFlow20261120T0839 a sosa:Observation .
+
+tep:ReadingReactor1DFeedFlow20261120T0842 a sosa:Observation .
+
+tep:ReadingReactor1DFeedFlow20261120T0845 a sosa:Observation .
+
+tep:ReadingReactor1DFeedFlow20261120T0848 a sosa:Observation .
+
+tep:ReadingReactor1DFeedFlow20261120T0851 a sosa:Observation .
+
+tep:ReadingReactor1DFeedFlow20261120T0854 a sosa:Observation .
+
+tep:ReadingReactor1DFeedFlow20261120T0857 a sosa:Observation .
+
+tep:ReadingReactor1DFeedFlow20261120T0900 a sosa:Observation .
+
+tep:ReadingReactor1DFeedFlow20261120T0903 a sosa:Observation .
+
+tep:ReadingReactor1DFeedFlow20261120T0906 a sosa:Observation .
+
+tep:ReadingReactor1DFeedFlow20261120T0909 a sosa:Observation .
+
+tep:ReadingReactor1DFeedFlow20261120T0912 a sosa:Observation .
+
+tep:ReadingReactor1DFeedFlow20261120T0915 a sosa:Observation .
+
+tep:ReadingReactor1DFeedFlow20261120T0918 a sosa:Observation .
+
+tep:ReadingReactor1DFeedFlow20261120T0921 a sosa:Observation .
+
+tep:ReadingReactor1DFeedFlow20261120T0924 a sosa:Observation .
+
+tep:ReadingReactor1DFeedFlow20261120T0927 a sosa:Observation .
+
+tep:ReadingReactor1DFeedFlow20261120T0930 a sosa:Observation .
+
+tep:ReadingReactor1DFeedFlow20261120T0933 a sosa:Observation .
+
+tep:ReadingReactor1DFeedFlow20261120T0936 a sosa:Observation .
+
+tep:ReadingReactor1DFeedFlow20261120T0939 a sosa:Observation .
+
+tep:ReadingReactor1DFeedFlow20261120T0942 a sosa:Observation .
+
+tep:ReadingReactor1DFeedFlow20261120T0945 a sosa:Observation .
+
+tep:ReadingReactor1DFeedFlow20261120T0948 a sosa:Observation .
+
+tep:ReadingReactor1DFeedFlow20261120T0951 a sosa:Observation .
+
+tep:ReadingReactor1DFeedFlow20261120T0954 a sosa:Observation .
+
+tep:ReadingReactor1DFeedFlow20261120T0957 a sosa:Observation .
+
+tep:ReadingReactor1DFeedFlow20261120T1000 a sosa:Observation .
+
+tep:ReadingReactor1EFeedFlow20261120T0800 a sosa:Observation .
+
+tep:ReadingReactor1EFeedFlow20261120T0803 a sosa:Observation .
+
+tep:ReadingReactor1EFeedFlow20261120T0806 a sosa:Observation .
+
+tep:ReadingReactor1EFeedFlow20261120T0809 a sosa:Observation .
+
+tep:ReadingReactor1EFeedFlow20261120T0812 a sosa:Observation .
+
+tep:ReadingReactor1EFeedFlow20261120T0815 a sosa:Observation .
+
+tep:ReadingReactor1EFeedFlow20261120T0818 a sosa:Observation .
+
+tep:ReadingReactor1EFeedFlow20261120T0821 a sosa:Observation .
+
+tep:ReadingReactor1EFeedFlow20261120T0824 a sosa:Observation .
+
+tep:ReadingReactor1EFeedFlow20261120T0827 a sosa:Observation .
+
+tep:ReadingReactor1EFeedFlow20261120T0830 a sosa:Observation .
+
+tep:ReadingReactor1EFeedFlow20261120T0833 a sosa:Observation .
+
+tep:ReadingReactor1EFeedFlow20261120T0836 a sosa:Observation .
+
+tep:ReadingReactor1EFeedFlow20261120T0839 a sosa:Observation .
+
+tep:ReadingReactor1EFeedFlow20261120T0842 a sosa:Observation .
+
+tep:ReadingReactor1EFeedFlow20261120T0845 a sosa:Observation .
+
+tep:ReadingReactor1EFeedFlow20261120T0848 a sosa:Observation .
+
+tep:ReadingReactor1EFeedFlow20261120T0851 a sosa:Observation .
+
+tep:ReadingReactor1EFeedFlow20261120T0854 a sosa:Observation .
+
+tep:ReadingReactor1EFeedFlow20261120T0857 a sosa:Observation .
+
+tep:ReadingReactor1EFeedFlow20261120T0900 a sosa:Observation .
+
+tep:ReadingReactor1EFeedFlow20261120T0903 a sosa:Observation .
+
+tep:ReadingReactor1EFeedFlow20261120T0906 a sosa:Observation .
+
+tep:ReadingReactor1EFeedFlow20261120T0909 a sosa:Observation .
+
+tep:ReadingReactor1EFeedFlow20261120T0912 a sosa:Observation .
+
+tep:ReadingReactor1EFeedFlow20261120T0915 a sosa:Observation .
+
+tep:ReadingReactor1EFeedFlow20261120T0918 a sosa:Observation .
+
+tep:ReadingReactor1EFeedFlow20261120T0921 a sosa:Observation .
+
+tep:ReadingReactor1EFeedFlow20261120T0924 a sosa:Observation .
+
+tep:ReadingReactor1EFeedFlow20261120T0927 a sosa:Observation .
+
+tep:ReadingReactor1EFeedFlow20261120T0930 a sosa:Observation .
+
+tep:ReadingReactor1EFeedFlow20261120T0933 a sosa:Observation .
+
+tep:ReadingReactor1EFeedFlow20261120T0936 a sosa:Observation .
+
+tep:ReadingReactor1EFeedFlow20261120T0939 a sosa:Observation .
+
+tep:ReadingReactor1EFeedFlow20261120T0942 a sosa:Observation .
+
+tep:ReadingReactor1EFeedFlow20261120T0945 a sosa:Observation .
+
+tep:ReadingReactor1EFeedFlow20261120T0948 a sosa:Observation .
+
+tep:ReadingReactor1EFeedFlow20261120T0951 a sosa:Observation .
+
+tep:ReadingReactor1EFeedFlow20261120T0954 a sosa:Observation .
+
+tep:ReadingReactor1EFeedFlow20261120T0957 a sosa:Observation .
+
+tep:ReadingReactor1EFeedFlow20261120T1000 a sosa:Observation .
+
+tep:ReadingReactor1FeedComponentA20261120T0800 a sosa:Observation .
+
+tep:ReadingReactor1FeedComponentA20261120T0803 a sosa:Observation .
+
+tep:ReadingReactor1FeedComponentA20261120T0806 a sosa:Observation .
+
+tep:ReadingReactor1FeedComponentA20261120T0809 a sosa:Observation .
+
+tep:ReadingReactor1FeedComponentA20261120T0812 a sosa:Observation .
+
+tep:ReadingReactor1FeedComponentA20261120T0815 a sosa:Observation .
+
+tep:ReadingReactor1FeedComponentA20261120T0818 a sosa:Observation .
+
+tep:ReadingReactor1FeedComponentA20261120T0821 a sosa:Observation .
+
+tep:ReadingReactor1FeedComponentA20261120T0824 a sosa:Observation .
+
+tep:ReadingReactor1FeedComponentA20261120T0827 a sosa:Observation .
+
+tep:ReadingReactor1FeedComponentA20261120T0830 a sosa:Observation .
+
+tep:ReadingReactor1FeedComponentA20261120T0833 a sosa:Observation .
+
+tep:ReadingReactor1FeedComponentA20261120T0836 a sosa:Observation .
+
+tep:ReadingReactor1FeedComponentA20261120T0839 a sosa:Observation .
+
+tep:ReadingReactor1FeedComponentA20261120T0842 a sosa:Observation .
+
+tep:ReadingReactor1FeedComponentA20261120T0845 a sosa:Observation .
+
+tep:ReadingReactor1FeedComponentA20261120T0848 a sosa:Observation .
+
+tep:ReadingReactor1FeedComponentA20261120T0851 a sosa:Observation .
+
+tep:ReadingReactor1FeedComponentA20261120T0854 a sosa:Observation .
+
+tep:ReadingReactor1FeedComponentA20261120T0857 a sosa:Observation .
+
+tep:ReadingReactor1FeedComponentA20261120T0900 a sosa:Observation .
+
+tep:ReadingReactor1FeedComponentA20261120T0903 a sosa:Observation .
+
+tep:ReadingReactor1FeedComponentA20261120T0906 a sosa:Observation .
+
+tep:ReadingReactor1FeedComponentA20261120T0909 a sosa:Observation .
+
+tep:ReadingReactor1FeedComponentA20261120T0912 a sosa:Observation .
+
+tep:ReadingReactor1FeedComponentA20261120T0915 a sosa:Observation .
+
+tep:ReadingReactor1FeedComponentA20261120T0918 a sosa:Observation .
+
+tep:ReadingReactor1FeedComponentA20261120T0921 a sosa:Observation .
+
+tep:ReadingReactor1FeedComponentA20261120T0924 a sosa:Observation .
+
+tep:ReadingReactor1FeedComponentA20261120T0927 a sosa:Observation .
+
+tep:ReadingReactor1FeedComponentA20261120T0930 a sosa:Observation .
+
+tep:ReadingReactor1FeedComponentA20261120T0933 a sosa:Observation .
+
+tep:ReadingReactor1FeedComponentA20261120T0936 a sosa:Observation .
+
+tep:ReadingReactor1FeedComponentA20261120T0939 a sosa:Observation .
+
+tep:ReadingReactor1FeedComponentA20261120T0942 a sosa:Observation .
+
+tep:ReadingReactor1FeedComponentA20261120T0945 a sosa:Observation .
+
+tep:ReadingReactor1FeedComponentA20261120T0948 a sosa:Observation .
+
+tep:ReadingReactor1FeedComponentA20261120T0951 a sosa:Observation .
+
+tep:ReadingReactor1FeedComponentA20261120T0954 a sosa:Observation .
+
+tep:ReadingReactor1FeedComponentA20261120T0957 a sosa:Observation .
+
+tep:ReadingReactor1FeedComponentA20261120T1000 a sosa:Observation .
+
+tep:ReadingReactor1FeedRate20261120T0800 a sosa:Observation .
+
+tep:ReadingReactor1FeedRate20261120T0803 a sosa:Observation .
+
+tep:ReadingReactor1FeedRate20261120T0806 a sosa:Observation .
+
+tep:ReadingReactor1FeedRate20261120T0809 a sosa:Observation .
+
+tep:ReadingReactor1FeedRate20261120T0812 a sosa:Observation .
+
+tep:ReadingReactor1FeedRate20261120T0815 a sosa:Observation .
+
+tep:ReadingReactor1FeedRate20261120T0818 a sosa:Observation .
+
+tep:ReadingReactor1FeedRate20261120T0821 a sosa:Observation .
+
+tep:ReadingReactor1FeedRate20261120T0824 a sosa:Observation .
+
+tep:ReadingReactor1FeedRate20261120T0827 a sosa:Observation .
+
+tep:ReadingReactor1FeedRate20261120T0830 a sosa:Observation .
+
+tep:ReadingReactor1FeedRate20261120T0833 a sosa:Observation .
+
+tep:ReadingReactor1FeedRate20261120T0836 a sosa:Observation .
+
+tep:ReadingReactor1FeedRate20261120T0839 a sosa:Observation .
+
+tep:ReadingReactor1FeedRate20261120T0842 a sosa:Observation .
+
+tep:ReadingReactor1FeedRate20261120T0845 a sosa:Observation .
+
+tep:ReadingReactor1FeedRate20261120T0848 a sosa:Observation .
+
+tep:ReadingReactor1FeedRate20261120T0851 a sosa:Observation .
+
+tep:ReadingReactor1FeedRate20261120T0854 a sosa:Observation .
+
+tep:ReadingReactor1FeedRate20261120T0857 a sosa:Observation .
+
+tep:ReadingReactor1FeedRate20261120T0900 a sosa:Observation .
+
+tep:ReadingReactor1FeedRate20261120T0903 a sosa:Observation .
+
+tep:ReadingReactor1FeedRate20261120T0906 a sosa:Observation .
+
+tep:ReadingReactor1FeedRate20261120T0909 a sosa:Observation .
+
+tep:ReadingReactor1FeedRate20261120T0912 a sosa:Observation .
+
+tep:ReadingReactor1FeedRate20261120T0915 a sosa:Observation .
+
+tep:ReadingReactor1FeedRate20261120T0918 a sosa:Observation .
+
+tep:ReadingReactor1FeedRate20261120T0921 a sosa:Observation .
+
+tep:ReadingReactor1FeedRate20261120T0924 a sosa:Observation .
+
+tep:ReadingReactor1FeedRate20261120T0927 a sosa:Observation .
+
+tep:ReadingReactor1FeedRate20261120T0930 a sosa:Observation .
+
+tep:ReadingReactor1FeedRate20261120T0933 a sosa:Observation .
+
+tep:ReadingReactor1FeedRate20261120T0936 a sosa:Observation .
+
+tep:ReadingReactor1FeedRate20261120T0939 a sosa:Observation .
+
+tep:ReadingReactor1FeedRate20261120T0942 a sosa:Observation .
+
+tep:ReadingReactor1FeedRate20261120T0945 a sosa:Observation .
+
+tep:ReadingReactor1FeedRate20261120T0948 a sosa:Observation .
+
+tep:ReadingReactor1FeedRate20261120T0951 a sosa:Observation .
+
+tep:ReadingReactor1FeedRate20261120T0954 a sosa:Observation .
+
+tep:ReadingReactor1FeedRate20261120T0957 a sosa:Observation .
+
+tep:ReadingReactor1FeedRate20261120T1000 a sosa:Observation .
+
+tep:ReadingReactor1Level20261120T0800 a sosa:Observation .
+
+tep:ReadingReactor1Level20261120T0803 a sosa:Observation .
+
+tep:ReadingReactor1Level20261120T0806 a sosa:Observation .
+
+tep:ReadingReactor1Level20261120T0809 a sosa:Observation .
+
+tep:ReadingReactor1Level20261120T0812 a sosa:Observation .
+
+tep:ReadingReactor1Level20261120T0815 a sosa:Observation .
+
+tep:ReadingReactor1Level20261120T0818 a sosa:Observation .
+
+tep:ReadingReactor1Level20261120T0821 a sosa:Observation .
+
+tep:ReadingReactor1Level20261120T0824 a sosa:Observation .
+
+tep:ReadingReactor1Level20261120T0827 a sosa:Observation .
+
+tep:ReadingReactor1Level20261120T0830 a sosa:Observation .
+
+tep:ReadingReactor1Level20261120T0833 a sosa:Observation .
+
+tep:ReadingReactor1Level20261120T0836 a sosa:Observation .
+
+tep:ReadingReactor1Level20261120T0839 a sosa:Observation .
+
+tep:ReadingReactor1Level20261120T0842 a sosa:Observation .
+
+tep:ReadingReactor1Level20261120T0845 a sosa:Observation .
+
+tep:ReadingReactor1Level20261120T0848 a sosa:Observation .
+
+tep:ReadingReactor1Level20261120T0851 a sosa:Observation .
+
+tep:ReadingReactor1Level20261120T0854 a sosa:Observation .
+
+tep:ReadingReactor1Level20261120T0857 a sosa:Observation .
+
+tep:ReadingReactor1Level20261120T0900 a sosa:Observation .
+
+tep:ReadingReactor1Level20261120T0903 a sosa:Observation .
+
+tep:ReadingReactor1Level20261120T0906 a sosa:Observation .
+
+tep:ReadingReactor1Level20261120T0909 a sosa:Observation .
+
+tep:ReadingReactor1Level20261120T0912 a sosa:Observation .
+
+tep:ReadingReactor1Level20261120T0915 a sosa:Observation .
+
+tep:ReadingReactor1Level20261120T0918 a sosa:Observation .
+
+tep:ReadingReactor1Level20261120T0921 a sosa:Observation .
+
+tep:ReadingReactor1Level20261120T0924 a sosa:Observation .
+
+tep:ReadingReactor1Level20261120T0927 a sosa:Observation .
+
+tep:ReadingReactor1Level20261120T0930 a sosa:Observation .
+
+tep:ReadingReactor1Level20261120T0933 a sosa:Observation .
+
+tep:ReadingReactor1Level20261120T0936 a sosa:Observation .
+
+tep:ReadingReactor1Level20261120T0939 a sosa:Observation .
+
+tep:ReadingReactor1Level20261120T0942 a sosa:Observation .
+
+tep:ReadingReactor1Level20261120T0945 a sosa:Observation .
+
+tep:ReadingReactor1Level20261120T0948 a sosa:Observation .
+
+tep:ReadingReactor1Level20261120T0951 a sosa:Observation .
+
+tep:ReadingReactor1Level20261120T0954 a sosa:Observation .
+
+tep:ReadingReactor1Level20261120T0957 a sosa:Observation .
+
+tep:ReadingReactor1Level20261120T1000 a sosa:Observation .
+
+tep:ReadingReactor1Pressure20261120T0800 a sosa:Observation .
+
+tep:ReadingReactor1Pressure20261120T0803 a sosa:Observation .
+
+tep:ReadingReactor1Pressure20261120T0806 a sosa:Observation .
+
+tep:ReadingReactor1Pressure20261120T0809 a sosa:Observation .
+
+tep:ReadingReactor1Pressure20261120T0812 a sosa:Observation .
+
+tep:ReadingReactor1Pressure20261120T0815 a sosa:Observation .
+
+tep:ReadingReactor1Pressure20261120T0818 a sosa:Observation .
+
+tep:ReadingReactor1Pressure20261120T0821 a sosa:Observation .
+
+tep:ReadingReactor1Pressure20261120T0824 a sosa:Observation .
+
+tep:ReadingReactor1Pressure20261120T0827 a sosa:Observation .
+
+tep:ReadingReactor1Pressure20261120T0830 a sosa:Observation .
+
+tep:ReadingReactor1Pressure20261120T0833 a sosa:Observation .
+
+tep:ReadingReactor1Pressure20261120T0836 a sosa:Observation .
+
+tep:ReadingReactor1Pressure20261120T0839 a sosa:Observation .
+
+tep:ReadingReactor1Pressure20261120T0842 a sosa:Observation .
+
+tep:ReadingReactor1Pressure20261120T0845 a sosa:Observation .
+
+tep:ReadingReactor1Pressure20261120T0848 a sosa:Observation .
+
+tep:ReadingReactor1Pressure20261120T0851 a sosa:Observation .
+
+tep:ReadingReactor1Pressure20261120T0854 a sosa:Observation .
+
+tep:ReadingReactor1Pressure20261120T0857 a sosa:Observation .
+
+tep:ReadingReactor1Pressure20261120T0900 a sosa:Observation .
+
+tep:ReadingReactor1Pressure20261120T0903 a sosa:Observation .
+
+tep:ReadingReactor1Pressure20261120T0906 a sosa:Observation .
+
+tep:ReadingReactor1Pressure20261120T0909 a sosa:Observation .
+
+tep:ReadingReactor1Pressure20261120T0912 a sosa:Observation .
+
+tep:ReadingReactor1Pressure20261120T0915 a sosa:Observation .
+
+tep:ReadingReactor1Pressure20261120T0918 a sosa:Observation .
+
+tep:ReadingReactor1Pressure20261120T0921 a sosa:Observation .
+
+tep:ReadingReactor1Pressure20261120T0924 a sosa:Observation .
+
+tep:ReadingReactor1Pressure20261120T0927 a sosa:Observation .
+
+tep:ReadingReactor1Pressure20261120T0930 a sosa:Observation .
+
+tep:ReadingReactor1Pressure20261120T0933 a sosa:Observation .
+
+tep:ReadingReactor1Pressure20261120T0936 a sosa:Observation .
+
+tep:ReadingReactor1Pressure20261120T0939 a sosa:Observation .
+
+tep:ReadingReactor1Pressure20261120T0942 a sosa:Observation .
+
+tep:ReadingReactor1Pressure20261120T0945 a sosa:Observation .
+
+tep:ReadingReactor1Pressure20261120T0948 a sosa:Observation .
+
+tep:ReadingReactor1Pressure20261120T0951 a sosa:Observation .
+
+tep:ReadingReactor1Pressure20261120T0954 a sosa:Observation .
+
+tep:ReadingReactor1Pressure20261120T0957 a sosa:Observation .
+
+tep:ReadingReactor1Pressure20261120T1000 a sosa:Observation .
+
+tep:ReadingReactor1Temperature20261120T0800 a sosa:Observation .
+
+tep:ReadingReactor1Temperature20261120T0803 a sosa:Observation .
+
+tep:ReadingReactor1Temperature20261120T0806 a sosa:Observation .
+
+tep:ReadingReactor1Temperature20261120T0809 a sosa:Observation .
+
+tep:ReadingReactor1Temperature20261120T0812 a sosa:Observation .
+
+tep:ReadingReactor1Temperature20261120T0815 a sosa:Observation .
+
+tep:ReadingReactor1Temperature20261120T0818 a sosa:Observation .
+
+tep:ReadingReactor1Temperature20261120T0821 a sosa:Observation .
+
+tep:ReadingReactor1Temperature20261120T0824 a sosa:Observation .
+
+tep:ReadingReactor1Temperature20261120T0827 a sosa:Observation .
+
+tep:ReadingReactor1Temperature20261120T0830 a sosa:Observation .
+
+tep:ReadingReactor1Temperature20261120T0833 a sosa:Observation .
+
+tep:ReadingReactor1Temperature20261120T0836 a sosa:Observation .
+
+tep:ReadingReactor1Temperature20261120T0839 a sosa:Observation .
+
+tep:ReadingReactor1Temperature20261120T0842 a sosa:Observation,
+        pmo:HighTemperatureReading .
+
+tep:ReadingReactor1Temperature20261120T0845 a sosa:Observation,
+        pmo:HighTemperatureReading .
+
+tep:ReadingReactor1Temperature20261120T0848 a sosa:Observation,
+        pmo:HighTemperatureReading .
+
+tep:ReadingReactor1Temperature20261120T0851 a sosa:Observation,
+        pmo:HighTemperatureReading .
+
+tep:ReadingReactor1Temperature20261120T0854 a sosa:Observation,
+        pmo:HighTemperatureReading .
+
+tep:ReadingReactor1Temperature20261120T0857 a sosa:Observation,
+        pmo:HighTemperatureReading .
+
+tep:ReadingReactor1Temperature20261120T0900 a sosa:Observation,
+        pmo:HighTemperatureReading .
+
+tep:ReadingReactor1Temperature20261120T0903 a sosa:Observation .
+
+tep:ReadingReactor1Temperature20261120T0906 a sosa:Observation .
+
+tep:ReadingReactor1Temperature20261120T0909 a sosa:Observation .
+
+tep:ReadingReactor1Temperature20261120T0912 a sosa:Observation .
+
+tep:ReadingReactor1Temperature20261120T0915 a sosa:Observation .
+
+tep:ReadingReactor1Temperature20261120T0918 a sosa:Observation .
+
+tep:ReadingReactor1Temperature20261120T0921 a sosa:Observation .
+
+tep:ReadingReactor1Temperature20261120T0924 a sosa:Observation .
+
+tep:ReadingReactor1Temperature20261120T0927 a sosa:Observation .
+
+tep:ReadingReactor1Temperature20261120T0930 a sosa:Observation .
+
+tep:ReadingReactor1Temperature20261120T0933 a sosa:Observation .
+
+tep:ReadingReactor1Temperature20261120T0936 a sosa:Observation .
+
+tep:ReadingReactor1Temperature20261120T0939 a sosa:Observation .
+
+tep:ReadingReactor1Temperature20261120T0942 a sosa:Observation .
+
+tep:ReadingReactor1Temperature20261120T0945 a sosa:Observation .
+
+tep:ReadingReactor1Temperature20261120T0948 a sosa:Observation .
+
+tep:ReadingReactor1Temperature20261120T0951 a sosa:Observation .
+
+tep:ReadingReactor1Temperature20261120T0954 a sosa:Observation .
+
+tep:ReadingReactor1Temperature20261120T0957 a sosa:Observation .
+
+tep:ReadingReactor1Temperature20261120T1000 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1Power20261120T0800 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1Power20261120T0803 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1Power20261120T0806 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1Power20261120T0809 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1Power20261120T0812 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1Power20261120T0815 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1Power20261120T0818 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1Power20261120T0821 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1Power20261120T0824 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1Power20261120T0827 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1Power20261120T0830 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1Power20261120T0833 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1Power20261120T0836 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1Power20261120T0839 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1Power20261120T0842 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1Power20261120T0845 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1Power20261120T0848 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1Power20261120T0851 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1Power20261120T0854 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1Power20261120T0857 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1Power20261120T0900 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1Power20261120T0903 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1Power20261120T0906 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1Power20261120T0909 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1Power20261120T0912 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1Power20261120T0915 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1Power20261120T0918 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1Power20261120T0921 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1Power20261120T0924 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1Power20261120T0927 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1Power20261120T0930 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1Power20261120T0933 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1Power20261120T0936 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1Power20261120T0939 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1Power20261120T0942 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1Power20261120T0945 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1Power20261120T0948 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1Power20261120T0951 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1Power20261120T0954 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1Power20261120T0957 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1Power20261120T1000 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1RecycleFlow20261120T0800 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1RecycleFlow20261120T0803 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1RecycleFlow20261120T0806 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1RecycleFlow20261120T0809 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1RecycleFlow20261120T0812 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1RecycleFlow20261120T0815 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1RecycleFlow20261120T0818 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1RecycleFlow20261120T0821 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1RecycleFlow20261120T0824 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1RecycleFlow20261120T0827 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1RecycleFlow20261120T0830 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1RecycleFlow20261120T0833 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1RecycleFlow20261120T0836 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1RecycleFlow20261120T0839 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1RecycleFlow20261120T0842 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1RecycleFlow20261120T0845 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1RecycleFlow20261120T0848 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1RecycleFlow20261120T0851 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1RecycleFlow20261120T0854 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1RecycleFlow20261120T0857 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1RecycleFlow20261120T0900 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1RecycleFlow20261120T0903 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1RecycleFlow20261120T0906 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1RecycleFlow20261120T0909 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1RecycleFlow20261120T0912 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1RecycleFlow20261120T0915 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1RecycleFlow20261120T0918 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1RecycleFlow20261120T0921 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1RecycleFlow20261120T0924 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1RecycleFlow20261120T0927 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1RecycleFlow20261120T0930 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1RecycleFlow20261120T0933 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1RecycleFlow20261120T0936 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1RecycleFlow20261120T0939 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1RecycleFlow20261120T0942 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1RecycleFlow20261120T0945 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1RecycleFlow20261120T0948 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1RecycleFlow20261120T0951 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1RecycleFlow20261120T0954 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1RecycleFlow20261120T0957 a sosa:Observation .
+
+tep:ReadingRecycleCompressor1RecycleFlow20261120T1000 a sosa:Observation .
+
+tep:ReadingSeparator1Level20261120T0800 a sosa:Observation .
+
+tep:ReadingSeparator1Level20261120T0803 a sosa:Observation .
+
+tep:ReadingSeparator1Level20261120T0806 a sosa:Observation .
+
+tep:ReadingSeparator1Level20261120T0809 a sosa:Observation .
+
+tep:ReadingSeparator1Level20261120T0812 a sosa:Observation .
+
+tep:ReadingSeparator1Level20261120T0815 a sosa:Observation .
+
+tep:ReadingSeparator1Level20261120T0818 a sosa:Observation .
+
+tep:ReadingSeparator1Level20261120T0821 a sosa:Observation .
+
+tep:ReadingSeparator1Level20261120T0824 a sosa:Observation .
+
+tep:ReadingSeparator1Level20261120T0827 a sosa:Observation .
+
+tep:ReadingSeparator1Level20261120T0830 a sosa:Observation .
+
+tep:ReadingSeparator1Level20261120T0833 a sosa:Observation .
+
+tep:ReadingSeparator1Level20261120T0836 a sosa:Observation .
+
+tep:ReadingSeparator1Level20261120T0839 a sosa:Observation .
+
+tep:ReadingSeparator1Level20261120T0842 a sosa:Observation .
+
+tep:ReadingSeparator1Level20261120T0845 a sosa:Observation .
+
+tep:ReadingSeparator1Level20261120T0848 a sosa:Observation .
+
+tep:ReadingSeparator1Level20261120T0851 a sosa:Observation .
+
+tep:ReadingSeparator1Level20261120T0854 a sosa:Observation .
+
+tep:ReadingSeparator1Level20261120T0857 a sosa:Observation .
+
+tep:ReadingSeparator1Level20261120T0900 a sosa:Observation .
+
+tep:ReadingSeparator1Level20261120T0903 a sosa:Observation .
+
+tep:ReadingSeparator1Level20261120T0906 a sosa:Observation .
+
+tep:ReadingSeparator1Level20261120T0909 a sosa:Observation .
+
+tep:ReadingSeparator1Level20261120T0912 a sosa:Observation .
+
+tep:ReadingSeparator1Level20261120T0915 a sosa:Observation .
+
+tep:ReadingSeparator1Level20261120T0918 a sosa:Observation .
+
+tep:ReadingSeparator1Level20261120T0921 a sosa:Observation .
+
+tep:ReadingSeparator1Level20261120T0924 a sosa:Observation .
+
+tep:ReadingSeparator1Level20261120T0927 a sosa:Observation .
+
+tep:ReadingSeparator1Level20261120T0930 a sosa:Observation .
+
+tep:ReadingSeparator1Level20261120T0933 a sosa:Observation .
+
+tep:ReadingSeparator1Level20261120T0936 a sosa:Observation .
+
+tep:ReadingSeparator1Level20261120T0939 a sosa:Observation .
+
+tep:ReadingSeparator1Level20261120T0942 a sosa:Observation .
+
+tep:ReadingSeparator1Level20261120T0945 a sosa:Observation .
+
+tep:ReadingSeparator1Level20261120T0948 a sosa:Observation .
+
+tep:ReadingSeparator1Level20261120T0951 a sosa:Observation .
+
+tep:ReadingSeparator1Level20261120T0954 a sosa:Observation .
+
+tep:ReadingSeparator1Level20261120T0957 a sosa:Observation .
+
+tep:ReadingSeparator1Level20261120T1000 a sosa:Observation .
+
+tep:ReadingSeparator1Pressure20261120T0800 a sosa:Observation .
+
+tep:ReadingSeparator1Pressure20261120T0803 a sosa:Observation .
+
+tep:ReadingSeparator1Pressure20261120T0806 a sosa:Observation .
+
+tep:ReadingSeparator1Pressure20261120T0809 a sosa:Observation .
+
+tep:ReadingSeparator1Pressure20261120T0812 a sosa:Observation .
+
+tep:ReadingSeparator1Pressure20261120T0815 a sosa:Observation .
+
+tep:ReadingSeparator1Pressure20261120T0818 a sosa:Observation .
+
+tep:ReadingSeparator1Pressure20261120T0821 a sosa:Observation .
+
+tep:ReadingSeparator1Pressure20261120T0824 a sosa:Observation .
+
+tep:ReadingSeparator1Pressure20261120T0827 a sosa:Observation .
+
+tep:ReadingSeparator1Pressure20261120T0830 a sosa:Observation .
+
+tep:ReadingSeparator1Pressure20261120T0833 a sosa:Observation .
+
+tep:ReadingSeparator1Pressure20261120T0836 a sosa:Observation .
+
+tep:ReadingSeparator1Pressure20261120T0839 a sosa:Observation .
+
+tep:ReadingSeparator1Pressure20261120T0842 a sosa:Observation .
+
+tep:ReadingSeparator1Pressure20261120T0845 a sosa:Observation .
+
+tep:ReadingSeparator1Pressure20261120T0848 a sosa:Observation .
+
+tep:ReadingSeparator1Pressure20261120T0851 a sosa:Observation .
+
+tep:ReadingSeparator1Pressure20261120T0854 a sosa:Observation .
+
+tep:ReadingSeparator1Pressure20261120T0857 a sosa:Observation .
+
+tep:ReadingSeparator1Pressure20261120T0900 a sosa:Observation .
+
+tep:ReadingSeparator1Pressure20261120T0903 a sosa:Observation .
+
+tep:ReadingSeparator1Pressure20261120T0906 a sosa:Observation .
+
+tep:ReadingSeparator1Pressure20261120T0909 a sosa:Observation .
+
+tep:ReadingSeparator1Pressure20261120T0912 a sosa:Observation .
+
+tep:ReadingSeparator1Pressure20261120T0915 a sosa:Observation .
+
+tep:ReadingSeparator1Pressure20261120T0918 a sosa:Observation .
+
+tep:ReadingSeparator1Pressure20261120T0921 a sosa:Observation .
+
+tep:ReadingSeparator1Pressure20261120T0924 a sosa:Observation .
+
+tep:ReadingSeparator1Pressure20261120T0927 a sosa:Observation .
+
+tep:ReadingSeparator1Pressure20261120T0930 a sosa:Observation .
+
+tep:ReadingSeparator1Pressure20261120T0933 a sosa:Observation .
+
+tep:ReadingSeparator1Pressure20261120T0936 a sosa:Observation .
+
+tep:ReadingSeparator1Pressure20261120T0939 a sosa:Observation .
+
+tep:ReadingSeparator1Pressure20261120T0942 a sosa:Observation .
+
+tep:ReadingSeparator1Pressure20261120T0945 a sosa:Observation .
+
+tep:ReadingSeparator1Pressure20261120T0948 a sosa:Observation .
+
+tep:ReadingSeparator1Pressure20261120T0951 a sosa:Observation .
+
+tep:ReadingSeparator1Pressure20261120T0954 a sosa:Observation .
+
+tep:ReadingSeparator1Pressure20261120T0957 a sosa:Observation .
+
+tep:ReadingSeparator1Pressure20261120T1000 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeComponentA20261120T0800 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeComponentA20261120T0803 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeComponentA20261120T0806 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeComponentA20261120T0809 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeComponentA20261120T0812 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeComponentA20261120T0815 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeComponentA20261120T0818 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeComponentA20261120T0821 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeComponentA20261120T0824 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeComponentA20261120T0827 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeComponentA20261120T0830 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeComponentA20261120T0833 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeComponentA20261120T0836 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeComponentA20261120T0839 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeComponentA20261120T0842 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeComponentA20261120T0845 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeComponentA20261120T0848 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeComponentA20261120T0851 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeComponentA20261120T0854 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeComponentA20261120T0857 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeComponentA20261120T0900 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeComponentA20261120T0903 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeComponentA20261120T0906 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeComponentA20261120T0909 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeComponentA20261120T0912 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeComponentA20261120T0915 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeComponentA20261120T0918 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeComponentA20261120T0921 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeComponentA20261120T0924 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeComponentA20261120T0927 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeComponentA20261120T0930 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeComponentA20261120T0933 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeComponentA20261120T0936 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeComponentA20261120T0939 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeComponentA20261120T0942 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeComponentA20261120T0945 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeComponentA20261120T0948 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeComponentA20261120T0951 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeComponentA20261120T0954 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeComponentA20261120T0957 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeComponentA20261120T1000 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeRate20261120T0800 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeRate20261120T0803 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeRate20261120T0806 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeRate20261120T0809 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeRate20261120T0812 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeRate20261120T0815 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeRate20261120T0818 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeRate20261120T0821 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeRate20261120T0824 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeRate20261120T0827 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeRate20261120T0830 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeRate20261120T0833 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeRate20261120T0836 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeRate20261120T0839 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeRate20261120T0842 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeRate20261120T0845 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeRate20261120T0848 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeRate20261120T0851 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeRate20261120T0854 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeRate20261120T0857 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeRate20261120T0900 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeRate20261120T0903 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeRate20261120T0906 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeRate20261120T0909 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeRate20261120T0912 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeRate20261120T0915 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeRate20261120T0918 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeRate20261120T0921 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeRate20261120T0924 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeRate20261120T0927 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeRate20261120T0930 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeRate20261120T0933 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeRate20261120T0936 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeRate20261120T0939 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeRate20261120T0942 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeRate20261120T0945 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeRate20261120T0948 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeRate20261120T0951 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeRate20261120T0954 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeRate20261120T0957 a sosa:Observation .
+
+tep:ReadingSeparator1PurgeRate20261120T1000 a sosa:Observation .
+
+tep:ReadingSeparator1Temperature20261120T0800 a sosa:Observation .
+
+tep:ReadingSeparator1Temperature20261120T0803 a sosa:Observation .
+
+tep:ReadingSeparator1Temperature20261120T0806 a sosa:Observation .
+
+tep:ReadingSeparator1Temperature20261120T0809 a sosa:Observation .
+
+tep:ReadingSeparator1Temperature20261120T0812 a sosa:Observation .
+
+tep:ReadingSeparator1Temperature20261120T0815 a sosa:Observation .
+
+tep:ReadingSeparator1Temperature20261120T0818 a sosa:Observation .
+
+tep:ReadingSeparator1Temperature20261120T0821 a sosa:Observation .
+
+tep:ReadingSeparator1Temperature20261120T0824 a sosa:Observation .
+
+tep:ReadingSeparator1Temperature20261120T0827 a sosa:Observation .
+
+tep:ReadingSeparator1Temperature20261120T0830 a sosa:Observation .
+
+tep:ReadingSeparator1Temperature20261120T0833 a sosa:Observation .
+
+tep:ReadingSeparator1Temperature20261120T0836 a sosa:Observation .
+
+tep:ReadingSeparator1Temperature20261120T0839 a sosa:Observation .
+
+tep:ReadingSeparator1Temperature20261120T0842 a sosa:Observation .
+
+tep:ReadingSeparator1Temperature20261120T0845 a sosa:Observation .
+
+tep:ReadingSeparator1Temperature20261120T0848 a sosa:Observation .
+
+tep:ReadingSeparator1Temperature20261120T0851 a sosa:Observation .
+
+tep:ReadingSeparator1Temperature20261120T0854 a sosa:Observation .
+
+tep:ReadingSeparator1Temperature20261120T0857 a sosa:Observation .
+
+tep:ReadingSeparator1Temperature20261120T0900 a sosa:Observation .
+
+tep:ReadingSeparator1Temperature20261120T0903 a sosa:Observation .
+
+tep:ReadingSeparator1Temperature20261120T0906 a sosa:Observation .
+
+tep:ReadingSeparator1Temperature20261120T0909 a sosa:Observation .
+
+tep:ReadingSeparator1Temperature20261120T0912 a sosa:Observation .
+
+tep:ReadingSeparator1Temperature20261120T0915 a sosa:Observation .
+
+tep:ReadingSeparator1Temperature20261120T0918 a sosa:Observation .
+
+tep:ReadingSeparator1Temperature20261120T0921 a sosa:Observation .
+
+tep:ReadingSeparator1Temperature20261120T0924 a sosa:Observation .
+
+tep:ReadingSeparator1Temperature20261120T0927 a sosa:Observation .
+
+tep:ReadingSeparator1Temperature20261120T0930 a sosa:Observation .
+
+tep:ReadingSeparator1Temperature20261120T0933 a sosa:Observation .
+
+tep:ReadingSeparator1Temperature20261120T0936 a sosa:Observation .
+
+tep:ReadingSeparator1Temperature20261120T0939 a sosa:Observation .
+
+tep:ReadingSeparator1Temperature20261120T0942 a sosa:Observation .
+
+tep:ReadingSeparator1Temperature20261120T0945 a sosa:Observation .
+
+tep:ReadingSeparator1Temperature20261120T0948 a sosa:Observation .
+
+tep:ReadingSeparator1Temperature20261120T0951 a sosa:Observation .
+
+tep:ReadingSeparator1Temperature20261120T0954 a sosa:Observation .
+
+tep:ReadingSeparator1Temperature20261120T0957 a sosa:Observation .
+
+tep:ReadingSeparator1Temperature20261120T1000 a sosa:Observation .
+
+tep:ReadingSeparator1Underflow20261120T0800 a sosa:Observation .
+
+tep:ReadingSeparator1Underflow20261120T0803 a sosa:Observation .
+
+tep:ReadingSeparator1Underflow20261120T0806 a sosa:Observation .
+
+tep:ReadingSeparator1Underflow20261120T0809 a sosa:Observation .
+
+tep:ReadingSeparator1Underflow20261120T0812 a sosa:Observation .
+
+tep:ReadingSeparator1Underflow20261120T0815 a sosa:Observation .
+
+tep:ReadingSeparator1Underflow20261120T0818 a sosa:Observation .
+
+tep:ReadingSeparator1Underflow20261120T0821 a sosa:Observation .
+
+tep:ReadingSeparator1Underflow20261120T0824 a sosa:Observation .
+
+tep:ReadingSeparator1Underflow20261120T0827 a sosa:Observation .
+
+tep:ReadingSeparator1Underflow20261120T0830 a sosa:Observation .
+
+tep:ReadingSeparator1Underflow20261120T0833 a sosa:Observation .
+
+tep:ReadingSeparator1Underflow20261120T0836 a sosa:Observation .
+
+tep:ReadingSeparator1Underflow20261120T0839 a sosa:Observation .
+
+tep:ReadingSeparator1Underflow20261120T0842 a sosa:Observation .
+
+tep:ReadingSeparator1Underflow20261120T0845 a sosa:Observation .
+
+tep:ReadingSeparator1Underflow20261120T0848 a sosa:Observation .
+
+tep:ReadingSeparator1Underflow20261120T0851 a sosa:Observation .
+
+tep:ReadingSeparator1Underflow20261120T0854 a sosa:Observation .
+
+tep:ReadingSeparator1Underflow20261120T0857 a sosa:Observation .
+
+tep:ReadingSeparator1Underflow20261120T0900 a sosa:Observation .
+
+tep:ReadingSeparator1Underflow20261120T0903 a sosa:Observation .
+
+tep:ReadingSeparator1Underflow20261120T0906 a sosa:Observation .
+
+tep:ReadingSeparator1Underflow20261120T0909 a sosa:Observation .
+
+tep:ReadingSeparator1Underflow20261120T0912 a sosa:Observation .
+
+tep:ReadingSeparator1Underflow20261120T0915 a sosa:Observation .
+
+tep:ReadingSeparator1Underflow20261120T0918 a sosa:Observation .
+
+tep:ReadingSeparator1Underflow20261120T0921 a sosa:Observation .
+
+tep:ReadingSeparator1Underflow20261120T0924 a sosa:Observation .
+
+tep:ReadingSeparator1Underflow20261120T0927 a sosa:Observation .
+
+tep:ReadingSeparator1Underflow20261120T0930 a sosa:Observation .
+
+tep:ReadingSeparator1Underflow20261120T0933 a sosa:Observation .
+
+tep:ReadingSeparator1Underflow20261120T0936 a sosa:Observation .
+
+tep:ReadingSeparator1Underflow20261120T0939 a sosa:Observation .
+
+tep:ReadingSeparator1Underflow20261120T0942 a sosa:Observation .
+
+tep:ReadingSeparator1Underflow20261120T0945 a sosa:Observation .
+
+tep:ReadingSeparator1Underflow20261120T0948 a sosa:Observation .
+
+tep:ReadingSeparator1Underflow20261120T0951 a sosa:Observation .
+
+tep:ReadingSeparator1Underflow20261120T0954 a sosa:Observation .
+
+tep:ReadingSeparator1Underflow20261120T0957 a sosa:Observation .
+
+tep:ReadingSeparator1Underflow20261120T1000 a sosa:Observation .
+
+tep:RecycleCompressor1FlowController a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        pmo:Instrument,
+        pmo:PhysicalAsset ;
+    pmo:manufacturedBy <http://dbpedia.org/resource/Honeywell> .
+
+tep:RecycleCompressor1PowerTag pmo:isTagOf tep:RecycleCompressor1PowerSensor .
+
+tep:RecycleCompressor1RecycleFlowTag pmo:isTagOf tep:RecycleCompressor1RecycleFlowSensor .
+
+tep:RecycleCompressor1RecycleValveTag pmo:isTagOf tep:RecycleCompressor1RecycleValve .
+
+tep:RecycleCompressor1Repair a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Event>,
+        prov:Activity,
+        pmo:MaintenanceEvent .
+
+tep:Separator1LevelController a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        pmo:Instrument,
+        pmo:PhysicalAsset ;
+    pmo:manufacturedBy <http://dbpedia.org/resource/Honeywell> .
+
+tep:Separator1LevelLoop a pmo:CompleteControlLoop .
+
+tep:Separator1LevelSensorCalibration a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Event>,
+        prov:Activity,
+        pmo:MaintenanceEvent .
+
+tep:Separator1LevelTag pmo:isTagOf tep:Separator1LevelSensor .
+
+tep:Separator1PressureTag pmo:isTagOf tep:Separator1PressureSensor .
+
+tep:Separator1PurgeComponentATag pmo:isTagOf tep:Separator1PurgeAnalyser .
+
+tep:Separator1PurgeRateTag pmo:isTagOf tep:Separator1PurgeRateSensor .
+
+tep:Separator1PurgeValveTag pmo:isTagOf tep:Separator1PurgeValve .
+
+tep:Separator1TemperatureController a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        pmo:Instrument,
+        pmo:PhysicalAsset ;
+    pmo:manufacturedBy <http://dbpedia.org/resource/Honeywell> .
+
+tep:Separator1TemperatureLoop a pmo:CompleteControlLoop,
+        pmo:TemperatureLoop .
+
+tep:Separator1TemperatureTag pmo:isTagOf tep:Separator1TemperatureSensor .
+
+tep:Separator1UnderflowTag pmo:isTagOf tep:Separator1UnderflowSensor .
+
+tep:Separator1UnderflowValveTag pmo:isTagOf tep:Separator1UnderflowValve .
+
+tep:Siemens a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Organization>,
+        schema:Organization .
+
+tep:Yokogawa a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Organization>,
+        schema:Organization .
+
+pmo:CriticalAsset rdfs:subClassOf <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        sosa:FeatureOfInterest,
+        pmo:Equipment,
+        pmo:PhysicalAsset .
+
+pmo:HeatExchanger rdfs:subClassOf <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        sosa:FeatureOfInterest,
+        pmo:PhysicalAsset .
+
+pmo:HighPriorityAlarm rdfs:subClassOf <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Event>,
+        pmo:Alarm .
+
+pmo:RotatingEquipment rdfs:subClassOf <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        sosa:FeatureOfInterest,
+        pmo:PhysicalAsset .
+
+tep:AlarmReactor1CoolingWaterOutletTemperatureHighLimit20261120T0842 a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Event> .
+
+tep:AlarmReactor1PressureHighLimit20261120T0842 a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Event> .
+
+tep:AlarmReactor1TemperatureHighHighLimit20261120T0839 a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Event>,
+        pmo:HighPriorityAlarm .
+
+tep:AlarmReactor1TemperatureHighLimit20261120T0833 a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Event> .
+
+tep:Condenser1CoolingWaterOutletTemperatureSensor a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        sosa:Sensor,
+        pmo:Instrument,
+        pmo:PhysicalAsset,
+        pmo:TemperatureSensor ;
+    sosa:observes tep:Condenser1CoolingWaterOutletTemperature ;
+    pmo:isAttachedTo tep:Condenser1 ;
+    pmo:manufacturedBy <http://dbpedia.org/resource/Yokogawa_Electric> .
+
+tep:Condenser1CoolingWaterValve a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        sosa:Actuator,
+        pmo:Actuator,
+        pmo:Instrument,
+        pmo:PhysicalAsset ;
+    pmo:manufacturedBy <http://dbpedia.org/resource/Emerson_Electric> .
+
+tep:ProductStripper1LevelSensor a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        sosa:Sensor,
+        pmo:Instrument,
+        pmo:LevelSensor,
+        pmo:PhysicalAsset ;
+    sosa:observes tep:ProductStripper1Level ;
+    pmo:isAttachedTo tep:ProductStripper1 ;
+    pmo:manufacturedBy <http://dbpedia.org/resource/Siemens> .
+
+tep:ProductStripper1PressureSensor a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        sosa:Sensor,
+        pmo:Instrument,
+        pmo:PhysicalAsset,
+        pmo:PressureSensor ;
+    sosa:observes tep:ProductStripper1Pressure ;
+    pmo:isAttachedTo tep:ProductStripper1 ;
+    pmo:manufacturedBy <http://dbpedia.org/resource/Yokogawa_Electric> .
+
+tep:ProductStripper1ProductAnalyser a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        sosa:Sensor,
+        pmo:Analyser,
+        pmo:Instrument,
+        pmo:PhysicalAsset ;
+    sosa:observes tep:ProductStripper1ProductComponentD ;
+    pmo:isAttachedTo tep:ProductStripper1 ;
+    pmo:manufacturedBy <http://dbpedia.org/resource/Siemens> .
+
+tep:ProductStripper1ProductValve a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        sosa:Actuator,
+        pmo:Actuator,
+        pmo:Instrument,
+        pmo:PhysicalAsset ;
+    pmo:manufacturedBy <http://dbpedia.org/resource/Emerson_Electric> .
+
+tep:ProductStripper1SteamFlowSensor a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        sosa:Sensor,
+        pmo:FlowSensor,
+        pmo:Instrument,
+        pmo:PhysicalAsset ;
+    sosa:observes tep:ProductStripper1SteamFlow ;
+    pmo:isAttachedTo tep:ProductStripper1 ;
+    pmo:manufacturedBy <http://dbpedia.org/resource/Emerson_Electric> .
+
+tep:ProductStripper1SteamValve a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        sosa:Actuator,
+        pmo:Actuator,
+        pmo:Instrument,
+        pmo:PhysicalAsset ;
+    pmo:manufacturedBy <http://dbpedia.org/resource/Emerson_Electric> .
+
+tep:ProductStripper1TemperatureSensor a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        sosa:Sensor,
+        pmo:Instrument,
+        pmo:PhysicalAsset,
+        pmo:TemperatureSensor ;
+    sosa:observes tep:ProductStripper1Temperature ;
+    pmo:isAttachedTo tep:ProductStripper1 ;
+    pmo:manufacturedBy <http://dbpedia.org/resource/Yokogawa_Electric> .
+
+tep:ProductStripper1UnderflowSensor a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        sosa:Sensor,
+        pmo:FlowSensor,
+        pmo:Instrument,
+        pmo:PhysicalAsset ;
+    sosa:observes tep:ProductStripper1Underflow ;
+    pmo:isAttachedTo tep:ProductStripper1 ;
+    pmo:manufacturedBy <http://dbpedia.org/resource/Emerson_Electric> .
+
+tep:Reactor1AFeedFlowSensor a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        sosa:Sensor,
+        pmo:FlowSensor,
+        pmo:Instrument,
+        pmo:PhysicalAsset ;
+    sosa:observes tep:Reactor1AFeedFlow ;
+    pmo:isAttachedTo tep:Reactor1 ;
+    pmo:manufacturedBy <http://dbpedia.org/resource/Emerson_Electric> .
+
+tep:Reactor1CoolingWaterOutletTemperatureSensor a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        sosa:Sensor,
+        pmo:Instrument,
+        pmo:PhysicalAsset,
+        pmo:TemperatureSensor ;
+    sosa:observes tep:Reactor1CoolingWaterOutletTemperature ;
+    pmo:isAttachedTo tep:Reactor1 ;
+    pmo:manufacturedBy <http://dbpedia.org/resource/Yokogawa_Electric> .
+
+tep:Reactor1CoolingWaterValve a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        sosa:Actuator,
+        pmo:Actuator,
+        pmo:Instrument,
+        pmo:PhysicalAsset ;
+    pmo:manufacturedBy <http://dbpedia.org/resource/Emerson_Electric> .
+
+tep:Reactor1DFeedFlowSensor a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        sosa:Sensor,
+        pmo:FlowSensor,
+        pmo:Instrument,
+        pmo:PhysicalAsset ;
+    sosa:observes tep:Reactor1DFeedFlow ;
+    pmo:isAttachedTo tep:Reactor1 ;
+    pmo:manufacturedBy <http://dbpedia.org/resource/Emerson_Electric> .
+
+tep:Reactor1EFeedFlowSensor a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        sosa:Sensor,
+        pmo:FlowSensor,
+        pmo:Instrument,
+        pmo:PhysicalAsset ;
+    sosa:observes tep:Reactor1EFeedFlow ;
+    pmo:isAttachedTo tep:Reactor1 ;
+    pmo:manufacturedBy <http://dbpedia.org/resource/Emerson_Electric> .
+
+tep:Reactor1FeedAnalyser a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        sosa:Sensor,
+        pmo:Analyser,
+        pmo:Instrument,
+        pmo:PhysicalAsset ;
+    sosa:observes tep:Reactor1FeedComponentA ;
+    pmo:isAttachedTo tep:Reactor1 ;
+    pmo:manufacturedBy <http://dbpedia.org/resource/Siemens> .
+
+tep:Reactor1FeedRateSensor a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        sosa:Sensor,
+        pmo:FlowSensor,
+        pmo:Instrument,
+        pmo:PhysicalAsset ;
+    sosa:observes tep:Reactor1FeedRate ;
+    pmo:isAttachedTo tep:Reactor1 ;
+    pmo:manufacturedBy <http://dbpedia.org/resource/Emerson_Electric> .
+
+tep:Reactor1LevelSensor a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        sosa:Sensor,
+        pmo:Instrument,
+        pmo:LevelSensor,
+        pmo:PhysicalAsset ;
+    sosa:observes tep:Reactor1Level ;
+    pmo:isAttachedTo tep:Reactor1 ;
+    pmo:manufacturedBy <http://dbpedia.org/resource/Siemens> .
+
+tep:Reactor1PressureSensor a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        sosa:Sensor,
+        pmo:Instrument,
+        pmo:PhysicalAsset,
+        pmo:PressureSensor ;
+    sosa:observes tep:Reactor1Pressure ;
+    pmo:isAttachedTo tep:Reactor1 ;
+    pmo:manufacturedBy <http://dbpedia.org/resource/Yokogawa_Electric> .
+
+tep:Reactor1TemperatureSensor a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        sosa:Sensor,
+        pmo:Instrument,
+        pmo:PhysicalAsset,
+        pmo:TemperatureSensor ;
+    sosa:observes tep:Reactor1Temperature ;
+    pmo:isAttachedTo tep:Reactor1 ;
+    pmo:manufacturedBy <http://dbpedia.org/resource/Yokogawa_Electric> .
+
+tep:RecycleArea pmo:hasPart tep:RecycleCompressor1 .
+
+tep:RecycleCompressor1PowerSensor a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        sosa:Sensor,
+        pmo:Instrument,
+        pmo:PhysicalAsset ;
+    sosa:observes tep:RecycleCompressor1Power ;
+    pmo:isAttachedTo tep:RecycleCompressor1 ;
+    pmo:manufacturedBy <http://dbpedia.org/resource/Honeywell> .
+
+tep:RecycleCompressor1RecycleFlowSensor a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        sosa:Sensor,
+        pmo:FlowSensor,
+        pmo:Instrument,
+        pmo:PhysicalAsset ;
+    sosa:observes tep:RecycleCompressor1RecycleFlow ;
+    pmo:isAttachedTo tep:RecycleCompressor1 ;
+    pmo:manufacturedBy <http://dbpedia.org/resource/Emerson_Electric> .
+
+tep:RecycleCompressor1RecycleValve a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        sosa:Actuator,
+        pmo:Actuator,
+        pmo:Instrument,
+        pmo:PhysicalAsset ;
+    pmo:manufacturedBy <http://dbpedia.org/resource/Emerson_Electric> .
+
+tep:SeparationArea pmo:hasPart tep:Condenser1,
+        tep:Separator1 .
+
+tep:Separator1LevelSensor a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        sosa:Sensor,
+        pmo:Instrument,
+        pmo:LevelSensor,
+        pmo:PhysicalAsset ;
+    sosa:observes tep:Separator1Level ;
+    pmo:isAttachedTo tep:Separator1 ;
+    pmo:manufacturedBy <http://dbpedia.org/resource/Siemens> .
+
+tep:Separator1PressureSensor a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        sosa:Sensor,
+        pmo:Instrument,
+        pmo:PhysicalAsset,
+        pmo:PressureSensor ;
+    sosa:observes tep:Separator1Pressure ;
+    pmo:isAttachedTo tep:Separator1 ;
+    pmo:manufacturedBy <http://dbpedia.org/resource/Yokogawa_Electric> .
+
+tep:Separator1PurgeAnalyser a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        sosa:Sensor,
+        pmo:Analyser,
+        pmo:Instrument,
+        pmo:PhysicalAsset ;
+    sosa:observes tep:Separator1PurgeComponentA ;
+    pmo:isAttachedTo tep:Separator1 ;
+    pmo:manufacturedBy <http://dbpedia.org/resource/Siemens> .
+
+tep:Separator1PurgeRateSensor a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        sosa:Sensor,
+        pmo:FlowSensor,
+        pmo:Instrument,
+        pmo:PhysicalAsset ;
+    sosa:observes tep:Separator1PurgeRate ;
+    pmo:isAttachedTo tep:Separator1 ;
+    pmo:manufacturedBy <http://dbpedia.org/resource/Emerson_Electric> .
+
+tep:Separator1PurgeValve a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        sosa:Actuator,
+        pmo:Actuator,
+        pmo:Instrument,
+        pmo:PhysicalAsset ;
+    pmo:manufacturedBy <http://dbpedia.org/resource/Emerson_Electric> .
+
+tep:Separator1TemperatureSensor a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        sosa:Sensor,
+        pmo:Instrument,
+        pmo:PhysicalAsset,
+        pmo:TemperatureSensor ;
+    sosa:observes tep:Separator1Temperature ;
+    pmo:isAttachedTo tep:Separator1 ;
+    pmo:manufacturedBy <http://dbpedia.org/resource/Yokogawa_Electric> .
+
+tep:Separator1UnderflowSensor a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        sosa:Sensor,
+        pmo:FlowSensor,
+        pmo:Instrument,
+        pmo:PhysicalAsset ;
+    sosa:observes tep:Separator1Underflow ;
+    pmo:isAttachedTo tep:Separator1 ;
+    pmo:manufacturedBy <http://dbpedia.org/resource/Emerson_Electric> .
+
+tep:Separator1UnderflowValve a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        sosa:Actuator,
+        pmo:Actuator,
+        pmo:Instrument,
+        pmo:PhysicalAsset ;
+    pmo:manufacturedBy <http://dbpedia.org/resource/Emerson_Electric> .
+
+tep:StrippingArea pmo:hasPart tep:ProductStripper1 .
+
+tep:Condenser1CoolingWaterOutletTemperature a sosa:ObservableProperty,
+        pmo:ObservableProperty .
+
+tep:ProductStripper1Level a sosa:ObservableProperty,
+        pmo:ObservableProperty .
+
+tep:ProductStripper1Pressure a sosa:ObservableProperty,
+        pmo:ObservableProperty .
+
+tep:ProductStripper1ProductComponentD a sosa:ObservableProperty,
+        pmo:ObservableProperty .
+
+tep:ProductStripper1SteamFlow a sosa:ObservableProperty,
+        pmo:ObservableProperty .
+
+tep:ProductStripper1Temperature a sosa:ObservableProperty,
+        pmo:ObservableProperty .
+
+tep:ProductStripper1Underflow a sosa:ObservableProperty,
+        pmo:ObservableProperty .
+
+tep:ReactionArea pmo:hasPart tep:Reactor1,
+        tep:Reactor1CoolingBundle .
+
+tep:Reactor1AFeedFlow a sosa:ObservableProperty,
+        pmo:ObservableProperty .
+
+tep:Reactor1CoolingWaterOutletTemperature a sosa:ObservableProperty,
+        pmo:ObservableProperty .
+
+tep:Reactor1DFeedFlow a sosa:ObservableProperty,
+        pmo:ObservableProperty .
+
+tep:Reactor1EFeedFlow a sosa:ObservableProperty,
+        pmo:ObservableProperty .
+
+tep:Reactor1FeedComponentA a sosa:ObservableProperty,
+        pmo:ObservableProperty .
+
+tep:Reactor1FeedRate a sosa:ObservableProperty,
+        pmo:ObservableProperty .
+
+tep:Reactor1Level a sosa:ObservableProperty,
+        pmo:ObservableProperty .
+
+tep:Reactor1Pressure a sosa:ObservableProperty,
+        pmo:ObservableProperty .
+
+tep:Reactor1Temperature a sosa:ObservableProperty,
+        pmo:ObservableProperty .
+
+tep:RecycleCompressor1Power a sosa:ObservableProperty .
+
+tep:RecycleCompressor1RecycleFlow a sosa:ObservableProperty,
+        pmo:ObservableProperty .
+
+tep:Separator1Level a sosa:ObservableProperty,
+        pmo:ObservableProperty .
+
+tep:Separator1Pressure a sosa:ObservableProperty,
+        pmo:ObservableProperty .
+
+tep:Separator1PurgeComponentA a sosa:ObservableProperty,
+        pmo:ObservableProperty .
+
+tep:Separator1PurgeRate a sosa:ObservableProperty,
+        pmo:ObservableProperty .
+
+tep:Separator1Temperature a sosa:ObservableProperty,
+        pmo:ObservableProperty .
+
+tep:Separator1Underflow a sosa:ObservableProperty,
+        pmo:ObservableProperty .
+
+pmo:Analyser rdfs:subClassOf <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        sosa:Sensor,
+        pmo:Instrument,
+        pmo:PhysicalAsset,
+        pmo:Sensor .
+
+pmo:LevelSensor rdfs:subClassOf <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        sosa:Sensor,
+        pmo:Instrument,
+        pmo:PhysicalAsset,
+        pmo:Sensor .
+
+pmo:PressureSensor rdfs:subClassOf <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        sosa:Sensor,
+        pmo:Instrument,
+        pmo:PhysicalAsset,
+        pmo:Sensor .
+
+pmo:ProcessVessel rdfs:subClassOf <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        sosa:FeatureOfInterest,
+        pmo:PhysicalAsset .
+
+pmo:TemperatureLoop rdfs:subClassOf pmo:ControlLoop .
+
+tep:Reactor1CoolingBundle a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        sosa:FeatureOfInterest,
+        pmo:Equipment,
+        pmo:PhysicalAsset ;
+    pmo:isPartOf tep:ReactionArea,
+        tep:TennesseeEastmanPlant .
+
+tep:Condenser1 a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        sosa:FeatureOfInterest,
+        pmo:Equipment,
+        pmo:HeatExchanger,
+        pmo:MonitoredEquipment,
+        pmo:PhysicalAsset ;
+    pmo:isConnectedTo tep:Reactor1 ;
+    pmo:isPartOf tep:TennesseeEastmanPlant ;
+    pmo:monitorsProperty tep:Condenser1CoolingWaterOutletTemperature .
+
+pmo:MonitoredEquipment rdfs:subClassOf <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        sosa:FeatureOfInterest,
+        pmo:Equipment,
+        pmo:PhysicalAsset .
+
+pmo:Sensor rdfs:subClassOf <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        pmo:PhysicalAsset .
+
+pmo:TemperatureSensor rdfs:subClassOf <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        sosa:Sensor,
+        pmo:Instrument,
+        pmo:PhysicalAsset,
+        pmo:Sensor .
+
+tep:RecycleCompressor1 a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        sosa:FeatureOfInterest,
+        pmo:Equipment,
+        pmo:MonitoredEquipment,
+        pmo:PhysicalAsset,
+        pmo:RotatingEquipment ;
+    pmo:isConnectedTo tep:Separator1 ;
+    pmo:isPartOf tep:TennesseeEastmanPlant ;
+    pmo:monitorsProperty tep:RecycleCompressor1Power,
+        tep:RecycleCompressor1RecycleFlow .
+
+pmo:CompleteControlLoop rdfs:subClassOf pmo:ControlLoop .
+
+tep:TennesseeEastmanPlant pmo:hasPart tep:Condenser1,
+        tep:ProductStripper1,
+        tep:ReactionArea,
+        tep:Reactor1,
+        tep:Reactor1CoolingBundle,
+        tep:RecycleArea,
+        tep:RecycleCompressor1,
+        tep:SeparationArea,
+        tep:Separator1,
+        tep:StrippingArea .
+
+pmo:Actuator rdfs:subClassOf <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        pmo:PhysicalAsset .
+
+pmo:HighTemperatureReading rdfs:subClassOf sosa:Observation,
+        pmo:Observation .
+
+tep:ProductStripper1 a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        sosa:FeatureOfInterest,
+        pmo:Equipment,
+        pmo:MonitoredEquipment,
+        pmo:PhysicalAsset,
+        pmo:ProcessVessel ;
+    pmo:isConnectedTo tep:Separator1 ;
+    pmo:isPartOf tep:TennesseeEastmanPlant ;
+    pmo:monitorsProperty tep:ProductStripper1Level,
+        tep:ProductStripper1Pressure,
+        tep:ProductStripper1ProductComponentD,
+        tep:ProductStripper1SteamFlow,
+        tep:ProductStripper1Temperature,
+        tep:ProductStripper1Underflow .
+
+pmo:FlowSensor rdfs:subClassOf <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        sosa:Sensor,
+        pmo:Instrument,
+        pmo:PhysicalAsset,
+        pmo:Sensor .
+
+tep:Separator1 a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        sosa:FeatureOfInterest,
+        pmo:Equipment,
+        pmo:MonitoredEquipment,
+        pmo:PhysicalAsset,
+        pmo:ProcessVessel ;
+    pmo:isConnectedTo tep:Condenser1 ;
+    pmo:isPartOf tep:TennesseeEastmanPlant ;
+    pmo:monitorsProperty tep:Separator1Level,
+        tep:Separator1Pressure,
+        tep:Separator1PurgeComponentA,
+        tep:Separator1PurgeRate,
+        tep:Separator1Temperature,
+        tep:Separator1Underflow .
+
+tep:Reactor1 a <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject>,
+        sosa:FeatureOfInterest,
+        pmo:CriticalAsset,
+        pmo:Equipment,
+        pmo:MonitoredEquipment,
+        pmo:PhysicalAsset,
+        pmo:ProcessVessel ;
+    pmo:hasAlarm tep:AlarmReactor1CoolingWaterOutletTemperatureHighLimit20261120T0842,
+        tep:AlarmReactor1PressureHighLimit20261120T0842,
+        tep:AlarmReactor1TemperatureHighHighLimit20261120T0839,
+        tep:AlarmReactor1TemperatureHighLimit20261120T0833 ;
+    pmo:hasPart tep:Reactor1CoolingBundle ;
+    pmo:isConnectedTo tep:RecycleCompressor1 ;
+    pmo:isPartOf tep:TennesseeEastmanPlant ;
+    pmo:monitorsProperty tep:Reactor1AFeedFlow,
+        tep:Reactor1CoolingWaterOutletTemperature,
+        tep:Reactor1DFeedFlow,
+        tep:Reactor1EFeedFlow,
+        tep:Reactor1FeedComponentA,
+        tep:Reactor1FeedRate,
+        tep:Reactor1Level,
+        tep:Reactor1Pressure,
+        tep:Reactor1Temperature .
+
+pmo:Equipment rdfs:subClassOf <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject> .
+
+pmo:Instrument rdfs:subClassOf <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalObject> .
+
