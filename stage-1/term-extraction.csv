@@ -1,0 +1,49 @@
+raw_term,source,normalised_concept,decision
+plant,TEP specification,Plant,kept as class
+unit operation,TEP specification,Equipment,merged (synonym)
+reactor,TEP specification,Reactor,kept as class
+condenser,TEP specification,Condenser,kept as class
+vapour liquid separator,TEP specification,Separator,kept as class (shortened label)
+product separator,TEP specification,Separator,merged (synonym)
+recycle compressor,TEP specification,Compressor,kept as class
+product stripper,TEP specification,Stripper,kept as class
+stream,TEP specification,,excluded (material flow modelling out of scope)
+XMEAS,TEP specification,Tag,merged (dataset specific name for a measured tag)
+XMV,TEP specification,Tag,merged (dataset specific name for a manipulated tag)
+IDV,TEP specification,FaultScenario,kept as class
+reactor temperature,TEP specification,Temperature,generalised to observable property
+reactor pressure,TEP specification,Pressure,generalised to observable property
+reactor level,TEP specification,Level,generalised to observable property
+feed flow,TEP specification,Flow,generalised to observable property
+component analysis,TEP specification,Composition,generalised to observable property
+agitator speed,TEP specification,,excluded (no CQ requires it)
+cooling water valve,TEP specification,ControlValve,kept as class
+T (first letter),ISA-5.1,TemperatureSensor,specialisation of Sensor
+P (first letter),ISA-5.1,PressureSensor,specialisation of Sensor
+F (first letter),ISA-5.1,FlowSensor,specialisation of Sensor
+L (first letter),ISA-5.1,LevelSensor,specialisation of Sensor
+A (first letter),ISA-5.1,Analyser,specialisation of Sensor
+transmitter,ISA-5.1,Sensor,merged (synonym kept as skos:altLabel)
+indicating controller,ISA-5.1,Controller,merged (synonym)
+final control element,ISA-5.1,Actuator,merged (synonym kept as skos:altLabel)
+loop,ISA-5.1,ControlLoop,kept as class
+tag,Ignition documentation,Tag,kept as class
+tag path,Ignition documentation,hasTagName,kept as data property
+engineering units,Ignition documentation,hasUnit,kept as object property (QUDT units)
+alarm,Ignition documentation,Alarm,kept as class
+alarm priority,Ignition documentation,AlarmPriority,kept as value partition
+setpoint (alarm),Ignition documentation,AlarmLimit,renamed to avoid clash with control setpoint
+setpoint (control),ISA-5.1,hasSetpoint,kept as data property of ControlLoop
+acknowledged,Ignition documentation,isAcknowledged,kept as data property
+shelved,Ignition documentation,,excluded (alarm workflow states out of scope)
+point,common usage,Tag,merged (synonym kept as skos:altLabel)
+measurement point,common usage,Sensor,merged (synonym)
+gauge,common usage,Sensor,merged (synonym)
+trip,common usage,,excluded (safety instrumented systems out of scope)
+area,ISA-95,ProcessArea,kept as class
+site,ISA-95,Plant,merged (synonym)
+calibration,maintenance practice,Calibration,kept as subclass of MaintenanceEvent
+inspection,maintenance practice,Inspection,kept as subclass of MaintenanceEvent
+repair,maintenance practice,Repair,kept as subclass of MaintenanceEvent
+manufacturer,common usage,Manufacturer,kept as class (aligned to schema:Organization)
+operator shift,common usage,,excluded (no CQ requires it)
