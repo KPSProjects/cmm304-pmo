@@ -2,7 +2,7 @@
 
 **Ontology:** Process Monitoring Ontology (PMO)
 **Domain:** Live monitoring of industrial process plants, inspired by Nestling Engineering (named with permission); no Nestling data is used.
-**Reference plant:** Tennessee Eastman Process (TEP), a public benchmark chemical plant (Downs and Vogel, 1993).
+**Reference plant:** the public Tennessee Eastman Process (TEP) benchmark (Downs and Vogel, 1993).
 
 ---
 
@@ -318,18 +318,14 @@ Patterns come from Gangemi and Presutti (2009). N-ary Relation matters most: a r
 
 ### 4.2 Reuse and Alignment
 
-| Resource | Role in PMO | Strategy |
-|---|---|---|
-| SOSA (Haller et al., 2019) | Sensor backbone | Imported and subclassed |
-| QUDT (QUDT.org, n.d.) | Units | Unit IRIs reused, not imported |
-| DUL (Ontology Design Patterns, n.d.) | Upper level | Subclassed |
-| PROV-O (Lebo, Sahoo and McGuinness, 2013), Dublin Core | Provenance, metadata | MaintenanceEvent subclasses `prov:Activity`; header metadata |
-| ISA-95 (IEC, 2013) | Plant, Area | `dcterms:source`; no official OWL exists |
-| schema.org | Manufacturer | Subclassed |
-| DBpedia | Equipment, manufacturers | SKOS matches; `owl:sameAs` |
-| Wikidata | Headquarters | Federated query (CQ16) |
-
-OWL axioms link only where meanings agree; SKOS where they merely overlap, since `owl:equivalentClass` to external terms could import unintended inferences.
+| Resource | Intended strategy |
+|---|---|
+| SOSA | Import and specialise |
+| DUL, PROV-O, schema.org | Subclass matching PMO classes; no import |
+| QUDT | Reference unit IRIs |
+| ISA-95 (IEC, 2013) | Cite as source; no OWL version |
+| DBpedia | Graded SKOS mappings; manufacturer `owl:sameAs` |
+| Wikidata | Federated query (CQ16) |
 
 ---
 
@@ -338,8 +334,6 @@ OWL axioms link only where meanings agree; SKOS where they merely overlap, since
 Downs, J.J. and Vogel, E.F. (1993) 'A plant-wide industrial process control problem', *Computers & Chemical Engineering*, 17(3), pp. 245-255. doi:10.1016/0098-1354(93)80018-I.
 
 Gangemi, A. and Presutti, V. (2009) 'Ontology design patterns', in Staab, S. and Studer, R. (eds.) *Handbook on Ontologies*. 2nd edn. Berlin: Springer, pp. 221-243. doi:10.1007/978-3-540-92673-3_10.
-
-Haller, A. et al. (2019) 'The modular SSN ontology: a joint W3C and OGC standard specifying the semantics of sensors, observations, sampling, and actuation', *Semantic Web*, 10(1), pp. 9-32. doi:10.3233/SW-180320.
 
 International Electrotechnical Commission (IEC) (2013) *IEC 62264-1: Enterprise-control system integration, Part 1: Models and terminology*. Geneva: IEC.
 
@@ -351,13 +345,7 @@ Keet, C.M. and Khan, Z.C. (2025) 'Characterising competency questions for ontolo
 
 Keet, C.M., Mahlaza, Z. and Antia, M.J. (2019) 'CLaRO: a controlled language for authoring competency questions', in *Metadata and Semantic Research (MTSR 2019)*. Communications in Computer and Information Science 1057. Cham: Springer, pp. 3-15. doi:10.1007/978-3-030-36599-8_1.
 
-Lebo, T., Sahoo, S. and McGuinness, D. (eds.) (2013) *PROV-O: the PROV ontology*. W3C Recommendation, 30 April. Available at: https://www.w3.org/TR/prov-o/ (Accessed: 10 December 2026).
-
-Ontology Design Patterns (no date) *DOLCE+DnS Ultralite (DUL)*. Available at: http://www.ontologydesignpatterns.org/ont/dul/DUL.owl (Accessed: 10 December 2026).
-
 Poveda-Villalón, M., Fernández-Izquierdo, A., Fernández-López, M. and García-Castro, R. (2022) 'LOT: an industrial oriented ontology engineering framework', *Engineering Applications of Artificial Intelligence*, 111, 104755. doi:10.1016/j.engappai.2022.104755.
-
-QUDT.org (no date) *QUDT: Quantities, Units, Dimensions and Types*. Available at: https://qudt.org/ (Accessed: 10 December 2026).
 
 Suárez-Figueroa, M.C., Gómez-Pérez, A. and Villazón-Terrazas, B. (2009) 'How to write and use the Ontology Requirements Specification Document', in *On the Move to Meaningful Internet Systems: OTM 2009*. Lecture Notes in Computer Science 5871. Berlin: Springer, pp. 966-982. doi:10.1007/978-3-642-05151-7_16.
 

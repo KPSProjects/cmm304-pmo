@@ -19,7 +19,7 @@ flowchart LR
 | Create equipment, sensors, readings, maintenance | `INSERT DATA` |
 | Read plant, equipment, alarms, loops | `SELECT`, `DESCRIBE` |
 | Edit equipment, sensors; acknowledge alarms | `DELETE ... INSERT ... WHERE` |
-| Delete, unless equipment is referenced or a sensor is in a loop | `DELETE WHERE`, data and inferred graphs |
+| Delete, unless equipment is referenced or a sensor is in a loop | `DELETE WHERE` |
 | Validate every create and edit | pyshacl |
 | Alarm when a reading crosses a limit | CQ12 as `INSERT ... WHERE` |
 | Rebuild inferences after writes; flag stale ones | HermiT, Graph Store `PUT` |

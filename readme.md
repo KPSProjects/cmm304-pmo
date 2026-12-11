@@ -4,7 +4,7 @@ CMM304 Knowledge Modelling and Reasoning coursework.
 
 Repository: https://github.com/KPSProjects/cmm304-pmo. Ontology documentation: https://kpsprojects.github.io/cmm304-pmo/pmo
 
-PMO is an OWL 2 ontology and knowledge graph for monitoring industrial process plants, populated from the public Tennessee Eastman Process and served by a Flask application over Apache Jena Fuseki.
+An OWL 2 ontology and knowledge graph for process plant monitoring, built on the public Tennessee Eastman Process, with a Flask and Fuseki web application.
 
 ## Repository structure
 

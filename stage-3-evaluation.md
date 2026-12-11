@@ -366,7 +366,7 @@ PASS: 4 of 4 manufacturers enriched
 
 <!-- CQ-RESULTS-END -->
 
-A check that cannot fail proves nothing, so `mutation_tests.py` injects nine faults, such as deleting the disjointness axiom or simulating a Wikidata outage; all are detected ([output](stage-3/evidence/mutation-tests.txt)). Limitations: expected answers and queries share an author, so a shared misreading would pass; simulated readings show the queries work, not real plant behaviour.
+`mutation_tests.py` shows each check can fail: it injects nine faults, such as deleting the disjointness axiom or simulating a Wikidata outage; all are detected ([output](stage-3/evidence/mutation-tests.txt)). Limitations: expected answers and queries share an author, so a shared misreading would pass; simulated readings show the queries work, not real plant behaviour.
 
 ## 2. Quality Dimensions
 
@@ -379,13 +379,13 @@ A check that cannot fail proves nothing, so `mutation_tests.py` injects nine fau
 | Succinctness | Unused terms | None |
 | Understandability | Labels, definitions | 79 of 79 terms |
 
-| OntoMetrics schema metric | Value | Meaning for PMO |
+| Metric | Value | Meaning |
 |---|---|---|
 | Attribute richness | 0.15 | Low by design: values sit on observations, not classes |
 | Inheritance richness | 0.57 | Shallow, focused hierarchy |
 | Relationship richness | 0.48 | Half the relations are non-hierarchical |
 
-OntoMetrics (Lantow, 2016) was offline, so `quality_metrics.py` computes these from its definitions; they are not tool output.
+OntoMetrics (Lantow, 2016) was offline, so `quality_metrics.py` computes these from its definitions, not with the tool.
 
 ## 3. Pitfalls and Refactoring
 
@@ -402,7 +402,7 @@ OOPS! (Poveda-Villalón, Gómez-Pérez and Suárez-Figueroa, 2014) reported 74 c
 | P32 Same label (Minor) | 4 | Justified | Deliberate SOSA specialisations |
 | P30 Equivalent classes (Important) | 0 | External | Inside SOSA |
 
-Scanning repeated until only justified or external cases remained. Critical review also renamed CriticalAsset to EquipmentWithHighPriorityAlarm (0.3.0), as one alarm does not make equipment critical; the old name is deprecated, without axioms.
+Scanning repeated until only justified or external cases remained. Critical review also renamed CriticalAsset to EquipmentWithHighPriorityAlarm (0.3.0): one alarm does not make equipment critical. The old name stays, deprecated.
 <!-- OOPS-END -->
 
 ## References
