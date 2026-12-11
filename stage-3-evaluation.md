@@ -2,7 +2,7 @@
 
 ## 1. Competency Questions
 
-`run_cqs.py` runs each [query](stage-3/queries/) with and without HermiT's inferences, checking it against an independently derived answer (`expected_results.py`) from source data, design or Wikidata. CQ1, CQ4 and CQ7 need reasoning. CQ16 passes only if Wikidata returns every expected country; local rows alone are UNAVAILABLE.
+`run_cqs.py` runs each [query](stage-3/queries/) with and without HermiT's inferences, checking it against an independent expected answer (`expected_results.py`) from source data, design or Wikidata. CQ1, CQ4 and CQ7 need reasoning. CQ16 passes only if Wikidata returns every expected country; local rows alone are UNAVAILABLE.
 
 <!-- CQ-RESULTS-START -->
 | CQ | Question | Answers without reasoning | Answers with reasoning | Expected answer from | Check |
@@ -385,7 +385,7 @@ PASS: 4 of 4 manufacturers enriched
 | Inheritance richness | 0.57 | Shallow, focused hierarchy |
 | Relationship richness | 0.48 | Half the relations are non-hierarchical |
 
-OntoMetrics (Lantow, 2016) was offline, so `quality_metrics.py` computes these from its definitions, not with the tool.
+OntoMetrics (Lantow, 2016) was offline, so `quality_metrics.py` applies its definitions.
 
 ## 3. Pitfalls and Refactoring
 
@@ -402,7 +402,7 @@ OOPS! (Poveda-Villalón, Gómez-Pérez and Suárez-Figueroa, 2014) reported 74 c
 | P32 Same label (Minor) | 4 | Justified | Deliberate SOSA specialisations |
 | P30 Equivalent classes (Important) | 0 | External | Inside SOSA |
 
-Scanning repeated until only justified or external cases remained. Critical review also renamed CriticalAsset to EquipmentWithHighPriorityAlarm (0.3.0): one alarm does not make equipment critical. The old name stays, deprecated.
+Scanning repeated until only justified or external cases remained. CriticalAsset was renamed EquipmentWithHighPriorityAlarm in 0.3.0 (old name deprecated).
 <!-- OOPS-END -->
 
 ## References

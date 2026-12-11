@@ -2,17 +2,23 @@
 
 ## Tools and Experience
 
-Protégé was the hardest tool, as I had never used it; fitting classes, properties and restrictions together felt unlike the relational databases I know. I used it to review how the conceptual model became an ontology. HermiT was useful, showing knowledge inferred rather than stated, and OOPS! found issues I would otherwise have missed. Flask was familiar; Fuseki and SPARQL were a new way to store and query data. Next time I would learn OWL first, and test and validate from the start.
+Protégé was the hardest tool, as I had never used it; I used it to review the structure for the screenshots. Flask was familiar; Fuseki and SPARQL were a new way to store and query data, and testing Fuseki exposed a start-up crash in Claude's script. Next time I would learn OWL first and test from the start: AI output must be tested, not trusted.
 
 ## AI Audit Log
 
-I used Claude (Anthropic, https://claude.ai) to plan against the brief and marking grid, explain concepts, and draft most of the ontology, queries, code and tests. I reviewed its output and test results, used the application myself, and approved the main decisions. I gave it the lecture slides and asked for plain names so a newcomer could follow the project.
+I developed this project collaboratively with Claude (Anthropic, https://claude.ai), which drafted most of the ontology, code, tests and documentation and ran most automated checks. I set the requirements, made or approved key design decisions, tested the application and reviewed the work before approving commits. ChatGPT (OpenAI, https://chatgpt.com) reviewed the coursework, including alignment claims, and helped word this statement; I evaluated its findings.
+
+**Prompts and strategy.** I gave Claude the lecture slides and recommended SPARQL specifications, and required step-by-step approval. When Claude reported the OOPS! pitfalls fixed, I asked "You sure they were fixed?" (3 December 2026).
 
 **Flawed output and corrections.**
 
-1. When I asked whether the OOPS! pitfalls were really fixed, a rescan showed the AI's fix had created a critical pitfall (P29).
-2. The AI's class CriticalAsset only meant "has raised a high priority alarm". It recommended keeping the name; I chose to rename it, because one alarm does not make equipment critical.
-3. The AI's review flagged that its term list merged *transmitter*, *gauge* and *measurement point* into Sensor; from equipment integration work, I know the instrument, the measured parameter and how the value reaches software must stay distinct.
-4. In testing I found a Fuseki start-up failure and stale styling that the AI had reported as fixed.
+1. The rescan showed a critical pitfall (P29): fixing missing domains and ranges, Claude had given the transitive `isPartOf` different ones. Both now share one union, with unchanged inferences.
+2. CriticalAsset meant equipment with one high priority alarm, so the reasoner labelled Reactor 1 critical. When the ChatGPT review questioned this, Claude suggested keeping the name; I decided to rename it EquipmentWithHighPriorityAlarm, because alarm state is not engineering criticality. Version 0.3.0 keeps the logic and deprecates the old name.
+3. Claude merged *transmitter*, *gauge* and *measurement point* into Sensor. From equipment integration work, I know the instrument, the measured parameter and how the value reaches software must stay distinct, so transmitter remains as a sensor's usual form and the others are excluded.
 
-**My decisions and accepted suggestions.** I chose process monitoring over the AI's licence-compliance recommendation because it connects the module to my work at Nestling Engineering. I considered the Tennessee Eastman Process suitable: well documented, complex enough for reasoning, and free of confidential data. I agreed with the suggested Middle-Out approach, because at work monitoring discussions start from equipment, its sensors and its parameters. I accepted Flask, which I knew, and Fuseki, which provides RDF storage and SPARQL updates. The main lesson: AI output must be tested, not trusted because it reports success.
+**Decisions.**
+
+- **Mine:** process monitoring over Claude's licence-compliance recommendation, linking the module to my Nestling work; Nestling as inspiration only; Protégé; plain naming; the interface layout.
+- **Together:** splitting alignment strategy (Stage 1) from justification (Stage 2).
+- **Accepted after review:** the Tennessee Eastman Process; Middle-Out, because at work monitoring discussions start from equipment, its sensors and its parameters; Flask, which I knew; Fuseki, for RDF storage and SPARQL updates.
+- **Reviewed or tested:** Claude's ontology, in Protégé and OOPS!, and its application.
